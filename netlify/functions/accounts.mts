@@ -10,7 +10,7 @@ import type { Config, Context } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import { roleOf } from "./roles.mts";
 import { accountsIndex, cas, hit, ipKey, later, pinGate, publicView, sha256, type Gate } from "./guard.mts";
-import { guardSave, noteCut, ownersFor } from "./wallet.mts";
+import { guardSave, noteCut, ownersFor, retiredIn, retireThings } from "./wallet.mts";
 import { sendTo } from "./push.mts";
 
 const STORE = "vijuga-accounts";
@@ -171,6 +171,8 @@ export default async (req: Request, context: Context) => {
         if (next.pinHash && (await sha256(String(body?.claim || ""))) !== existing.claimHash) return json({ error: "claim" }, 403);
         if (!next.pinHash) next.claimHash = existing.claimHash;
       } else if (!next.pinHash && !(existing && existing.pinHash) && body?.w) { claim = newClaim(); next.claimHash = await sha256(claim); } // (only a game that keeps it)
+      // things taken out of the shop: their price back, on both sides (wallet.mts retireThings), before the limits
+      { const had = retiredIn(existing); if (existing) retireThings(existing); retireThings(next, had); }
       // coins and things: what a save from the game may change (wallet.mts); anything over is cut and noted
       const cut = guardSave(existing, next, await ownersFor(existing, next));
       // two saves at the same moment: the second one sees the first (and its PIN) instead of silently replacing it
