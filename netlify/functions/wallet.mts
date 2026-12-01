@@ -17,7 +17,7 @@ type Doc = Record<string, any>;
 type Wallet = { d: string; n: number; v: number };
 
 export const EARN_CAP = 20_000, FREE_VALUE = 8_000, DISCOUNT_SLACK = 0.1, NEW_ACCOUNT_COINS = 1_500;
-const cat = CATALOG as { items: Record<string, { p: number; k: string; l?: number }>; inv: Record<string, number> };
+const cat = CATALOG as { items: Record<string, { p: number; k: string; l?: number }>; inv: Record<string, number>; retired?: Record<string, number> };
 export const priceOf = (id: string) => cat.items[id]?.p || 0;
 export const limitOf = (id: string) => cat.items[id]?.l || 0;
 export const invPriceOf = (id: string) => (id in cat.inv ? cat.inv[id] : null);
@@ -53,6 +53,21 @@ function unwear(d: Doc, gone: Set<string>) {
   const eq = d.eq && typeof d.eq === "object" ? d.eq : null; if (!eq) return;
   for (const k of Object.keys(eq)) if (typeof eq[k] === "string" && gone.has(eq[k])) eq[k] = k === "skin" ? "sk_none" : k === "badge" ? "bd_none" : "";
   if (Array.isArray(eq.bx)) eq.bx = eq.bx.filter((id: string) => !gone.has(id));
+}
+// Things taken out of the shop (CATALOG.retired: id -> price, e.g. the drinks and the plain glyph icons): whoever still
+// has one gets its price back, once. A save runs this on both sides (what is stored and what the game sends), so the
+// refund is the server's own change: it never counts against the day's limits, and an old page that still lists the
+// thing (or that did not add the coins) cannot undo it. `paid`: the ids that may be paid back (for what the game sends,
+// only what the stored account really had: a retired thing added to a save is just taken out). Returns the coins.
+export const retiredIn = (d: Doc | null) => new Set<string>(((d && Array.isArray(d.owned) ? d.owned : []) as string[]).filter((id) => Object.prototype.hasOwnProperty.call(cat.retired || {}, id)));
+export function retireThings(d: Doc | null, paid?: Set<string>): number {
+  const R = cat.retired || {}; if (!d || !Array.isArray(d.owned)) return 0;
+  let back = 0; const gone = new Set<string>();
+  for (const id of d.owned as string[]) if (Object.prototype.hasOwnProperty.call(R, id)) { gone.add(id); if (!paid || paid.has(id)) back += Number(R[id]) || 0; }
+  if (!gone.size) return 0;
+  d.owned = (d.owned as string[]).filter((id) => !gone.has(id)); unwear(d, gone);
+  if (back) { d.coins = Math.max(0, Math.floor(Number(d.coins) || 0)) + back; d.refunded = (Number(d.refunded) || 0) + back; }
+  return back;
 }
 // changes `next` in place; returns notes about what was cut (empty when the save was all right)
 export function guardSave(old: Doc | null, next: Doc, ownersOf: (id: string) => number): string[] {

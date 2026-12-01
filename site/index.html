@@ -900,6 +900,31 @@ body.lite .sfilt, body.lite .scatbox > .label, body.lite .coinnote, body.lite #s
 body.lite .refbox > span, body.lite .refbox .reflist, body.lite .pmore { display: none !important; }
 .garder > summary { list-style: none; cursor: pointer; } .garder > summary::-webkit-details-marker { display: none; } .garder > summary h4 { display: inline; }
 body.lite .garder:not([open]) > summary { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; } body.lite .garder:not([open]) > summary small { display: none; } body.lite .garder:not([open]) > summary::after { content: ' ›'; float: right; color: var(--muted); }
+
+/* 🎄 Božić (xmasOn, 1 Dec – 6 Jan): snow over the menu, lights under the title, a Santa hat on the V and on IGRAJ, a greeting,
+   the Christmas shelf and its category. The arena itself stays as it is. */
+.xmasbox { border: 2px solid transparent; border-radius: 16px; padding: 12px; background: radial-gradient(circle at 12% 18%, rgba(255,255,255,.16) 0 1.5px, transparent 2px) 0 0/46px 46px, radial-gradient(circle at 62% 70%, rgba(255,255,255,.12) 0 1px, transparent 1.6px) 0 0/38px 38px, linear-gradient(180deg, rgba(227,38,46,.16), rgba(31,157,85,.10)) padding-box, linear-gradient(var(--ink), var(--ink)) padding-box, linear-gradient(135deg, #e3262e, #ffd23f 35%, #1f9d55 65%, #e3262e) border-box; box-shadow: 0 0 26px rgba(227,38,46,.18); }
+.xmasbox[hidden] { display: none; }
+.xmasbox h2 { color: #fff; } .xmasbox h2 small { color: #f3d9a4; }
+.scats .sgroups > button.xmascat { border-color: #e3262e; background: linear-gradient(180deg, rgba(227,38,46,.42), rgba(31,157,85,.28)); color: #fff; }
+.scats .sgroups > button.xmascat.on { border-color: #ffd23f; box-shadow: 0 0 0 2px rgba(255,210,63,.35); }
+.scats .sgroups > button.xmascat[hidden] { display: none; }
+html.xmas .brand h1 span:first-child { position: relative; }
+html.xmas .brand h1 span:first-child::before { content: ''; position: absolute; left: -0.1em; top: -0.34em; width: 0.72em; height: 0.58em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 52'%3E%3Cpath d='M8 40C10 18 30 4 50 8c6 1 8 6 7 10-9-4-17 0-15 22Z' fill='%23e3262e'/%3E%3Cpath d='M14 38C18 22 32 12 46 12' stroke='%23ff6b6b' stroke-width='3' fill='none' opacity='.55'/%3E%3Crect x='2' y='36' width='50' height='14' rx='7' fill='%23fff'/%3E%3Ccircle cx='57' cy='18' r='6.5' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat; transform: rotate(-14deg); pointer-events: none; }
+html.xmas #bnav .bplay span { position: relative; }
+html.xmas #bnav .bplay span::after { content: ''; position: absolute; right: -9px; top: -9px; width: 20px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 52'%3E%3Cpath d='M8 40C10 18 30 4 50 8c6 1 8 6 7 10-9-4-17 0-15 22Z' fill='%23e3262e'/%3E%3Cpath d='M14 38C18 22 32 12 46 12' stroke='%23ff6b6b' stroke-width='3' fill='none' opacity='.55'/%3E%3Crect x='2' y='36' width='50' height='14' rx='7' fill='%23fff'/%3E%3Ccircle cx='57' cy='18' r='6.5' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat; transform: rotate(18deg) scaleX(-1); pointer-events: none; }
+.xlights { display: grid; grid-template-columns: repeat(auto-fill, 28px); justify-content: start; height: 30px; overflow: hidden; margin: 2px 0 6px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 12'%3E%3Cpath d='M0 2Q14 15 28 2' stroke='%232f4a35' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") 0 0/28px 12px repeat-x; }
+.xlights i { justify-self: center; margin-top: 8px; width: 9px; height: 14px; border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%; background: var(--c); box-shadow: 0 0 10px 2px var(--c); position: relative; animation: xtw 1.9s ease-in-out infinite alternate; animation-delay: var(--d); }
+.xlights i::before { content: ''; position: absolute; top: -3px; left: 2px; width: 5px; height: 4px; border-radius: 1px; background: #3d4f40; }
+@keyframes xtw { from { opacity: .38; box-shadow: 0 0 2px 0 var(--c); } to { opacity: 1; box-shadow: 0 0 12px 3px var(--c); } }
+.xhello { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-radius: 14px; padding: 10px 12px; margin: 6px 0 10px; background: linear-gradient(110deg, rgba(227,38,46,.30), rgba(31,157,85,.22)); border: 1px solid rgba(255,210,63,.45); }
+.xhello .xs { font-size: 30px; line-height: 1; } .xhello p { margin: 0; flex: 1 1 190px; font-size: 15px; line-height: 1.3; } .xhello p b { color: #ffe08a; }
+.xhello button { flex: none; border: 0; border-radius: 999px; padding: 8px 14px; font: 700 15px/1.2 var(--body); background: #ffd23f; color: #1b1405; cursor: pointer; }
+#xsnow { position: fixed; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+#xsnow i { position: absolute; top: -16px; color: #fff; opacity: .7; font-style: normal; text-shadow: 0 0 4px rgba(160,210,255,.6); animation: xfall var(--t) linear infinite; animation-delay: var(--d); will-change: transform; }
+@keyframes xfall { from { transform: translate3d(0, 0, 0) rotate(0); } to { transform: translate3d(var(--dx), 106vh, 0) rotate(300deg); } }
+body:has(#game:not([hidden])) #xsnow, body.lite #xsnow { display: none; }
+@media (prefers-reduced-motion: reduce) { #xsnow { display: none; } .xlights i { animation: none; opacity: 1; } }
 </style>
 
 <div id="app">
@@ -969,9 +994,10 @@ body.lite .garder:not([open]) > summary { display: block; background: var(--pane
 
       <div class="tab" id="tab-shop" hidden>
         <div class="shopfind"><input type="search" id="shopQ" placeholder="🔎 Traži u trgovini…" aria-label="Traži u trgovini"><div class="sfilt"><button type="button" data-f="all" class="on">Sve stvari</button><button type="button" data-f="have">Imam</button><button type="button" data-f="not">Nemam</button><button type="button" data-f="premium">💎 Premium</button></div></div>
-        <div class="scatbox"><span class="label">Kategorije</span><div class="scats" id="shopCats" role="tablist" aria-label="Kategorije trgovine"><div class="sgroups"><button type="button" data-c="all" class="on"><span>🛒</span>Sve</button><button type="button" data-c="g_box"><span>🎁</span>Kutije</button><button type="button" data-c="g_snake"><span>🐍</span>Zmija</button><button type="button" data-c="g_icons"><span>⭐</span>Ikone</button><button type="button" data-c="g_fun"><span>😈</span>Zabava</button><button type="button" data-c="g_prem"><span>💎</span>Premium</button></div><div class="ssubs" hidden><button type="button" data-c="g_box" data-g="g_box" class="sall" hidden>Sve: Kutije</button><button type="button" data-c="boxes" data-g="g_box" hidden><span>🎁</span>Kutije</button><button type="button" data-c="g_snake" data-g="g_snake" class="sall" hidden>Sve: Zmija</button><button type="button" data-c="skins" data-g="g_snake" hidden><span>〰️</span>Tragovi</button><button type="button" data-c="fx" data-g="g_snake" hidden><span>✨</span>Efekti</button><button type="button" data-c="pu" data-g="g_snake" hidden><span>⚡</span>Power-upovi</button><button type="button" data-c="bgs" data-g="g_snake" hidden><span>🖼️</span>Pozadine</button><button type="button" data-c="g_icons" data-g="g_icons" class="sall" hidden>Sve: Ikone</button><button type="button" data-c="badges" data-g="g_icons" hidden><span>⭐</span>Ikone</button><button type="button" data-c="brands" data-g="g_icons" hidden><span>🛍️</span>Brendovi</button><button type="button" data-c="x_local" data-g="g_icons" hidden><span>⚓</span>Lokalno</button><button type="button" data-c="x_live" data-g="g_icons" hidden><span>🌍</span>Uživo</button><button type="button" data-c="local" data-g="g_icons" class="alias" hidden></button><button type="button" data-c="tags" data-g="g_icons" class="alias" hidden></button><button type="button" data-c="live" data-g="g_icons" class="alias" hidden></button><button type="button" data-c="weather" data-g="g_icons" class="alias" hidden></button><button type="button" data-c="crypto" data-g="g_icons" class="alias" hidden></button><button type="button" data-c="g_fun" data-g="g_fun" class="sall" hidden>Sve: Zabava</button><button type="button" data-c="trolls" data-g="g_fun" hidden><span>😈</span>Zezalice</button><button type="button" data-c="potions" data-g="g_fun" hidden><span>🧪</span>Napitci</button><button type="button" data-c="chatc" data-g="g_fun" hidden><span>🎨</span>Boje chata</button><button type="button" data-c="g_prem" data-g="g_prem" class="sall" hidden>Sve: Premium</button><button type="button" data-c="premium" data-g="g_prem" hidden><span>💎</span>Premium</button><button type="button" data-c="lux" data-g="g_prem" hidden><span>🛥️</span>Luksuz</button><button type="button" data-c="unique" data-g="g_prem" hidden><span>🗳️</span>Unikati</button></div></div></div>
+        <div class="scatbox"><span class="label">Kategorije</span><div class="scats" id="shopCats" role="tablist" aria-label="Kategorije trgovine"><div class="sgroups"><button type="button" data-c="all" class="on"><span>🛒</span>Sve</button><button type="button" data-c="g_xmas" class="xmascat" hidden><span>🎄</span>Božić</button><button type="button" data-c="g_box"><span>🎁</span>Kutije</button><button type="button" data-c="g_snake"><span>🐍</span>Zmija</button><button type="button" data-c="g_icons"><span>⭐</span>Ikone</button><button type="button" data-c="g_fun"><span>😈</span>Zabava</button><button type="button" data-c="g_prem"><span>💎</span>Premium</button></div><div class="ssubs" hidden><button type="button" data-c="g_box" data-g="g_box" class="sall" hidden>Sve: Kutije</button><button type="button" data-c="boxes" data-g="g_box" hidden><span>🎁</span>Kutije</button><button type="button" data-c="g_snake" data-g="g_snake" class="sall" hidden>Sve: Zmija</button><button type="button" data-c="skins" data-g="g_snake" hidden><span>〰️</span>Tragovi</button><button type="button" data-c="fx" data-g="g_snake" hidden><span>✨</span>Efekti</button><button type="button" data-c="pu" data-g="g_snake" hidden><span>⚡</span>Power-upovi</button><button type="button" data-c="bgs" data-g="g_snake" hidden><span>🖼️</span>Pozadine</button><button type="button" data-c="g_icons" data-g="g_icons" class="sall" hidden>Sve: Ikone</button><button type="button" data-c="badges" data-g="g_icons" hidden><span>⭐</span>Ikone</button><button type="button" data-c="brands" data-g="g_icons" hidden><span>🛍️</span>Brendovi</button><button type="button" data-c="x_local" data-g="g_icons" hidden><span>⚓</span>Lokalno</button><button type="button" data-c="x_live" data-g="g_icons" hidden><span>🌍</span>Uživo</button><button type="button" data-c="local" data-g="g_icons" class="alias" hidden></button><button type="button" data-c="tags" data-g="g_icons" class="alias" hidden></button><button type="button" data-c="live" data-g="g_icons" class="alias" hidden></button><button type="button" data-c="weather" data-g="g_icons" class="alias" hidden></button><button type="button" data-c="crypto" data-g="g_icons" class="alias" hidden></button><button type="button" data-c="g_fun" data-g="g_fun" class="sall" hidden>Sve: Zabava</button><button type="button" data-c="trolls" data-g="g_fun" hidden><span>😈</span>Zezalice</button><button type="button" data-c="potions" data-g="g_fun" hidden><span>🧪</span>Napitci</button><button type="button" data-c="chatc" data-g="g_fun" hidden><span>🎨</span>Boje chata</button><button type="button" data-c="g_prem" data-g="g_prem" class="sall" hidden>Sve: Premium</button><button type="button" data-c="premium" data-g="g_prem" hidden><span>💎</span>Premium</button><button type="button" data-c="lux" data-g="g_prem" hidden><span>🛥️</span>Luksuz</button><button type="button" data-c="unique" data-g="g_prem" hidden><span>🗳️</span>Unikati</button></div></div></div>
         <div class="coinnote"><span>Svaki igrač počinje s <b>500</b> zlatnika. Po plasmanu: <b>1. mjesto 100</b> · <b>2. 60</b> · <b>3. 40</b> · dalje <b>25–10</b> · svako rušenje <b>+3</b> · više igrača = više zlatnika i XP-a</span><button type="button" class="infob" data-info="coins" aria-label="Kako se zarađuju zlatnici">ℹ️ Kako zaraditi više</button></div>
         <div class="dailyrow" id="shopDaily"></div>
+        <div class="xmasbox" data-cat="xmas" hidden><h2>🎄 Božić <small>Djed Mraz, Rudolf, Snjegović, Licitar, Betlehemska zvijezda… u trgovini samo do Sveta tri kralja (6. siječnja), a kupljeno ostaje zauvijek</small></h2><div class="shop" id="shopXmasSkins"></div><h2 style="margin-top:14px">🎅 Božićne ikone</h2><div class="shop" id="shopXmasBadges"></div></div>
         <div class="boxbox" data-cat="boxes"><h2>🎁 Kutije iznenađenja <small>skuplja kutija = više zlatnika i veća šansa za rijetku animiranu ikonu</small></h2><div class="boxrow" id="shopBoxes"></div><h2 style="margin-top:16px">⭐ XP kutije <small>skupo, ali odmah si bliže novom nivou (i stvarima koje se na njemu otključavaju)</small></h2><div class="boxrow" id="shopXp"></div></div>
         <div class="premiumbox luxbox" data-cat="lux"><h2>🛥️ Luksuz <small>tvoj dolazak u igru: igra stane, svi gledaju tvoju animaciju, pa piše da si ušao u igru. Za svaku trebaju nivo i posebna postignuća. Na kartici se animacija vrti sama, ℹ️ je pokaže u velikom. Ako imaš više, vrti se najskuplja</small></h2><div class="shop" id="shopLux"></div></div>
         <div class="premiumbox" data-cat="premium"><h2>💎 Premium <small>skupe stvari koje svi primijete</small></h2><div class="shop" id="shopPremiumSkins"></div><div class="shop" id="shopPremiumBadges" style="margin-top:10px"></div><div class="shop" id="shopPremium" style="margin-top:10px"></div></div>
@@ -987,7 +1013,7 @@ body.lite .garder:not([open]) > summary { display: block; background: var(--pane
         <div data-cat="pu"><h2>Početni power-upovi <small>djeluju na početku svake runde, jedan aktivan</small></h2><div class="shop" id="shopPu"></div><h2 style="margin-top:16px">💎 Premium power-upovi <small>samo tvoji: jednom po rundi jedan od njih padne samo tebi, samo ga ti vidiš i samo ga ti pokupiš</small></h2><div class="shop" id="shopPremPu"></div></div>
         <div data-cat="fx"><h2>Efekti ✨ <small>trag, animacija kad ispadneš i zvuk kad pobijediš rundu</small></h2><div class="shop" id="shopFx"></div></div>
         <div data-cat="chatc"><h2>🎨 Boje slova u chatu <small>kričavo roza, neon, duga, disko: tvoje poruke svi vide u toj boji</small></h2><div class="shop" id="shopChat"></div></div>
-        <div data-cat="brands"><h2>🛍️ Brendovi <small>natpis brenda uz tvoje ime: sportski i luksuzni (samo ime, ne službeni logo)</small></h2><div class="shop" id="shopBrands"></div><h2 style="margin-top:16px">🍻 Pića <small>pivo, rakija, šampanjac… kao ikona uz ime, i natpisi poznatih marki (samo ime, ne službeni logo)</small></h2><div class="shop" id="shopDrinks"></div></div>
+        <div data-cat="brands"><h2>🛍️ Brendovi <small>natpis brenda uz tvoje ime: sportski i luksuzni (samo ime, ne službeni logo)</small></h2><div class="shop" id="shopBrands"></div><h2 style="margin-top:16px">🍻 Pića <small>pivo, rakija, koktel, šampanjac… kao ikona uz ime, i natpisi marki (samo ime, ne službeni logo)</small></h2><div class="shop" id="shopDrinks"></div></div>
         <div data-cat="potions"><h2>🧪 Napitci <small>Kameleon: u meču izgledaš kao drugi igrač · Parfem: tko uđe u oblak, uspori · dvostruki XP za sljedećih 5 mečeva</small></h2><div class="shop" id="shopPotions"></div></div>
         <div data-cat="trolls"><h2>Zezalice 😈 <small>kupi unaprijed, pa ih u online meču gumbom 😈 baci na protivnika (ili dok gledaš tuđu igru)</small></h2><p class="hint trollhelp">Zezalica je mala šala koju u online meču pošalješ drugom igraču: njemu se nakratko nešto dogodi na ekranu (trese se, zamrači, okrene, padaju kakice…). Ti i ostali iznad njegove zmije vidite znak zezalice dok traje. Stisni <b>ℹ️ Kako izgleda</b> na svakoj da vidiš što točno dobije. 🛡️ Štit odbija jednu zezanciju.</p><div class="shop" id="shopTrolls"></div></div>
         <div class="notice" id="shopEmpty" hidden>Ovdje nema ničega za odabrani filtar ili pretragu. <button type="button" class="btn sm" id="shopEmptyAll" style="margin-left:8px">Prikaži sve</button></div>
@@ -1161,7 +1187,7 @@ const SKINS = {
   sk_galaxy:  { name: 'Galaksija 🌌', d: 'PREMIUM: trag pun zvijezda koje trepere', price: 3500, premium: true },
   sk_bolt:    { name: 'Munja ⚡', d: 'PREMIUM: trag se iskri i pucketa kao struja', price: 3000, premium: true },
   sz_pumpkin: { name: 'Bundeva 🎃', d: 'SEZONSKO: u trgovini samo dok traje ova sezona', price: 1200, season: 0 },
-  sz_snow:    { name: 'Snježni ❄️', d: 'SEZONSKO: u trgovini samo dok traje ova sezona', price: 1200, season: 1 },
+  sz_snow:    { name: 'Snježni ❄️', d: 'BOŽIĆ: bijeli trag uz koji padaju pahulje', price: 1200, season: 1, xmas: true },
   sz_love:    { name: 'Ljubav 💘', d: 'SEZONSKO: u trgovini samo dok traje ova sezona', price: 1200, season: 2 },
   sz_sun:     { name: 'Ljeto ☀️', d: 'SEZONSKO: u trgovini samo dok traje ova sezona', price: 1200, season: 3 },
   sk_diamond: { name: 'Dijamant 💎', d: 'RIJETKO: samo 3 igrača ga mogu imati. Ledeni sjaj.', price: 900, limit: 3 },
@@ -1170,7 +1196,7 @@ const SKINS = {
   sk_dinamo:  { name: 'Dinamo 🔵', d: 'NAVIJAČKI: posebna modra boja Dinama s plavim sjajem', price: 1200, fan: true },
   sk_glowdash:{ name: 'Svjetleće crtice ✨', d: 'Svaka druga crtica svijetli u tvojoj boji', price: 260 },
   sk_blink:   { name: 'Pali-gasi 💡', d: 'Trag je niz lampica koje se pale i gase', price: 420 },
-  sk_xmas:    { name: 'Božićni 🎄', d: 'Zelena girlanda s lampicama u bojama koje trepere, a na čelu Djed Božićnjak', price: 600 },
+  sk_xmas:    { name: 'Božićni 🎄', d: 'BOŽIĆ: zelena girlanda s lampicama u bojama koje trepere, a na čelu Djed Mraz', price: 600, xmas: true },
   sk_fart:    { name: 'Prdonja 💨', d: 'Za sobom pušta oblačiće prdeža. Prrrt!', price: 300 },
   sk_centi:   { name: 'Stonoga 🐛', d: 'Trag s nožicama i glava s ticalima, kao prava stonoga', price: 380 },
   // 👑 Za princeze: a collection of its own (its own shelf; the master can give the whole of it to a player at once)
@@ -1180,6 +1206,14 @@ const SKINS = {
   sk_butterfly:{ name: 'Leptirić 🦋', d: 'ZA PRINCEZE: tirkizni trag uz koji lete leptirići, a leptir je na čelu', price: 900, girl: true },
   sk_flower:  { name: 'Cvjetić 🌸', d: 'ZA PRINCEZE: svijetlo roza trag i cvjetovi trešnje koji padaju uz njega', price: 700, girl: true },
   sk_glitter: { name: 'Šljokice ✨', d: 'ZA PRINCEZE: trag boje ružičastog zlata pun šljokica koje svjetlucaju', price: 1200, girl: true },
+  // 🎄 BOŽIĆ: in the shop from 1 December to the Epiphany (6 January), on their own shelf; what was bought stays forever
+  sk_santa:   { name: 'Djed Mraz 🎅', d: 'BOŽIĆ: crveni trag s bijelim krznom uz rub, a na čelu Djed Mraz', price: 1200, xmas: true },
+  sk_rudolph: { name: 'Rudolf 🦌', d: 'BOŽIĆ: smeđi trag sa zlatnim iskrama čarobnog leta, a na čelu sob Rudolf', price: 1000, xmas: true },
+  sk_snowman: { name: 'Snjegović ⛄', d: 'BOŽIĆ: snježno bijeli trag s gumbima od ugljena, a na čelu snjegović', price: 900, xmas: true },
+  sk_candy:   { name: 'Bombon 🍬', d: 'BOŽIĆ: crveno-bijele pruge, kao bombon štapić s bora', price: 900, xmas: true },
+  sk_gifts:   { name: 'Darovi 🎁', d: 'BOŽIĆ: zeleni trag uz koji ostaju zamotani darovi', price: 1000, xmas: true },
+  sk_licitar: { name: 'Licitar ❤️', d: 'BOŽIĆ: crveni trag sa šećernim ukrasima i licitarskim srcima, kao s adventa', price: 1100, xmas: true },
+  sk_star:    { name: 'Betlehemska zvijezda 🌟', d: 'BOŽIĆ: zlatni trag koji svjetluca, zvjezdice iza i zvijezda na čelu', price: 1500, xmas: true },
 };
 // an animated icon lives on a small canvas wherever a badge is shown in the page; the same routine draws it in the arena
 const CBD = (sym, glyph, col) => '<span class="cbd" data-c="' + sym + '" style="--cc:' + col + '"><span class="cg">' + glyph + '</span><span class="cp">…</span></span>';
@@ -1316,26 +1350,6 @@ const BADGES = {
   bd_t_fritule: { g: 'Fritule 🍩', fun: true, dalm: true, tag: '#c9902c', svg: TAGB('Fritule 🍩', '#c9902c'), name: 'Natpis: Fritule 🍩', d: 'DALMATINSKA KUHINJA: natpis uz ime i iznad zmije: fritule za Božić i blagdane', price: 500 },
   bd_t_soparnik: { g: 'Soparnik 🥬', fun: true, dalm: true, tag: '#4f8a3a', svg: TAGB('Soparnik 🥬', '#4f8a3a'), name: 'Natpis: Soparnik 🥬', d: 'DALMATINSKA KUHINJA: natpis uz ime i iznad zmije: poljički soparnik s blitvom', price: 500 },
   bd_t_marenda: { g: 'Marenda 🥪', fun: true, dalm: true, tag: '#3c7f8f', svg: TAGB('Marenda 🥪', '#3c7f8f'), name: 'Natpis: Marenda 🥪', d: 'DALMATINSKA KUHINJA: natpis uz ime i iznad zmije: marenda: dalmatinski gablec oko 10', price: 500 },
-  // PIĆA: drink icons, and drink brands as a name tag in the brand's colour (no logos: a fan's label, not the brand's own)
-  bd_dr_beer:     { g: '🍺', drink: 1, name: 'Pivo', d: 'PIĆE: krigla pive uz ime', price: 250 },
-  bd_dr_cheers:   { g: '🍻', drink: 1, name: 'Živjeli', d: 'PIĆE: dvije krigle, nazdravlja se', price: 350 },
-  bd_dr_wine:     { g: '🍷', drink: 1, name: 'Vino', d: 'PIĆE: čaša crnog', price: 300 },
-  bd_dr_rakija:   { g: '🥃', drink: 1, name: 'Rakija', d: 'PIĆE: čašica rakije, za zdravlje', price: 350 },
-  bd_dr_cocktail: { g: '🍸', drink: 1, name: 'Koktel', d: 'PIĆE: koktel s maslinom', price: 400 },
-  bd_dr_bubbly:   { g: '🥂', drink: 1, name: 'Šampanjac', d: 'PIĆE: dvije čaše šampanjca, za slavlje', price: 450 },
-  bd_dr_bottle:   { g: '🍾', drink: 1, name: 'Boca šampanjca', d: 'PIĆE: čep leti, pobjeda se slavi', price: 600 },
-  bd_dr_ozujsko:  { g: 'Ožujsko', drink: 1, tag: '#c8102e', svg: TAGB('Ožujsko 🍺', '#c8102e'), name: 'Natpis: Ožujsko 🍺', d: 'PIVO: natpis uz ime (samo ime, nije službeni logo)', price: 1500 },
-  bd_dr_karlovacko: { g: 'Karlovačko', drink: 1, tag: '#00703c', svg: TAGB('Karlovačko 🍺', '#00703c'), name: 'Natpis: Karlovačko 🍺', d: 'PIVO: natpis uz ime (samo ime, nije službeni logo)', price: 1500 },
-  bd_dr_heineken: { g: 'Heineken', drink: 1, tag: '#0b7a3e', svg: TAGB('Heineken 🍺', '#0b7a3e'), name: 'Natpis: Heineken 🍺', d: 'PIVO: natpis uz ime (samo ime, nije službeni logo)', price: 1500 },
-  bd_dr_guinness: { g: 'Guinness', drink: 1, tag: '#2b2118', svg: TAGB('Guinness 🍺', '#2b2118'), name: 'Natpis: Guinness 🍺', d: 'PIVO: natpis uz ime (samo ime, nije službeni logo)', price: 1800 },
-  bd_dr_corona:   { g: 'Corona', drink: 1, tag: '#1f3f8f', svg: TAGB('Corona 🍋', '#1f3f8f'), name: 'Natpis: Corona 🍋', d: 'PIVO: natpis uz ime (samo ime, nije službeni logo)', price: 1800 },
-  bd_dr_pelinkovac: { g: 'Pelinkovac', drink: 1, tag: '#3d5a1e', svg: TAGB('Pelinkovac 🌿', '#3d5a1e'), name: 'Natpis: Pelinkovac 🌿', d: 'LIKER: natpis uz ime (samo ime, nije službeni logo)', price: 2000 },
-  bd_dr_maraschino: { g: 'Maraschino', drink: 1, tag: '#8b1a1a', svg: TAGB('Maraschino 🍒', '#8b1a1a'), name: 'Natpis: Maraschino 🍒', d: 'LIKER: zadarski, natpis uz ime (samo ime, nije službeni logo)', price: 2000 },
-  bd_dr_aperol:   { g: 'Aperol', drink: 1, tag: '#e8590c', svg: TAGB('Aperol 🍊', '#e8590c'), name: 'Natpis: Aperol 🍊', d: 'APERITIV: natpis uz ime (samo ime, nije službeni logo)', price: 2000 },
-  bd_dr_jager:    { g: 'Jägermeister', drink: 1, tag: '#14532d', svg: TAGB('Jägermeister 🦌', '#14532d'), name: 'Natpis: Jägermeister 🦌', d: 'LIKER: natpis uz ime (samo ime, nije službeni logo)', price: 2500 },
-  bd_dr_jack:     { g: "Jack Daniel's", drink: 1, tag: '#26221f', svg: TAGB("Jack Daniel's 🥃", '#26221f'), name: "Natpis: Jack Daniel's 🥃", d: 'VISKI: natpis uz ime (samo ime, nije službeni logo)', price: 3000 },
-  bd_dr_moet:     { g: 'Moët', drink: 1, tag: '#8a6d1d', svg: TAGB('Moët 🍾', '#8a6d1d'), name: 'Natpis: Moët 🍾', d: 'LUKSUZNI ŠAMPANJAC: natpis uz ime (samo ime, nije službeni logo)', price: 4500 },
-  bd_dr_dom:      { g: 'Dom Pérignon', drink: 1, tag: '#123a63', svg: TAGB('Dom Pérignon 🍾', '#123a63'), name: 'Natpis: Dom Pérignon 🍾', d: 'LUKSUZNI ŠAMPANJAC: natpis uz ime (samo ime, nije službeni logo)', price: 6000 },
   // BRENDOVI: only the name as a tag (no logos); a fan's label, not the brand's own
   bd_br_nike: { g: 'Nike', brand: 1, tag: '#e4572e', svg: TAGB('Nike 👟', '#e4572e'), name: 'Natpis: Nike 👟', d: 'BREND: natpis uz ime (samo ime, nije službeni logo)', price: 1500 },
   bd_br_adidas: { g: 'Adidas', brand: 1, tag: '#1d4fbf', svg: TAGB('Adidas 👟', '#1d4fbf'), name: 'Natpis: Adidas 👟', d: 'BREND: natpis uz ime (samo ime, nije službeni logo)', price: 1500 },
@@ -1352,6 +1366,34 @@ const BADGES = {
   bd_br_balenciaga: { g: 'Balenciaga', brand: 1, tag: '#2e3440', svg: TAGB('Balenciaga 🧥', '#2e3440'), name: 'Natpis: Balenciaga 🧥', d: 'LUKSUZNI BREND: natpis uz ime (samo ime, nije službeni logo)', price: 4000 },
   bd_br_rolex: { g: 'Rolex', brand: 1, tag: '#00603a', svg: TAGB('Rolex ⌚', '#00603a'), name: 'Natpis: Rolex ⌚', d: 'LUKSUZNI BREND: natpis uz ime (samo ime, nije službeni logo)', price: 6000 },
   bd_t_madaj: { g: 'Ma daj!', fun: true, tag: '#c77d1a', svg: TAGB('Ma daj!', '#c77d1a'), name: 'Natpis: Ma daj!', d: 'ŠALJIVO: natpis MA DAJ! uz ime i iznad zmije: kad te sruše u zadnjoj sekundi', price: 500 },
+  // PIĆA: drink icons, and drink brands as a name tag in the brand's colour (no logos: a fan's label, not the brand's own).
+  // offSale: no longer sold (nobody had one when the shop was tidied up, December 2026); whoever has one keeps it
+  bd_dr_beer:     { g: '🍺', drink: 1, name: 'Pivo', d: 'PIĆE: krigla pive uz ime', price: 250 },
+  bd_dr_cheers:   { g: '🍻', drink: 1, offSale: true, name: 'Živjeli', d: 'PIĆE: dvije krigle, nazdravlja se', price: 350 },
+  bd_dr_wine:     { g: '🍷', drink: 1, offSale: true, name: 'Vino', d: 'PIĆE: čaša crnog', price: 300 },
+  bd_dr_rakija:   { g: '🥃', drink: 1, name: 'Rakija', d: 'PIĆE: čašica rakije, za zdravlje', price: 350 },
+  bd_dr_cocktail: { g: '🍸', drink: 1, name: 'Koktel', d: 'PIĆE: koktel s maslinom', price: 400 },
+  bd_dr_bubbly:   { g: '🥂', drink: 1, offSale: true, name: 'Šampanjac', d: 'PIĆE: dvije čaše šampanjca, za slavlje', price: 450 },
+  bd_dr_bottle:   { g: '🍾', drink: 1, name: 'Boca šampanjca', d: 'PIĆE: čep leti, pobjeda se slavi', price: 600 },
+  bd_dr_ozujsko:  { g: 'Ožujsko', drink: 1, offSale: true, tag: '#c8102e', svg: TAGB('Ožujsko 🍺', '#c8102e'), name: 'Natpis: Ožujsko 🍺', d: 'PIVO: natpis uz ime (samo ime, nije službeni logo)', price: 1500 },
+  bd_dr_karlovacko: { g: 'Karlovačko', drink: 1, tag: '#00703c', svg: TAGB('Karlovačko 🍺', '#00703c'), name: 'Natpis: Karlovačko 🍺', d: 'PIVO: natpis uz ime (samo ime, nije službeni logo)', price: 1500 },
+  bd_dr_heineken: { g: 'Heineken', drink: 1, tag: '#0b7a3e', svg: TAGB('Heineken 🍺', '#0b7a3e'), name: 'Natpis: Heineken 🍺', d: 'PIVO: natpis uz ime (samo ime, nije službeni logo)', price: 1500 },
+  bd_dr_guinness: { g: 'Guinness', drink: 1, offSale: true, tag: '#2b2118', svg: TAGB('Guinness 🍺', '#2b2118'), name: 'Natpis: Guinness 🍺', d: 'PIVO: natpis uz ime (samo ime, nije službeni logo)', price: 1800 },
+  bd_dr_corona:   { g: 'Corona', drink: 1, offSale: true, tag: '#1f3f8f', svg: TAGB('Corona 🍋', '#1f3f8f'), name: 'Natpis: Corona 🍋', d: 'PIVO: natpis uz ime (samo ime, nije službeni logo)', price: 1800 },
+  bd_dr_pelinkovac: { g: 'Pelinkovac', drink: 1, tag: '#3d5a1e', svg: TAGB('Pelinkovac 🌿', '#3d5a1e'), name: 'Natpis: Pelinkovac 🌿', d: 'LIKER: natpis uz ime (samo ime, nije službeni logo)', price: 2000 },
+  bd_dr_maraschino: { g: 'Maraschino', drink: 1, offSale: true, tag: '#8b1a1a', svg: TAGB('Maraschino 🍒', '#8b1a1a'), name: 'Natpis: Maraschino 🍒', d: 'LIKER: zadarski, natpis uz ime (samo ime, nije službeni logo)', price: 2000 },
+  bd_dr_aperol:   { g: 'Aperol', drink: 1, offSale: true, tag: '#e8590c', svg: TAGB('Aperol 🍊', '#e8590c'), name: 'Natpis: Aperol 🍊', d: 'APERITIV: natpis uz ime (samo ime, nije službeni logo)', price: 2000 },
+  bd_dr_jager:    { g: 'Jägermeister', drink: 1, offSale: true, tag: '#14532d', svg: TAGB('Jägermeister 🦌', '#14532d'), name: 'Natpis: Jägermeister 🦌', d: 'LIKER: natpis uz ime (samo ime, nije službeni logo)', price: 2500 },
+  bd_dr_jack:     { g: "Jack Daniel's", drink: 1, tag: '#26221f', svg: TAGB("Jack Daniel's 🥃", '#26221f'), name: "Natpis: Jack Daniel's 🥃", d: 'VISKI: natpis uz ime (samo ime, nije službeni logo)', price: 3000 },
+  bd_dr_moet:     { g: 'Moët', drink: 1, offSale: true, tag: '#8a6d1d', svg: TAGB('Moët 🍾', '#8a6d1d'), name: 'Natpis: Moët 🍾', d: 'LUKSUZNI ŠAMPANJAC: natpis uz ime (samo ime, nije službeni logo)', price: 4500 },
+  bd_dr_dom:      { g: 'Dom Pérignon', drink: 1, offSale: true, tag: '#123a63', svg: TAGB('Dom Pérignon 🍾', '#123a63'), name: 'Natpis: Dom Pérignon 🍾', d: 'LUKSUZNI ŠAMPANJAC: natpis uz ime (samo ime, nije službeni logo)', price: 6000 },
+  // 🎄 BOŽIĆ: in the shop from 1 December to the Epiphany, on the Christmas shelf
+  bd_x_santa:   { g: '🎅', xmas: true, name: 'Djed Mraz', d: 'BOŽIĆ: Djed Mraz uz tvoje ime', price: 400 },
+  bd_x_tree:    { g: '🎄', xmas: true, name: 'Bor', d: 'BOŽIĆ: okićeni bor uz ime', price: 350 },
+  bd_x_snowman: { g: '⛄', xmas: true, name: 'Snjegović', d: 'BOŽIĆ: snjegović uz ime', price: 300 },
+  bd_x_deer:    { g: '🦌', xmas: true, name: 'Sob', d: 'BOŽIĆ: sob uz ime', price: 300 },
+  bd_x_gift:    { g: '🎁', xmas: true, name: 'Dar', d: 'BOŽIĆ: zamotani dar uz ime', price: 300 },
+  bd_t_xmas:    { g: 'Sretan Božić 🎄', xmas: true, tag: '#c8102e', svg: TAGB('Sretan Božić 🎄', '#c8102e'), name: 'Natpis: Sretan Božić 🎄', d: 'BOŽIĆ: natpis uz ime i iznad zmije', price: 600 },
 };
 const STARTER_PU = ['thinS', 'jumpS', 'thickO', 'sqO']; // (Duh and Bez zidova were taken out: their owners got the price back)
 const STARTER_PRICE = { s: 110, o: 170 };
@@ -1816,8 +1858,8 @@ async function pokePlayer(P, pe) {
 }
 function giftOptions(P) {
   const out = [];
-  for (const [id, it] of Object.entries(SKINS)) if (it.price > 0 && !it.limit && !P.owned.includes(id)) out.push({ id, name: it.name, price: it.price, kind: 'Trag' });
-  for (const [id, it] of Object.entries(BADGES)) if (it.price > 0 && !it.limit && !P.owned.includes(id)) out.push({ id, name: it.name, price: it.price, kind: 'Ikona' });
+  for (const [id, it] of Object.entries(SKINS)) if (it.price > 0 && !it.limit && xmasSells(it) && !P.owned.includes(id)) out.push({ id, name: it.name, price: it.price, kind: 'Trag' });
+  for (const [id, it] of Object.entries(BADGES)) if (it.price > 0 && !it.limit && xmasSells(it) && !P.owned.includes(id)) out.push({ id, name: it.name, price: it.price, kind: 'Ikona' });
   for (const [id, t] of Object.entries(TROLLS)) out.push({ id, name: t.e + ' ' + t.name, price: t.price, kind: 'Zezalica' });
   out.push({ id: 'shield', name: '🛡️ Štit', price: SHIELD_PRICE, kind: 'Zezalica' });
   out.push({ id: 'cham', name: '🧪 Kameleon napitak', price: POTIONS.cham.price, kind: 'Napitak' });
@@ -2198,7 +2240,7 @@ function skinPreview(cv, skinId, color) {
   const xe = w - 10;
   c.beginPath(); for (let x = 10; x <= xe; x += 4) { const y = h / 2 + Math.sin(x / 22) * 12; if (x === 10) c.moveTo(x, y); else c.lineTo(x, y); }
   c.stroke();
-  if (['sk_glowdash', 'sk_blink', 'sk_xmas', 'sk_fart', 'sk_centi', 'sk_gold', 'sk_barbie', 'sk_princess', 'sk_unicorn', 'sk_butterfly', 'sk_flower', 'sk_glitter'].includes(skinId)) { const pts = []; for (let x = 10; x <= xe; x += 4) pts.push(x, h / 2 + Math.sin(x / 22) * 12); skinAfter(c, skinId, pts, 3, { preview: true, color, decoAcc: 30 }); }
+  if (['sk_glowdash', 'sk_blink', 'sk_xmas', 'sk_fart', 'sk_centi', 'sk_gold', 'sk_barbie', 'sk_princess', 'sk_unicorn', 'sk_butterfly', 'sk_flower', 'sk_glitter', 'sk_santa', 'sk_rudolph', 'sk_snowman', 'sk_gifts', 'sk_licitar', 'sk_star', 'sz_snow'].includes(skinId)) { const pts = []; for (let x = 10; x <= xe; x += 4) pts.push(x, h / 2 + Math.sin(x / 22) * 12); skinAfter(c, skinId, pts, 3, { preview: true, color, decoAcc: 30 }); }
 }
 const BX_MAX = 4;
 // the icons someone wears, the main one first; `owned` (when known) drops anything no longer theirs
@@ -2229,6 +2271,16 @@ function scarfPattern(c) {
   x.beginPath(); x.moveTo(0, 0); x.lineTo(6, 0); x.lineTo(0, 6); x.closePath(); x.fill();
   x.beginPath(); x.moveTo(12, 0); x.lineTo(12, 6); x.lineTo(6, 12); x.lineTo(0, 12); x.closePath(); x.fill();
   pt = c.createPattern(t, 'repeat') || '#ff7a1a'; scarfPats.set(c, pt); return pt;
+}
+// diagonal red/white stripes (Bombon, the candy cane); one pattern per canvas context
+const candyPats = new WeakMap();
+function candyPattern(c) {
+  let pt = candyPats.get(c); if (pt) return pt;
+  const t = document.createElement('canvas'); t.width = t.height = 12; const x = t.getContext('2d');
+  x.fillStyle = '#fff6f6'; x.fillRect(0, 0, 12, 12); x.fillStyle = '#e3262e';
+  x.beginPath(); x.moveTo(0, 0); x.lineTo(6, 0); x.lineTo(0, 6); x.closePath(); x.fill();
+  x.beginPath(); x.moveTo(12, 0); x.lineTo(12, 6); x.lineTo(6, 12); x.lineTo(0, 12); x.closePath(); x.fill();
+  pt = c.createPattern(t, 'repeat') || '#e3262e'; candyPats.set(c, pt); return pt;
 }
 function applySkin(c, skinId, color, r, gt, nc) {
   if (LITE) { c.shadowBlur = 0; c.setLineDash([]); c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = (!nc && SKIN_COLOR[skinId]) || color; c.lineWidth = r * 2; return true; }
@@ -2268,12 +2320,19 @@ function applySkin0(c, skinId, color, r, gt) {
     case 'sk_butterfly': c.strokeStyle = '#5fd6c8'; break;
     case 'sk_flower': c.strokeStyle = '#ffb3d1'; break;
     case 'sk_glitter': c.strokeStyle = '#e7a3a9'; c.shadowBlur = 4; c.shadowColor = '#ffe3c2'; break;
+    case 'sk_santa': c.strokeStyle = '#e3262e'; break; // the white fur comes after
+    case 'sk_rudolph': c.strokeStyle = '#8b5a2b'; break;
+    case 'sk_snowman': c.strokeStyle = '#f4fbff'; c.shadowBlur = 6; c.shadowColor = '#bfe6ff'; break;
+    case 'sk_candy': c.strokeStyle = candyPattern(c); break; // red and white stripes, a candy cane
+    case 'sk_gifts': c.strokeStyle = '#1f9d55'; break;
+    case 'sk_licitar': c.strokeStyle = '#d0122f'; break;
+    case 'sk_star': c.strokeStyle = '#ffd23f'; c.shadowBlur = 10; c.shadowColor = '#fff3b0'; break;
   }
 }
 function dayHash(salt) { const d = zDay(Date.now()) + salt; let h = 0; for (const c of d) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
 let offerCache = { k: '', id: '' };
 function dailyOffer() { const k = zDay(Date.now()) + ':' + seasonNow(); if (offerCache.k === k) return offerCache.id; offerCache = { k, id: dailyOfferNow() }; return offerCache.id; }
-function dailyOfferNow() { const pool = [...Object.keys(SKINS), ...Object.keys(BADGES)].filter(k => { const x = SKINS[k] || BADGES[k]; return x.price > 0 && !x.limit && !x.premium && !x.unique && (x.season == null || x.season === seasonNow()); }); return pool[dayHash('offer') % pool.length]; }
+function dailyOfferNow() { const pool = [...Object.keys(SKINS), ...Object.keys(BADGES)].filter(k => { const x = SKINS[k] || BADGES[k]; return x.price > 0 && !x.limit && !x.premium && !x.unique && xmasSells(x) && (x.season == null || x.season === seasonNow()); }); return pool[dayHash('offer') % pool.length]; }
 // ---- surprise boxes. A dearer box holds more coins, better items and a higher chance of a rare animated icon.
 // pRare: an animated premium icon; pItem: a skin / icon / start power-up (the best of `picks` draws); pCoins: coins; otherwise pranks.
 const BOXES = {
@@ -2348,7 +2407,7 @@ function boxLeftToday() { const day = zDay(Date.now()); return profile ? BOX_PER
 function rollBox(kind) {
   const B = BOXES[kind];
   const rare = Object.keys(BADGES).filter(k => BADGES[k].anim && !profile.owned.includes(k));
-  const pool = [...Object.keys(SKINS), ...Object.keys(BADGES), ...STARTER_PU].filter(k => { const x = SKINS[k] || BADGES[k] || {}; return !profile.owned.includes(k) && !x.limit && !(BADGES[k] && BADGES[k].anim) && itemPrice(k) > 0 && !(lockedFor(k) > 0) && (x.season == null || x.season === seasonNow()); });
+  const pool = [...Object.keys(SKINS), ...Object.keys(BADGES), ...STARTER_PU].filter(k => { const x = SKINS[k] || BADGES[k] || {}; return !profile.owned.includes(k) && !x.limit && !(BADGES[k] && BADGES[k].anim) && itemPrice(k) > 0 && !(lockedFor(k) > 0) && xmasSells(x) && (x.season == null || x.season === seasonNow()); });
   if (rare.length && Math.random() < B.pRare) { const k = rare[Math.floor(Math.random() * rare.length)]; profile.owned.push(k); return { rare: k, msg: `🌟 RIJETKO! <b>${esc(BADGES[k].name)}</b> ${BADGES[k].svg}<br><small>animirana premium ikona, vrijedi ${itemPrice(k)}</small>` }; }
   const roll = Math.random();
   if (pool.length && roll < B.pItem) { let best = null; for (let n = 0; n < B.picks; n++) { const k = pool[Math.floor(Math.random() * pool.length)]; if (!best || itemPrice(k) > itemPrice(best)) best = k; } profile.owned.push(best); return { item: best, msg: `🎉 ${esc(itemName(best))}! (vrijedi ${itemPrice(best)})` }; }
@@ -2474,6 +2533,9 @@ function renderDailyShop() {
   $('#goOffer').onclick = (e) => { e.stopPropagation(); goShopItem(id); };
   { const d = box.querySelector('.daily'); if (d) { d.classList.add('tap'); d.onclick = (e) => { if (e.target.closest('[data-info]')) return; goShopItem(id); }; } } // the whole card, not only the button
 }
+// 🎄 Božić in the game: from 1 December to the Epiphany (6 January): the Christmas look, the Christmas shelf and its things
+function xmasOn() { try { const o = localStorage.getItem('vijuga-xmas'); if (o === '1') return true; if (o === '0') return false; } catch (e) {} const d = new Date(); return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6); }
+const xmasSells = (it) => !it.offSale && (!it.xmas || xmasOn()); // (offSale: no longer sold at all)
 function seasonNow() { const m = new Date().getMonth(); return m >= 9 ? (m === 11 ? 1 : 0) : m === 0 ? 1 : m <= 2 ? 2 : 3; } // 0 bundeva (lis–stu), 1 snijeg (pro–sij), 2 ljubav (velj–ožu), 3 ljeto (tra–ruj)
 function ownersOf(id) { return accounts.list.filter(a => Array.isArray(a.owned) && a.owned.includes(id)).length; }
 function limitLeft(id) { const it = SKINS[id] || BADGES[id]; if (!it || !it.limit) return Infinity; return Math.max(0, it.limit - ownersOf(id) - ((auct && auct.active) || []).filter(l => l.item === id).length); }
@@ -2499,7 +2561,7 @@ function armTap(b, cost) {
 }
 let shopFilter = 'all', shopCat = 'all';
 // the shop's categories in a few groups (the top row); a group shows all its categories, a chip under it one of them
-const SHOP_GROUPS = { g_box: ['boxes'], g_snake: ['skins', 'fx', 'pu', 'bgs'], g_icons: ['badges', 'brands', 'local', 'tags', 'live', 'weather', 'crypto'], g_fun: ['trolls', 'potions', 'chatc'], g_prem: ['premium', 'lux', 'unique'] };
+const SHOP_GROUPS = { g_xmas: ['xmas'], g_box: ['boxes'], g_snake: ['skins', 'fx', 'pu', 'bgs'], g_icons: ['badges', 'brands', 'local', 'tags', 'live', 'weather', 'crypto'], g_fun: ['trolls', 'potions', 'chatc'], g_prem: ['premium', 'lux', 'unique'] };
 const SHOP_SUBS = { x_local: ['local', 'tags'], x_live: ['live', 'weather', 'crypto'] }; // one chip for several shelves
 const CAT_GROUP = Object.fromEntries(Object.entries(SHOP_GROUPS).flatMap(([g, cs]) => cs.map(c => [c, g])).concat([['x_local', 'g_icons'], ['x_live', 'g_icons']]));
 const shopCatShows = (cat) => shopCat === 'all' || cat === shopCat || (SHOP_GROUPS[shopCat] || []).includes(cat) || (SHOP_SUBS[shopCat] || []).includes(cat);
@@ -2523,6 +2585,7 @@ function renderShopNow() {
   const make = (box, items, kind) => {
     box.innerHTML = '';
     items.forEach(([id, it]) => {
+      if (it.offSale && !(profile && profile.owned.includes(id))) return; // no longer sold: only whoever has it sees it
       const owned = profile && profile.owned.includes(id), eq = profile && (kind === 'badge' ? badgeIds(profile.eq, profile.owned).includes(id) : profile.eq[kind] === id);
       const d = document.createElement('div'); d.className = 'item' + (eq ? ' eq' : ''); d.dataset.id = id; d.dataset.owned = owned ? '1' : '0'; if (it.premium) d.dataset.premium = '1';
       const prev = document.createElement('div'); prev.className = 'prev';
@@ -2550,9 +2613,15 @@ function renderShopNow() {
   };
   make($('#shopFanSkins'), Object.entries(SKINS).filter(([, it]) => it.fan), 'skin');
   make($('#shopGirlSkins'), Object.entries(SKINS).filter(([, it]) => it.girl), 'skin');
-  make($('#shopSkins'), Object.entries(SKINS).filter(([id, it]) => !it.premium && !it.girl && (it.season == null || it.season === seasonNow() || (profile && profile.owned.includes(id)))), 'skin');
+  { const mine = (id) => !!(profile && profile.owned.includes(id)), on = xmasOn();
+    const XO = ['sk_santa', 'sk_rudolph', 'sk_snowman', 'sk_licitar', 'sk_star', 'sk_gifts', 'sk_candy', 'sk_xmas', 'sz_snow'], xo = (id) => { const i = XO.indexOf(id); return i < 0 ? 99 : i; };
+    make($('#shopXmasSkins'), Object.entries(SKINS).filter(([id, it]) => it.xmas && (on || mine(id))).sort((a, b) => xo(a[0]) - xo(b[0])), 'skin');
+    make($('#shopXmasBadges'), Object.entries(BADGES).filter(([id, it]) => it.xmas && (on || mine(id))), 'badge');
+    const xb = document.querySelector('#tab-shop .xmasbox'); if (xb) xb.hidden = !(on || $('#shopXmasSkins').children.length || $('#shopXmasBadges').children.length);
+    const xc = document.querySelector('#shopCats [data-c="g_xmas"]'); if (xc) xc.hidden = !!(xb && xb.hidden); }
+  make($('#shopSkins'), Object.entries(SKINS).filter(([id, it]) => !it.premium && !it.girl && !it.xmas && (it.season == null || it.season === seasonNow() || (profile && profile.owned.includes(id)))), 'skin');
   make($('#shopPremiumSkins'), Object.entries(SKINS).filter(([, it]) => it.premium), 'skin');
-  make($('#shopBadges'), Object.entries(BADGES).filter(([, it]) => !it.local && !it.unique && !it.premium && !it.crypto && !it.wx && !it.live && !it.fun && !it.brand && !it.drink && !it.earn), 'badge');
+  make($('#shopBadges'), Object.entries(BADGES).filter(([, it]) => !it.local && !it.unique && !it.premium && !it.crypto && !it.wx && !it.live && !it.fun && !it.brand && !it.drink && !it.earn && !it.xmas), 'badge');
   make($('#shopBrands'), Object.entries(BADGES).filter(([, it]) => it.brand), 'badge');
   make($('#shopDrinks'), Object.entries(BADGES).filter(([, it]) => it.drink), 'badge');
   make($('#shopFun'), Object.entries(BADGES).filter(([, it]) => it.fun && !it.dalm), 'badge');
@@ -2561,7 +2630,7 @@ function renderShopNow() {
   make($('#shopPremiumBadges'), Object.entries(BADGES).filter(([, it]) => it.premium), 'badge');
   make($('#shopUnique'), Object.entries(BADGES).filter(([, it]) => it.unique), 'badge');
   make($('#shopLocal'), Object.entries(BADGES).filter(([, it]) => it.local && !it.tag), 'badge');
-  make($('#shopTags'), Object.entries(BADGES).filter(([, it]) => it.tag && !it.fun && !it.drink && !it.earn), 'badge');
+  make($('#shopTags'), Object.entries(BADGES).filter(([, it]) => it.tag && !it.fun && !it.drink && !it.earn && !it.xmas), 'badge');
   make($('#shopCrypto'), Object.entries(BADGES).filter(([, it]) => it.crypto && !it.gold), 'badge');
   make($('#shopLive'), Object.entries(BADGES).filter(([, it]) => it.live || it.gold), 'badge');
   const prb = $('#shopPremium'), bgb = $('#shopBgs');
@@ -3068,6 +3137,30 @@ function announceUnique() {
   if (n) n.querySelector('[data-go-shop]').onclick = () => { n.remove(); showTab('shop'); const u = $('.uniquebox'); if (u) u.scrollIntoView({ behavior: 'smooth' }); };
 }
 setTimeout(announceUnique, 5000);
+// 🎄 the Christmas look: built once, only from 1 December to the Epiphany
+function xmasLook() {
+  const on = xmasOn(); document.documentElement.classList.toggle('xmas', on);
+  if (!on) { ['xsnow', 'xlights', 'xhello'].forEach(id => { const e = document.getElementById(id); if (e) e.remove(); }); return; }
+  if (!document.getElementById('xsnow')) {
+    const sn = document.createElement('div'); sn.id = 'xsnow'; sn.setAttribute('aria-hidden', 'true');
+    let h = ''; for (let i = 0; i < 20; i++) { const sz = 7 + Math.random() * 8, t = 9 + Math.random() * 10; h += `<i style="left:${(Math.random() * 100).toFixed(1)}%;font-size:${sz.toFixed(0)}px;--t:${t.toFixed(1)}s;--d:${(-Math.random() * t).toFixed(1)}s;--dx:${((Math.random() - .5) * 90).toFixed(0)}px;opacity:${(.3 + Math.random() * .35).toFixed(2)}">${['❄', '❅', '•', '❆'][i % 4]}</i>`; }
+    sn.innerHTML = h; document.body.appendChild(sn);
+  }
+  const hd = document.querySelector('header.brand');
+  if (hd && !document.getElementById('xlights')) {
+    const L = document.createElement('div'); L.id = 'xlights'; L.className = 'xlights'; L.setAttribute('aria-hidden', 'true');
+    const C = ['#ff3b3b', '#ffd23f', '#3ddc97', '#4cc9f0', '#ff7de9', '#ffffff'];
+    L.innerHTML = Array.from({ length: 40 }, (_, i) => `<i style="--c:${C[i % C.length]};--d:${((i * 0.37) % 1.9).toFixed(2)}s"></i>`).join('');
+    hd.after(L);
+  }
+  if (hd && !document.getElementById('xhello')) {
+    const g = document.createElement('div'); g.id = 'xhello'; g.className = 'xhello';
+    g.innerHTML = `<span class="xs" aria-hidden="true">🎅</span><p><b>Sretan Božić!</b> U trgovini je stigla polica <b>🎄 Božić</b>: Djed Mraz, Rudolf, Snjegović, Licitar, Betlehemska zvijezda… samo do Sveta tri kralja.</p><button type="button">🎄 Pogledaj</button>`;
+    g.querySelector('button').onclick = () => { navGo('shop'); setTimeout(() => { const b = document.querySelector('#shopCats [data-c="g_xmas"]'); if (b && !b.hidden) b.click(); }, 60); };
+    (document.getElementById('xlights') || hd).after(g);
+  }
+}
+xmasLook();
 // ---- one version for everybody. After every release ALL pages refresh: an old page does not know the newest things,
 // and an old page that hosts or watches a match mixes old and new for everybody (a new trail seen in its colour by some
 // and as a plain colour by others). Nobody is thrown out of a running round: a player refreshes when the match is over
@@ -3075,7 +3168,7 @@ setTimeout(announceUnique, 5000);
 // notice (the lobby: back in it, ready). A message being typed or a voice message being recorded is finished first.
 // version.txt is looked at 8 s after the start, then every minute, when the game comes back on the screen, and at once
 // when somebody in the room runs another build (bv in the presence).
-const BUILD = '27711bf4ecaf';
+const BUILD = '11345c129c45';
 let verAt = 0;
 async function checkVersion() {
   if (BUILD.charAt(0) === '_') return; // the bare source, not a build
@@ -3569,7 +3662,7 @@ function bounds() { const i = G.inset; return { l: i, t: i, r: W - i, b: H - i }
 // ---------- grid ----------
 function cellIdx(x, y) { const gx = x / CELL | 0, gy = y / CELL | 0; if (gx < 0 || gy < 0 || gx >= GW || gy >= GH) return -1; return gy * GW + gx; }
 // the colour a player is shown with everywhere (HUD, labels, results): the trail colour when the skin recolours the trail
-const SKIN_COLOR = { sk_barbie: '#ff2fa0', sk_princess: '#c58cff', sk_unicorn: '#f3a6ff', sk_butterfly: '#5fd6c8', sk_flower: '#ffb3d1', sk_glitter: '#e7a3a9', sk_xmas: '#1e9e4a', sk_fart: '#8f9e46', sk_centi: '#b5652b', sk_funcuti: '#ff7a1a', sk_hajduk: '#ffffff', sk_dinamo: '#2a6cf0', sk_gold: '#f2c200', sk_boat: '#4cc9f0', sk_dog: '#b07a4f', sk_dragon: '#1f8a4c', sk_galaxy: '#7a5cff', sk_bolt: '#e8fbff', sz_pumpkin: '#ff8c1a', sz_snow: '#e9f6ff', sz_love: '#ff5d9e', sz_sun: '#ffb020', sk_diamond: '#9fe9ff', sk_rainbow: null };
+const SKIN_COLOR = { sk_santa: '#e3262e', sk_rudolph: '#8b5a2b', sk_snowman: '#f4fbff', sk_candy: '#ef5b66', sk_gifts: '#1f9d55', sk_licitar: '#d0122f', sk_star: '#ffd23f', sk_barbie: '#ff2fa0', sk_princess: '#c58cff', sk_unicorn: '#f3a6ff', sk_butterfly: '#5fd6c8', sk_flower: '#ffb3d1', sk_glitter: '#e7a3a9', sk_xmas: '#1e9e4a', sk_fart: '#8f9e46', sk_centi: '#b5652b', sk_funcuti: '#ff7a1a', sk_hajduk: '#ffffff', sk_dinamo: '#2a6cf0', sk_gold: '#f2c200', sk_boat: '#4cc9f0', sk_dog: '#b07a4f', sk_dragon: '#1f8a4c', sk_galaxy: '#7a5cff', sk_bolt: '#e8fbff', sz_pumpkin: '#ff8c1a', sz_snow: '#e9f6ff', sz_love: '#ff5d9e', sz_sun: '#ffb020', sk_diamond: '#9fe9ff', sk_rainbow: null };
 function dispColor(p) { if (!p) return '#fff'; { const m = mimicOf(p); if (m) p = m; } if (p.skin === 'sk_rainbow') return `hsl(${((G ? G.gt : 0) * 160) % 360} 90% 62%)`; return (!p.nc && SKIN_COLOR[p.skin]) || p.color; }
 // Two snakes that read as the same colour (a gold trail next to the yellow snake, the orange scarf next to the orange
 // snake…) are told apart before the match starts: the player with the lower level, then fewer matches, changes. A trail
@@ -3582,7 +3675,7 @@ function sameColor(a, b) {
   const grey = (X) => X.s < 0.22 || X.l > 0.9 || X.l < 0.12; if (grey(A) || grey(B)) return grey(A) && grey(B) && Math.abs(A.l - B.l) < 0.16;
   const dh = Math.min(Math.abs(A.h - B.h), 360 - Math.abs(A.h - B.h)); return dh < 20 && Math.abs(A.l - B.l) < 0.18;
 }
-const PATTERN_SKINS = new Set(['sk_rainbow', 'sk_funcuti', 'sk_unicorn']); // a pattern (rainbow, the Funcuti scarf stripes) never looks like a plain colour
+const PATTERN_SKINS = new Set(['sk_rainbow', 'sk_funcuti', 'sk_unicorn', 'sk_candy']); // a pattern (rainbow, the Funcuti scarf stripes) never looks like a plain colour
 const lookColor = (p) => PATTERN_SKINS.has(p.skin) && !p.nc ? null : (!p.nc && SKIN_COLOR[p.skin]) || p.color;
 function rankOfSlug(slug, mine) { const a = mine && profile ? profile : slug ? accounts.list.find(x => x.slug === slug) : null; return a ? [levelOf(a).lv, Number(a.matches) || 0] : [0, 0]; }
 const rankOf = (p) => p.human ? rankOfSlug(p.slug, p.mine) : [-1, 0];
@@ -3700,7 +3793,7 @@ function skinAfter(c, skin, pts, r, p) {
     c.strokeStyle = '#e3a466'; c.lineWidth = Math.max(1.1, r * 0.42); c.stroke(legs);
     c.strokeStyle = 'rgba(60,25,8,.55)'; c.lineWidth = Math.max(0.6, r * 0.25); c.stroke(rings); c.restore();
   }
-  const DECO = { sk_boat: 9, sk_dog: 26, sk_dragon: 7, sk_galaxy: 4, sk_bolt: 12, sz_snow: 30, sz_love: 42, sk_fart: 46, sk_barbie: 26, sk_princess: 11, sk_unicorn: 22, sk_butterfly: 58, sk_flower: 34, sk_glitter: 5 };
+  const DECO = { sk_santa: 5, sk_rudolph: 16, sk_snowman: 15, sk_gifts: 44, sk_licitar: 7, sk_star: 6, sk_boat: 9, sk_dog: 26, sk_dragon: 7, sk_galaxy: 4, sk_bolt: 12, sz_snow: 30, sz_love: 42, sk_fart: 46, sk_barbie: 26, sk_princess: 11, sk_unicorn: 22, sk_butterfly: 58, sk_flower: 34, sk_glitter: 5 };
   if (DECO[skin] && p && pts.length >= 4) {
     // decorations are spaced by distance travelled (the trail comes in tiny pieces)
     c.save(); c.shadowBlur = 0; c.setLineDash([]);
@@ -3723,6 +3816,12 @@ function skinAfter(c, skin, pts, r, p) {
       else if (skin === 'sk_unicorn') { c.fillStyle = `hsl(${(p.decoN * 47) % 360} 90% 80%)`; c.font = `${Math.round(r * 2.4)}px sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('★', x1 + nx * side * r * 2, y1 + ny * side * r * 2); }
       else if (skin === 'sk_butterfly' || skin === 'sk_flower') { c.font = `${Math.round(r * (skin === 'sk_flower' ? 2.8 : 3.2))}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(skin === 'sk_flower' ? '🌸' : '🦋', x1 + nx * side * r * 2.3, y1 + ny * side * r * 2.3); }
       else if (skin === 'sk_glitter') { const o = (Math.random() - .5) * r * 2.4; c.fillStyle = ['#fff6d6', '#ffd1dc', '#ffffff', '#ffc46b'][(Math.random() * 4) | 0]; c.fillRect(x1 + nx * o - 0.75, y1 + ny * o - 0.75, 1.5, 1.5); }
+      else if (skin === 'sk_santa') { c.fillStyle = '#ffffff'; c.beginPath(); c.arc(x1 + nx * side * r * 0.95, y1 + ny * side * r * 0.95, Math.max(1, r * 0.55), 0, 6.283); c.fill(); } // the fur along the edge
+      else if (skin === 'sk_rudolph') { c.fillStyle = p.decoN % 3 ? '#ffd76a' : '#fff2c2'; c.font = `${Math.round(r * 2.4)}px sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('✦', x1 + nx * side * r * 1.9, y1 + ny * side * r * 1.9); }
+      else if (skin === 'sk_snowman') { c.fillStyle = '#1b1f26'; c.beginPath(); c.arc(x1, y1, Math.max(0.9, r * 0.42), 0, 6.283); c.fill(); } // the coal buttons
+      else if (skin === 'sk_gifts') { c.font = `${Math.round(r * 3.1)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('🎁', x1 + nx * side * r * 2.3, y1 + ny * side * r * 2.3); }
+      else if (skin === 'sk_licitar') { if (p.decoN % 9 === 0) { c.font = `${Math.round(r * 2.8)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('❤️', x1 + nx * side * r * 2.2, y1 + ny * side * r * 2.2); } else { c.fillStyle = '#fff4f4'; c.beginPath(); c.arc(x1 + nx * side * r * 0.35, y1 + ny * side * r * 0.35, Math.max(0.7, r * 0.3), 0, 6.283); c.fill(); } } // the sugar icing
+      else if (skin === 'sk_star') { if (p.decoN % 7 === 0) { c.fillStyle = '#fff7cc'; c.font = `${Math.round(r * 2.6)}px sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('✦', x1 + nx * side * r * 2, y1 + ny * side * r * 2); } else { const o = (Math.random() - .5) * r * 2.4; c.fillStyle = ['#fff6d6', '#ffe27a', '#ffffff'][(Math.random() * 3) | 0]; c.fillRect(x1 + nx * o - 0.75, y1 + ny * o - 0.75, 1.5, 1.5); } }
       else if (skin === 'sz_love') { c.font = `${Math.round(r * 3)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('💘', x1 + nx * side * r * 2.2, y1 + ny * side * r * 2.2); }
     }
     c.restore();
@@ -4660,7 +4759,8 @@ function render() {
     ctx.beginPath(); ctx.arc(p.x, p.y, hr, 0, 6.283); ctx.fillStyle = has(p, 'reverse') ? '#ffffff' : hc; ctx.fill();
     if (p.skin === 'sk_centi' && p.alive && !LITE) drawCentiHead(ctx, p.x, p.y, p.a, hr);
     if (p.skin === 'sk_barbie' && p.alive && !LITE) { ctx.save(); ctx.font = '17px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('👑', p.x, p.y - 1); ctx.restore(); } // the crown sits upright, whichever way she goes
-    if ((p.skin === 'sk_dragon' || p.skin === 'sk_boat' || p.skin === 'sk_dog' || p.skin === 'sk_xmas' || p.skin === 'sk_princess' || p.skin === 'sk_unicorn' || p.skin === 'sk_butterfly') && p.alive && !LITE) { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a + (Math.cos(p.a) < 0 ? Math.PI : 0)); if (Math.cos(p.a) < 0) ctx.scale(-1, 1); ctx.font = '22px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText({ sk_xmas: '🎅', sk_dragon: '🐉', sk_boat: '⛵', sk_dog: '🐶', sk_princess: '👸', sk_unicorn: '🦄', sk_butterfly: '🦋' }[p.skin], 0, 0); ctx.restore(); }
+    if ((p.skin === 'sk_star' || p.skin === 'sk_licitar') && p.alive && !LITE) { ctx.save(); ctx.font = '18px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.skin === 'sk_star' ? '🌟' : '❤️', p.x, p.y - 1); ctx.restore(); } // upright, whichever way it goes
+    if ((p.skin === 'sk_dragon' || p.skin === 'sk_boat' || p.skin === 'sk_dog' || p.skin === 'sk_xmas' || p.skin === 'sk_princess' || p.skin === 'sk_unicorn' || p.skin === 'sk_butterfly' || p.skin === 'sk_santa' || p.skin === 'sk_rudolph' || p.skin === 'sk_snowman' || p.skin === 'sk_gifts' || p.skin === 'sk_candy') && p.alive && !LITE) { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a + (Math.cos(p.a) < 0 ? Math.PI : 0)); if (Math.cos(p.a) < 0) ctx.scale(-1, 1); ctx.font = '22px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText({ sk_xmas: '🎅', sk_santa: '🎅', sk_rudolph: '🦌', sk_snowman: '⛄', sk_gifts: '🎁', sk_candy: '🍬', sk_dragon: '🐉', sk_boat: '⛵', sk_dog: '🐶', sk_princess: '👸', sk_unicorn: '🦄', sk_butterfly: '🦋' }[p.skin], 0, 0); ctx.restore(); }
     { const pm = p.alive && net && G.phase !== 'run' ? prankMarkOf(p) : null; if (pm) { const bob = Math.sin(performance.now() / 160) * 3; ctx.save(); ctx.font = '22px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(pm.e, p.x, p.y - hr - 30 + bob); ctx.restore(); } }
     // while the snakes move nothing rides above them (icons, tags, prank marks, chat): the arena stays clean
     // the survivor of the round rides a victory lap with a crown above the head (and their own icon above the crown)
@@ -4907,6 +5007,7 @@ function achBtnHtml(P) { const got = achOf(P), last = got.slice(-6).map(a => a.e
 // newest one with the number not seen yet, the window lists them with a button straight to the thing, the shop marks the
 // new items, a returning player is told once, and the master can send one entry to every phone with notifications on.
 const NEWS = [
+  { id: 'bozic', d: '2026-12-01', e: '🎄', t: 'Božić u Vijugi: nova polica s Djedom Mrazom', x: 'Vijuga je u božićnom ruhu, a u trgovini je nova polica 🎄 Božić: tragovi Djed Mraz 🎅, Rudolf 🦌, Snjegović ⛄, Bombon 🍬, Darovi 🎁, Licitar ❤️ i Betlehemska zvijezda 🌟, uz njih Božićni i Snježni, te božićne ikone i natpis Sretan Božić. U trgovini su samo do Sveta tri kralja (6. siječnja), a kupljeno ostaje zauvijek. Pospremljena je i trgovina: natpisi pića koje nitko nije uzeo (Ožujsko, Guinness, Corona, Aperol, Jägermeister, Moët…) više se ne prodaju.', go: 'shop:g_xmas', b: 'Pogledaj Božić' },
   { id: 'zasve', d: '2026-11-15', e: '🌍', t: 'Zezalice za cijelu mapu, parfem koji te prati, novi Kameleon', x: 'Nove zezalice pogađaju SVE u meču osim tebe: 🌫️ Magla za sve, 🌑 Mrak za sve, 🌋 Potres za sve i 🪩 Disko za sve (Trgovina → Zezalice). 🌸 Parfem sad putuje s tvojom glavom i oblak je malo širi. 🧪 Kameleon: 15 s svaki protivnik te vidi u SVOJOJ boji i sa svojim tragom, pa ne zna gdje je on, a gdje ti.', go: 'shop:trolls', b: 'Pogledaj zezalice' },
   { id: 'princeze', d: '2026-11-15', e: '👑', t: 'Nova kolekcija tragova: Za princeze', x: 'Barbie 👑 (jarko roza, kruna na glavi i iskrice), Princeza 👸 (biseri), Jednorog 🦄 (pastelna duga i zvjezdice), Leptirić 🦋, Cvjetić 🌸 i Šljokice ✨. U Trgovini → Skinovi traga, na vlastitoj polici.', go: 'shop:skins', b: 'Pogledaj tragove' },
   { id: 'glas2', d: '2026-11-14', e: '🎤', t: 'Glasovne poruke: bez kašnjenja, čišći zvuk, igra ne zapinje', x: 'Drži 🎤 i odmah govori: prva riječ se više ne gubi (mikrofon ostaje spreman još malo nakon poruke, a poruka počinje i trenutak prije pritiska). Zvuk je dvostruko čišći, a poruka putuje zasebno, pa se meč više ne zaustavi dok netko šalje glasovnu.', go: 'chat', b: 'Otvori chat' },
@@ -4975,7 +5076,7 @@ function tellNews() {
   if (!$('#game').hidden) { setTimeout(tellNews, 20000); return; }
   const seen = newsSeen(); if (!seen) { try { localStorage.setItem('vijuga-news-seen', '[]'); } catch (e) {} return; }
   const fresh = newsUnseen(); if (!fresh.length) return;
-  let told = []; try { told = JSON.parse(localStorage.getItem('vijuga-news-told') || '[]'); } catch (e) {} if (fresh.every(n => told.includes(n.id))) return;
+  let told = []; try { told = JSON.parse(localStorage.getItem('vijuga-news-told') || '[]'); } catch (e) {} if (!Array.isArray(told)) told = []; if (fresh.every(n => told.includes(n.id))) return;
   try { localStorage.setItem('vijuga-news-told', JSON.stringify(NEWS.map(n => n.id))); } catch (e) {}
   const n = notify(`🆕 <b>Novo u igri:</b> ${esc(fresh[0].t)}${fresh.length > 1 ? ` <small>i još ${fresh.length - 1}</small>` : ''}`, { ms: 15000, actions: '<button class="pingbtn" type="button" data-news="1">Pogledaj</button>' });
   if (n) n.querySelector('[data-news]').onclick = () => { n.remove(); showNews(); };
@@ -8135,7 +8236,7 @@ $('#soundBtn').style.opacity = soundOn ? 1 : .4;
 
 renderMe(); renderPlayers(); renderSettings(); renderLegend(); renderShop(); showTab(curTab); pvStart();
 initCapabilities();
-window.__vijuga = { voiceCodec: { adpcmEncode, adpcmDecode, voicePrep, wavBlob, sendVoiceClip, voiceFetch }, get mic() { return mic; }, micClose, micPreroll, setSteer, get steerScreen() { return steerScreen; }, facts: { FACTS, WORDS, FACT_TOPICS, nextFact, markFact, factSeen, factReward, wordOfDay, setOn: setFactsOn }, renderOnbar, showLeaveAsk, togglePause, showIgMsg, get igLog() { return igLog.slice(); }, showHotPicker, hotKey, hotChoices, toast, maybePushPop, showPushPop, pushState, renderCallAll, callAll, goShopItem, dailyOffer, checkVersion, offerUpdate, get newBuild() { return newBuild; }, claimStreak, get voiceState() { return { unlocked: voiceUnlocked, now: !!voiceNow, queue: voiceQ.length, later: !!voiceLater, pill: !!voicePill.shown }; }, playVoice, unlockVoice, sendVoiceUrl: (url) => { chatN++; netPresence({ msg: ['🎤 glasovna poruka', chatN, Date.now(), url] }); collectChat(); }, voiceWav, lockZoom, waDigestText, showWaDigest, matchShareText, collectGifts, showGift, srvOp, srvChanged, get G() { return G; }, get owner() { return owner; }, get GW() { return GW; }, get net() { return net; }, get profile() { return profile; }, get roomState() { return roomState; }, get setup() { return setup; }, get myPres() { return myPres; }, get queue() { return queueList(); }, BUILD, checkVersion, killMany, victoryFx, deathFx, get vsShow() { return vsShow; }, get tparts() { return tparts; }, showAchievements, ACH, achOf, sendTroll, prankMarkOf, payTour, loadTours, get tours() { return tours; }, showTrollPreview, paintTroll, receiveTroll, prankMarks, lvReq, lockedFor, BOX_LV, levelOf, findHost, liveHost, liveHosts, hostRoom, hostConflict, startNow, lobbyState, hostStale, drawAnim, navGo, openChat, sendChat, chatUnseen, get chatLog() { return chatLog; }, cryptoTick, cryptoText, cryptoPx, openBox, rollBox, checkReferrals, get accounts() { return accounts; }, claimStreak, streakState, dailyGreeting, BOXES, startGame, hostStart, hostSend, showResults, receiveTroll, luxStart, setFacts: (f) => { funFacts = f; }, humanIn: (p) => humanIn(p), get roomNs() { return roomNs; }, get trollFx() { return trollFx; }, saveProfile, stamp, bounds, get W() { return W; }, get H() { return H; }, fixColorClashes, sameColor, badgeIds, setBadges, wearBadge, get trailLights() { return trailLights; }, chatCC, pushChat, renderChat, weatherText, wxNow, wxFetch, renderTickers, SKIN_COLOR, COLORS, pokePlayer, showPlayer, showProfile, renderPushNag, dispColor, liveFetch, fanBonus, showClubTable, get liveNow() { return liveNow; }, isNight, get luxFx() { return luxFx; }, luxGate, showLuxPreview, showNews, PREMIUM, drawLux, entranceOf, BADGES, SKINS, EFFECTS, TROLLS, POWERUPS, STARTER_PU, itemPrice, SHIELD_PRICE, POTIONS, XP_BOXES, openXpBox, buyPotion, useCham, drinkCham, xpOf, levelOf, startSpectate, showWatchers, spectators, applyPu, spawnPrivate, srvUpdating, showDigestShare, digestText, digestImage, PREM_PU, liveText, teleport, useWeapon, tryJump, localJump, sprayPerfume, usePerfume, setLite, get LITE() { return LITE; }, speedOf, fixColorClashes, lookColor, colorNote, WEAPONS };
+window.__vijuga = { RETIRED_PU, refundRetired, voiceCodec: { adpcmEncode, adpcmDecode, voicePrep, wavBlob, sendVoiceClip, voiceFetch }, get mic() { return mic; }, micClose, micPreroll, setSteer, get steerScreen() { return steerScreen; }, facts: { FACTS, WORDS, FACT_TOPICS, nextFact, markFact, factSeen, factReward, wordOfDay, setOn: setFactsOn }, renderOnbar, showLeaveAsk, togglePause, showIgMsg, get igLog() { return igLog.slice(); }, showHotPicker, hotKey, hotChoices, toast, maybePushPop, showPushPop, pushState, renderCallAll, callAll, goShopItem, dailyOffer, checkVersion, offerUpdate, get newBuild() { return newBuild; }, claimStreak, get voiceState() { return { unlocked: voiceUnlocked, now: !!voiceNow, queue: voiceQ.length, later: !!voiceLater, pill: !!voicePill.shown }; }, playVoice, unlockVoice, sendVoiceUrl: (url) => { chatN++; netPresence({ msg: ['🎤 glasovna poruka', chatN, Date.now(), url] }); collectChat(); }, voiceWav, lockZoom, waDigestText, showWaDigest, matchShareText, collectGifts, showGift, srvOp, srvChanged, get G() { return G; }, get owner() { return owner; }, get GW() { return GW; }, get net() { return net; }, get profile() { return profile; }, get roomState() { return roomState; }, get setup() { return setup; }, get myPres() { return myPres; }, get queue() { return queueList(); }, BUILD, checkVersion, killMany, victoryFx, deathFx, get vsShow() { return vsShow; }, get tparts() { return tparts; }, showAchievements, ACH, achOf, sendTroll, prankMarkOf, payTour, loadTours, get tours() { return tours; }, showTrollPreview, paintTroll, receiveTroll, prankMarks, lvReq, lockedFor, BOX_LV, levelOf, findHost, liveHost, liveHosts, hostRoom, hostConflict, startNow, lobbyState, hostStale, drawAnim, navGo, openChat, sendChat, chatUnseen, get chatLog() { return chatLog; }, cryptoTick, cryptoText, cryptoPx, openBox, rollBox, checkReferrals, get accounts() { return accounts; }, claimStreak, streakState, dailyGreeting, BOXES, startGame, hostStart, hostSend, showResults, receiveTroll, luxStart, setFacts: (f) => { funFacts = f; }, humanIn: (p) => humanIn(p), get roomNs() { return roomNs; }, get trollFx() { return trollFx; }, saveProfile, stamp, bounds, get W() { return W; }, get H() { return H; }, fixColorClashes, sameColor, badgeIds, setBadges, wearBadge, get trailLights() { return trailLights; }, chatCC, pushChat, renderChat, weatherText, wxNow, wxFetch, renderTickers, SKIN_COLOR, COLORS, pokePlayer, showPlayer, showProfile, renderPushNag, dispColor, liveFetch, fanBonus, showClubTable, get liveNow() { return liveNow; }, isNight, get luxFx() { return luxFx; }, luxGate, showLuxPreview, showNews, PREMIUM, drawLux, entranceOf, BADGES, SKINS, EFFECTS, TROLLS, POWERUPS, STARTER_PU, itemPrice, SHIELD_PRICE, POTIONS, XP_BOXES, openXpBox, buyPotion, useCham, drinkCham, xpOf, levelOf, startSpectate, showWatchers, spectators, applyPu, spawnPrivate, srvUpdating, showDigestShare, digestText, digestImage, PREM_PU, liveText, teleport, useWeapon, tryJump, localJump, sprayPerfume, usePerfume, setLite, get LITE() { return LITE; }, speedOf, fixColorClashes, lookColor, colorNote, WEAPONS };
 })();
 </script>
 
