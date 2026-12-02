@@ -414,6 +414,7 @@ body.lite .badges, body.lite #ticker, body.lite #gTicker { display: none !import
 body.lite .roompick .hint { display: none; }
 .callall { margin: 0 0 10px; display: grid; gap: 4px; } .callall:empty { display: none; } .callrow { display: flex; gap: 8px 10px; align-items: center; flex-wrap: wrap; } .callrow .hint { flex: 1 1 160px; }
 .wchip em { font-style: normal; font-size: 18px; } .wchip i { font-style: normal; }
+.wchip.askit { color: var(--fg); font-family: inherit; cursor: pointer; border-color: rgba(255,181,71,.55); } .wchip.askit i { font-style: normal; }
 .wchip { max-width: 100%; min-width: 0; text-align: left; } .wchip > span { min-width: 0; overflow-wrap: anywhere; } .wchip em { flex: none; min-width: 0; max-width: 62%; overflow: hidden; } .wchip .cbd .cp { max-width: 6em; } /* a live icon's long text never widens the wardrobe */
 .wchip canvas.wprev { width: 56px; height: 16px; border-radius: 4px; }
 .me button#profBtn { color: var(--fg); }
@@ -1684,6 +1685,7 @@ function showPlayer(slug) {
     <span class="label">Pozadine arene</span><div class="wrow">${Object.keys(PREMIUM).filter(k => PREMIUM[k].bg && P.owned.includes(k)).map(k => chip(P.eq.bg === k, PREMIUM[k].name.replace('Arena: ', ''), `<em>${PREMIUM[k].e}</em>`)).join('') || none}</div>
     <span class="label">Premium i luksuz</span>${premiumListHtml(P)}
     <span class="label">Zezalice u džepu</span><div class="wrow">${inv.map(([k, v]) => chip(false, `${TROLLS[k].name} ×${v}`, `<em>${TROLLS[k].e}</em>`)).join('') || none}</div>
+    ${(() => { const ask = profile ? P.owned.filter(k => listable(k) && !profile.owned.includes(k)) : []; return ask.length ? `<span class="label">🙋 Ima ono čega nema u trgovini <small>dodirni: na Aukciji otvaraš zahtjev za kupnju, a ${esc(P.name)} (i tko je još ima) dobiva obavijest</small></span><div class="wrow">${ask.map(k => `<button type="button" class="wchip askit" data-ask="${k}"><em>${SKINS[k] ? '〰️' : badgeGlyph(k) || '—'}</em><span>${esc(itemName(k))}</span><i>🙋</i></button>`).join('')}</div>` : ''; })()}
     ${myRole() === 'master' ? `<div class="rolepick"><b>Uloga</b>${[['', 'Igrač'], ['moderator', '🛡️ Moderator'], ['turnir', '🏆 Voditelj turnira'], ['admin', '⭐ Admin']].map(([k, n]) => `<button type="button" class="rp ${roleOfSlug(P.slug) === k ? 'on' : ''}" data-r="${k}">${n}</button>`).join('')}</div>` : ''}
     ${myRole() === 'master' ? `<div class="rolepick"><b>Pokloni</b><button type="button" class="rp" id="pGrant">💰 Zlatnici</button><button type="button" class="rp" id="pGrantItem">🎁 Zezalica</button><button type="button" class="rp" id="pGrantGirl">👑 Kolekcija za princeze</button></div>` : ''}
     ${canMute() && roleOfSlug(P.slug) !== 'master' ? `<div class="rolepick"><b>Chat</b>${mutedUntil(P.slug) ? '<button type="button" class="mu" data-m="0">🔊 Ukini utišavanje</button>' : [[10, '🔇 10 min'], [60, '🔇 1 h'], [1440, '🔇 1 dan']].map(([m, n]) => `<button type="button" class="mu" data-m="${m}">${n}</button>`).join('')}</div>` : ''}
@@ -1694,6 +1696,7 @@ function showPlayer(slug) {
   m.querySelectorAll('canvas.wprev').forEach(cv => { skinPreview(cv, cv.dataset.skin, COLORS[P.color] || COLORS[0]); });
   { const ab = m.querySelector('.achbtn'); if (ab) ab.onclick = (e) => { e.preventDefault(); showAchievements(P); }; }
   $('#pClose').onclick = () => { m.hidden = true; };
+  m.querySelectorAll('.askit').forEach(b => b.onclick = () => { m.hidden = true; askOnAuction(b.dataset.ask); });
   if ($('#pWatch')) $('#pWatch').onclick = () => { m.hidden = true; startSpectate(pe.peer); };
   if ($('#pPing')) $('#pPing').onclick = () => { m.hidden = true; sendPing(pe.peer); };
   if ($('#pGift')) $('#pGift').onclick = () => showGift(P);
@@ -3056,7 +3059,9 @@ const AUCT_API = 'https://vijuga.netlify.app/api/auction';
 // a thing that left the collection (sold, on auction) is taken off the snake too
 function unequip(item) { if (!profile) return; for (const k of ['skin', 'badge', 'bg', 'pu']) if (profile.eq[k] === item) profile.eq[k] = k === 'skin' ? 'sk_none' : k === 'badge' ? 'bd_none' : ''; if (Array.isArray(profile.eq.bx)) profile.eq.bx = profile.eq.bx.filter(x => x !== item); setBadges(badgeIds(profile.eq, profile.owned)); saveProfile(); renderMe(); renderShop(); }
 var auct = { active: [], done: [], stats: {}, wants: [] }, auctTimer = 0, wantPrefill = ''; // var: read by limitLeft() before this line runs
-const listable = id => !!((SKINS[id] && SKINS[id].limit) || (BADGES[id] && BADGES[id].limit));
+// what goes from player to player at the auction: the limited things, and those no longer sold in the shop (offSale):
+// whoever has one can sell it; anybody can open a request for it (its owners are told); the shop never makes new ones
+const listable = id => !!((SKINS[id] && (SKINS[id].limit || SKINS[id].offSale)) || (BADGES[id] && (BADGES[id].limit || BADGES[id].offSale)));
 async function loadAuct() {
   try { const r = await fetch(AUCT_API, { cache: 'no-store' }); if (r.ok) { const j = await r.json(); auct = { active: Array.isArray(j && j.active) ? j.active : [], done: Array.isArray(j && j.done) ? j.done : [], stats: (j && j.stats) || {}, wants: Array.isArray(j && j.wants) ? j.wants : [] }; } } catch (e) {}
   renderAuct(); tellOwnersOfWants(); clearTimeout(auctTimer); if (curTab === 'auct' && !$('#menu').hidden) auctTimer = setTimeout(loadAuct, 20000);
@@ -3093,7 +3098,7 @@ function renderAuct() {
       <div class="lotbid">Nudi: <b>● ${w.price}</b>${own ? ` · ti je imaš: dobiješ <b>● ${Math.floor(w.price * 0.95)}</b>` : ''}</div>
       ${w.buyer === me ? `<div class="lotact"><button class="btn sm ghost" type="button" data-wd="${w.id}">Povuci zahtjev</button><span class="hint">zlatnici su zaključani dok netko ne proda</span></div>` : own ? `<div class="lotact"><button class="btn sm" type="button" data-fill="${w.id}" data-item="${w.item}" data-p="${w.price}" data-bn="${esc(w.buyerName)}">Prodaj za ● ${w.price}</button></div>` : ''}</div>`; };
   const wantsHtml = `<h3>🙋 Zahtjevi za kupnju (${(auct.wants || []).length})</h3><p class="hint" style="margin:0 0 8px">Želiš nešto čega više nema u trgovini? Otvori zahtjev i napiši koliko nudiš: zlatnici se zaključaju, a <b>bilo tko tko tu stvar ima</b> može ti je prodati jednim klikom. Zahtjev traje 7 dana; ako ga povučeš ili istekne, zlatnici ti se vraćaju.</p>
-    ${profile ? `<details class="tnew" id="wantNew" ${wantPrefill ? 'open' : ''}><summary>🙋 Otvori zahtjev za kupnju</summary><label>Što želiš <select id="wnItem">${wl.map(id => `<option value="${id}" ${id === wantPrefill ? 'selected' : ''}>${esc(itemName(id))}${limitLeft(id) > 0 ? '' : ' (rasprodano)'}</option>`).join('')}</select></label><label>Nudiš (zlatnika) <input type="number" id="wnPrice" min="10" value="${wantPrice(wantPrefill || wl[0] || '')}"></label><button class="btn" type="button" id="wnGo">Otvori zahtjev</button></details>` : ''}
+    ${profile ? `<details class="tnew" id="wantNew" ${wantPrefill ? 'open' : ''}><summary>🙋 Otvori zahtjev za kupnju</summary><label>Što želiš <select id="wnItem">${wl.map(id => `<option value="${id}" ${id === wantPrefill ? 'selected' : ''}>${((SKINS[id] || BADGES[id] || {}).offSale ? '🚫 ' : '')}${esc(itemName(id))}${limitLeft(id) > 0 ? '' : ' (rasprodano)'}</option>`).join('')}</select></label><label>Nudiš (zlatnika) <input type="number" id="wnPrice" min="10" value="${wantPrice(wantPrefill || wl[0] || '')}"></label><button class="btn" type="button" id="wnGo">Otvori zahtjev</button></details>` : ''}
     <div class="lots">${(auct.wants || []).map(want).join('') || '<p class="hint">Trenutno nitko ništa ne traži.</p>'}</div>`;
   const lot = l => { const t = l.bids[l.bids.length - 1], min = t ? Math.ceil(t.amount * 1.05 + 1) : l.start, st = auct.stats[l.item];
     return `<div class="lot ${l.seller === me ? 'mine' : ''}"><div class="lotitem">${itemIcon(l.item)}<div><b>${esc(itemName(l.item))}</b><small>prodaje ${esc(l.sellerName)} · još ${fmtLeft(l.ends - Date.now())}${st ? ` · prosjek ${st.avg}` : ''}</small></div></div>
@@ -3166,7 +3171,7 @@ xmasLook();
 // notice (the lobby: back in it, ready). A message being typed or a voice message being recorded is finished first.
 // version.txt is looked at 8 s after the start, then every minute, when the game comes back on the screen, and at once
 // when somebody in the room runs another build (bv in the presence).
-const BUILD = '9c3f10491d5e';
+const BUILD = '0c012c15ad9b';
 let verAt = 0;
 async function checkVersion() {
   if (BUILD.charAt(0) === '_') return; // the bare source, not a build
