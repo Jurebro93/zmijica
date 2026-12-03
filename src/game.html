@@ -867,6 +867,33 @@ body:has(#regModal:not([hidden])) #bnav, body:has(#inviteModal:not([hidden])) #b
 .achov { position: fixed; inset: 0; z-index: 60; background: rgba(5,9,14,.72); display: grid; place-items: center; padding: 16px; }
 .achcard { position: relative; box-sizing: border-box; width: min(100%, 460px); max-height: calc(100dvh - 32px); overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 10px; }
 .achcard h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 24px; } .achcard .mclose { position: absolute; top: 10px; right: 10px; margin: 0; }
+/* the Christmas present: a wrapped box that wobbles, opens with a burst, the trail inside */
+.giftcard { text-align: center; background: linear-gradient(160deg, rgba(200,16,46,.30), rgba(31,157,85,.16) 60%, transparent), var(--panel); border-color: rgba(255,210,63,.5); overflow-x: hidden; }
+.gstage { position: relative; display: grid; justify-items: center; gap: 6px; padding: 8px 0 4px; }
+.gfrom { margin: 0; font-size: 16px; color: #ffe08a; font-weight: 700; }
+.gbox { border: 0; background: none; cursor: pointer; padding: 10px 22px 14px; font-size: 104px; line-height: 1.25; animation: gwob 1.6s ease-in-out infinite; -webkit-tap-highlight-color: transparent; }
+.gbox span { display: inline-block; filter: drop-shadow(0 8px 18px rgba(255,210,63,.35)); }
+.gbox.open { animation: gpop .7s ease-in forwards; }
+@keyframes gwob { 0%, 70%, 100% { transform: rotate(0) scale(1); } 76% { transform: rotate(-9deg) scale(1.04); } 82% { transform: rotate(8deg) scale(1.06); } 88% { transform: rotate(-5deg) scale(1.03); } 94% { transform: rotate(3deg); } }
+@keyframes gpop { 0% { transform: scale(1); } 35% { transform: scale(.86) rotate(-6deg); } 100% { transform: scale(1.9); opacity: 0; } }
+.gtap { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+.gconf { position: absolute; left: 50%; top: 45%; width: 9px; height: 14px; border-radius: 2px; pointer-events: none; animation: gconf .9s cubic-bezier(.2,.7,.4,1) forwards; }
+@keyframes gconf { 0% { transform: translate(-50%, -50%) rotate(0); opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)); opacity: 0; } }
+.greveal { display: grid; gap: 10px; animation: grise .45s ease-out; } .greveal[hidden] { display: none; }
+@keyframes grise { from { transform: translateY(14px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+.gprev { border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,210,63,.45); box-shadow: 0 0 24px rgba(255,210,63,.18); } .gprev canvas { display: block; width: 100%; height: auto; }
+.gname { margin: 0; font-size: 18px; } .gname b { color: #ffe08a; } .gwhy { margin: 0; }
+.giftcard .go { justify-content: center; margin: 0; } .giftcard .go .btn { min-width: 60%; }
+.gcallbox { display: grid; gap: 8px; padding: 10px 12px; border-radius: 12px; background: rgba(37,211,102,.1); border: 1px solid rgba(37,211,102,.45); text-align: left; } .gcallbox p { margin: 0; font-size: 14px; line-height: 1.35; }
+.btn.wa.gcbtn { background: #25d366; color: #062b14; border-color: #25d366; justify-content: center; font-weight: 700; }
+/* „Pozovi ekipu” in the lobby: a card above „Pozovi sve na igru”; alone in the lobby it stands out more */
+.gcall { display: flex; gap: 8px 12px; align-items: center; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px; background: var(--ink); border: 1px solid rgba(37,211,102,.45); }
+.gcall.alone { background: rgba(37,211,102,.12); border-color: #25d366; box-shadow: 0 0 0 1px rgba(37,211,102,.25), 0 6px 18px rgba(37,211,102,.12); }
+.gct { flex: 1 1 210px; min-width: 0; display: grid; gap: 2px; } .gct b { font-size: 15px; } .gct small { color: var(--muted); font-size: 13px; line-height: 1.3; } .gcl { font-size: 13px; color: #9ff0c4; } .gcl b { color: #ffe08a; }
+.gcall .gcbtn { flex: 0 0 auto; }
+.gcbar { border-color: rgba(37,211,102,.55); } .gcbar .mt { font-size: 14px; color: #9ff0c4; } .gcbar b { color: #ffe08a; }
+.earn.gcearn { color: #9ff0c4; }
+@media (prefers-reduced-motion: reduce) { .gbox { animation: none; } .gconf { display: none; } }
 .alist { display: grid; gap: 6px; } .arow { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--ink); opacity: .75; }
 .arow.on { opacity: 1; border-color: var(--amber); background: rgba(255,181,71,.08); } .arow .ae { font-size: 24px; width: 30px; text-align: center; } .arow .ax { flex: 1; display: grid; gap: 2px; } .arow .ax small { color: var(--muted); font-size: 12px; }
 .arow .as { font-size: 16px; } .arow.on .as { color: var(--amber); font-weight: 800; } .abar { display: block; height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; } .abar i { display: block; height: 100%; background: var(--amber); }
@@ -1241,6 +1268,8 @@ const SKINS = {
   sk_gifts:   { name: 'Darovi 🎁', d: 'BOŽIĆ: zeleni trag uz koji ostaju zamotani darovi', price: 1000, xmas: true },
   sk_licitar: { name: 'Licitar ❤️', d: 'BOŽIĆ: crveni trag sa šećernim ukrasima i licitarskim srcima, kao s adventa', price: 1100, xmas: true },
   sk_star:    { name: 'Betlehemska zvijezda 🌟', d: 'BOŽIĆ: zlatni trag koji svjetluca, zvjezdice iza i zvijezda na čelu', price: 1500, xmas: true },
+  // the Christmas present: every player who comes in the season gets it (GIFT_ALL); never sold
+  sk_bow:     { name: 'Božićna mašna 🎀', d: 'BOŽIĆNI POKLON 2026: crveni trag omotan zlatnom vrpcom, a na čelu mašna. Dobio ga je na dar svatko tko je ovaj Božić igrao Vijugu. Ne može se kupiti.', price: 0, xmas: true, gift: true, offSale: true },
 };
 // an animated icon lives on a small canvas wherever a badge is shown in the page; the same routine draws it in the arena
 const CBD = (sym, glyph, col) => '<span class="cbd" data-c="' + sym + '" style="--cc:' + col + '"><span class="cg">' + glyph + '</span><span class="cp">…</span></span>';
@@ -1623,12 +1652,14 @@ function welcomeBox() { if (!profile || profile.owned.includes('x_fbox') || !$('
 // after a login (and when a new day begins while the game is open): the streak reward first, then, once, the welcome box
 // presents from the master to every player: a free thing (price 0, so the server's wallet lets the save through), added
 // once (the x_g_ mark) for everybody, new players too; the ones who already play get one line about it
-const GIFT_ALL = [{ id: 'bd_t_gazda', mark: 'x_g_gazda' }];
+// `when`: only while that is true (the Christmas present: whoever comes in the season, until Sveta tri kralja)
+const GIFT_ALL = [{ id: 'bd_t_gazda', mark: 'x_g_gazda' }, { id: 'sk_bow', mark: 'x_g_bow26', when: () => xmasOn() }];
 function giftAll() {
   if (!profile) return [];
-  const got = GIFT_ALL.filter(g => !profile.owned.includes(g.mark)).map(g => ({ ...g }));
+  const got = GIFT_ALL.filter(g => !profile.owned.includes(g.mark) && (!g.when || g.when())).map(g => ({ ...g }));
   for (const g of got) {
     profile.owned.push(g.mark); if (!profile.owned.includes(g.id)) profile.owned.push(g.id);
+    if (!BADGES[g.id]) continue; // a trail is put on from its own window (showXmasGift), never swapped behind the player's back
     const worn = badgeIds(profile.eq, profile.owned); // nobody wearing a tag yet: this one goes next to the name at once
     if (!worn.some(id => BADGES[id] && BADGES[id].tag) && worn.length < BX_MAX) { wearBadge(g.id); g.worn = true; }
   }
@@ -1650,6 +1681,38 @@ function dailyGreeting() {
   const st = claimStreak();
   if (st) showStreak(st, welcomeBox); else welcomeBox();
   if (gifts.length) setTimeout(() => giftNote(gifts), st ? 7600 : 400); // after the streak line (one notice at a time)
+  if (xmasGiftDue()) setTimeout(showXmasGift, 1500);
+}
+// ---- the Christmas present's own window, once per player (the marker 'x_gw_bow26' is kept with the account, so it is
+// not shown again on another device): a wrapped box that opens with a tap, the trail inside, „Stavi trag” and the
+// invitation to call the others from the WhatsApp group
+const xmasGiftDue = () => !!(profile && profile.owned.includes('sk_bow') && !profile.owned.includes('x_gw_bow26'));
+function showXmasGift(tries) {
+  if (navigator.webdriver && !window.__giftTest) return; // automated browsers (the test suites) are not shown it, like the notifications prompt
+  if (!xmasGiftDue() || !$('#game').hidden || document.hidden || document.querySelector('.giftov')) return;
+  const busy = (() => { const m = $('#regModal'); return (m && !m.hidden) || document.querySelector('.achov:not(.giftov), .boxov'); })();
+  if (busy) { if ((tries || 0) < 40) setTimeout(() => showXmasGift((tries || 0) + 1), 3000); return; } // another window first (the welcome box, the news)
+  profile.owned.push('x_gw_bow26'); saveProfile();
+  const S = SKINS.sk_bow, ov = document.createElement('div'); ov.className = 'achov giftov';
+  ov.innerHTML = `<div class="achcard giftcard" role="dialog" aria-modal="true" aria-label="Božićni poklon"><button type="button" class="mclose" aria-label="Zatvori">×</button>
+    <div class="gstage"><p class="gfrom">🎄 Vijuga ti šalje poklon</p><button type="button" class="gbox" aria-label="Otvori poklon"><span>🎁</span></button><p class="gtap">Dodirni poklon da ga otvoriš</p></div>
+    <div class="greveal" hidden><h3>Sretan Božić, ${esc(profile.name)}! 🎄</h3><div class="gprev"><canvas width="200" height="44"></canvas></div>
+      <p class="gname"><b>${esc(S.name)}</b> je tvoja.</p><p class="hint gwhy">Crveni trag omotan zlatnom vrpcom, s mašnom na čelu. Ne može se kupiti: dobili su ga samo igrači koji su bili s nama ovaj Božić. Hvala ti što igraš! 💛</p>
+      <div class="go"><button type="button" class="btn" id="giftWear">✨ Stavi trag</button></div>
+      <div class="gcallbox"><p><b>Igra je bolja s ekipom 🐍</b> Javi u WhatsApp grupu da i ostali pokupe svoj poklon i odigrajte meč. Tko dođe u sljedećih sat vremena i zaigra s tobom online, tebi donosi <b>${GC_COINS}</b> zlatnika, a njemu <b>${GC_CAME}</b>.</p>
+        <button type="button" class="btn wa gcbtn" id="giftCall">📲 Javi ekipi u grupi</button></div></div></div>`;
+  const close = () => ov.remove(); ov.querySelector('.mclose').onclick = close; ov.onclick = (e) => { if (e.target === ov) close(); };
+  const box = ov.querySelector('.gbox');
+  box.onclick = () => {
+    if (box.classList.contains('open')) return; box.classList.add('open'); sfx.pick();
+    const st = ov.querySelector('.gstage'); for (let i = 0; i < 26; i++) { const s = document.createElement('i'); s.className = 'gconf'; const a = (i / 26) * 6.283 + Math.random() * 0.3, d = 90 + Math.random() * 90; s.style.cssText = `--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 40}px;--rot:${Math.random() * 540 - 270}deg;background:${['#ffd23f', '#c8102e', '#1f9d55', '#ffffff', '#4cc9f0'][i % 5]};animation-delay:${Math.random() * 0.12}s`; st.appendChild(s); }
+    setTimeout(() => { st.hidden = true; ov.querySelector('.greveal').hidden = false; skinPreview(ov.querySelector('.gprev canvas'), 'sk_bow', COLORS[profile.color] || COLORS[0]); }, 750);
+  };
+  const wear = ov.querySelector('#giftWear'), wornNow = () => profile.eq.skin === 'sk_bow';
+  const paint = () => { wear.textContent = wornNow() ? '✓ Nosiš ga' : '✨ Stavi trag'; wear.classList.toggle('ghost', wornNow()); };
+  paint(); wear.onclick = () => { if (wornNow()) return; profile.eq.skin = 'sk_bow'; saveProfile(); renderShop(); paint(); toast('🎀 Božićna mašna je na tvojoj zmiji.'); };
+  ov.querySelector('#giftCall').onclick = () => groupCall('gift');
+  document.body.appendChild(ov);
 }
 setInterval(dailyGreeting, 15 * 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(dailyGreeting, 1500); });
@@ -1850,7 +1913,9 @@ function renderCallAll() {
   const wait = callAllWait();
   const info = [pushCount != null ? `🔔 ${plural(pushCount, 'igrač ima', 'igrača imaju', 'igrača ima')} uključene obavijesti` : '', wait ? `ponovno za ${Math.ceil(wait / 60000)} min` : ''].filter(Boolean).join(' · ');
   const h = `<div class="callrow"><button type="button" class="btn sm" id="callAllBtn" ${!profile || wait || callAllBusy ? 'disabled' : ''}>${callAllBusy ? '📣 Šaljem…' : '📣 Pozovi sve na igru'}</button><span class="hint">${info || 'Svi s uključenim obavijestima dobiju poziv na mobitel.'}</span></div>${profile && !pushOn() ? `<p class="hint" style="margin:0">Uključi i ti obavijesti da te drugi mogu pozvati: <button type="button" class="linkbtn" id="callAllMe">🔔 Uključi</button></p>` : ''}`;
-  if (box.dataset.h === h) return; box.dataset.h = h; box.innerHTML = h;
+  const hh = gcCardHtml() + h;
+  if (box.dataset.h === hh) return; box.dataset.h = hh; box.innerHTML = hh;
+  box.querySelectorAll('[data-gcall]').forEach(x => x.onclick = () => groupCall('play'));
   const b = $('#callAllBtn'); if (b) b.onclick = () => callAll();
   const me = $('#callAllMe'); if (me) me.onclick = () => { const st = pushState(); if (st === 'ask') enablePush().then(() => renderCallAll()); else showPushPop(st); };
 }
@@ -1868,6 +1933,71 @@ async function callAll() {
   callAllBusy = false; renderCallAll();
 }
 setInterval(() => { if (curTab === 'online' && $('#menu') && !$('#menu').hidden) { renderCallAll(); loadPushCount(); } }, 3000);
+
+// ---- „Pozovi ekipu” (WhatsApp group): WhatsApp opens with a message ready (the player picks the group) and the call is
+// on for GC_MS: the presence carries its time (zv), so everybody sees who is calling. Paid when it works, after an
+// online match together: the caller gets GC_COINS for each player who was not online when the call went out (at most
+// GC_MAX a day), the one who came gets GC_CAME once a day. Both accounts at least GC_AGE old (new players count through
+// the invitation link instead: the message carries it). Day markers in `owned`: 'x_gc:<day>:<slug,slug>', 'x_ga:<day>'.
+const GC_MS = 60 * 60000, GC_COINS = 200, GC_CAME = 100, GC_MAX = 3, GC_AGE = 2 * 864e5;
+let gcCameAt = Date.now(); // when this player came: the page opened, or back after a while away
+{ let hidAt = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) hidAt = Date.now(); else { if (hidAt && Date.now() - hidAt > 3 * 60000) gcCameAt = Date.now(); hidAt = 0; } }); }
+function gcGet() { try { const c = JSON.parse(localStorage.getItem('vijuga-gcall') || 'null'); return c && profile && c.sl === profile.slug && Date.now() - c.t < GC_MS ? c : null; } catch (e) { return null; } }
+const gcOld = (created) => !created || Date.now() - Number(created) > GC_AGE;
+function gcPaidToday() { const e = ((profile && profile.owned) || []).find(x => x.startsWith('x_gc:')), m = e ? e.split(':') : []; return m[1] === zDay(Date.now()) ? (m[2] || '').split(',').filter(Boolean) : []; }
+const gcCameToday = () => !!(profile && profile.owned.includes('x_ga:' + zDay(Date.now())));
+function gcText(kind) {
+  const link = inviteLink();
+  if (kind === 'gift') return `🎁 *Vijuga dijeli božićne poklone!*\nTko uđe do Sveta tri kralja, dobiva trag *Božićna mašna 🎀* koji se ne može kupiti.\nJa sam online, ajmo odigrati meč 🐍🎄 Tko dođe u sljedećih sat vremena i zaigra sa mnom, dobiva i *+${GC_CAME} zlatnika* 🪙\n👉 ${link}`;
+  return `🐍 *Idem igrati Vijugu!* Tko je za meč? 🎮\nUđi u sljedećih sat vremena i zaigraj sa mnom: dobivaš *+${GC_CAME} zlatnika* 🪙${xmasOn() ? '\n🎁 Ako još nisi, čeka te i božićni poklon.' : ''}\n👉 ${link}`;
+}
+function groupCall(kind) {
+  if (!profile) { showLogin(); return; }
+  let c = gcGet(); // a second message within the hour goes out, the call keeps its start (and who was here then)
+  if (!c) { c = { sl: profile.slug, t: Date.now(), here: lobbySlugs().filter(s => s !== profile.slug) }; try { localStorage.setItem('vijuga-gcall', JSON.stringify(c)); } catch (e) {} }
+  netPresence({ zv: c.t }); waOpen(gcText(kind)); renderCallAll(); renderOnbar();
+}
+// others whose call is on (newest first)
+function gcCallers() {
+  const me = profile ? profile.slug : '', seen = new Set(), out = [];
+  for (const p of roomState.peers) { const pr = p.presence || {}, zv = Number(pr.zv) || 0; if (!zv || Date.now() - zv > GC_MS || !pr.sl || pr.sl === me || seen.has(pr.sl)) continue; seen.add(pr.sl); out.push({ sl: pr.sl, nm: String(pr.nm || pr.sl).slice(0, 14), t: zv }); }
+  return out.sort((a, b) => b.t - a.t);
+}
+const gcBonusFor = (o) => !!(profile && o && !gcCameToday() && gcCameAt > o.t && gcOld(profile.created));
+function gcStatusLines() {
+  const out = [], c = gcGet();
+  if (c) { const paid = gcPaidToday(); out.push(`📣 Tvoj poziv traje još ${Math.max(1, Math.ceil((c.t + GC_MS - Date.now()) / 60000))} min${paid.length ? ` · danas dovedeno: ${paid.length} (+${paid.length * GC_COINS})` : ''}`); }
+  const o = gcCallers()[0]; if (o) out.push(`📣 <b>${esc(o.nm)}</b> zove ekipu (${fmtAgo(o.t)})${gcBonusFor(o) ? `: uđi u meč i dobiješ <b>+${GC_CAME}</b>` : ''}`);
+  return out;
+}
+// the lobby's card (above „Pozovi sve na igru”); alone: a stronger nudge
+function gcCardHtml() {
+  if (!profile) return '';
+  const alone = !onlineOthers().length, c = gcGet(), lines = gcStatusLines();
+  return `<div class="gcall${alone && !c ? ' alone' : ''}"><div class="gct"><b>${alone && !c ? 'Sam si? Pozovi ekipu iz WhatsApp grupe 😴' : '📲 Zovi ekipu iz WhatsApp grupe'}</b><small>${alone && !c ? 'Pošalji poruku u grupu, uvijek se netko javi. ' : ''}Tko dođe u sat vremena i zaigra s tobom: tebi +${GC_COINS} (do ${GC_MAX} dnevno), njemu +${GC_CAME} 🪙</small>${lines.map(l => `<span class="gcl">${l}</span>`).join('')}</div><button type="button" class="btn wa gcbtn" data-gcall="1">📲 ${c ? 'Pošalji opet' : 'Pozovi ekipu'}</button></div>`;
+}
+// the home: one line while a call is on (mine or someone else's)
+function gcBarHtml() { const lines = profile ? gcStatusLines() : []; return lines.length ? `<div class="meetbar gcbar"><span class="mt">${lines.join('<br>')}</span></div>` : ''; }
+// after an online match: what the call paid (lines for the results; empty when nothing)
+function gcAfterMatch(rows) {
+  if (!profile || !net || net.spectate || TMODE) return '';
+  const others = [...new Set(rows.filter(p => p && p.human && p.slug && p.slug !== profile.slug).map(p => p.slug))]; if (!others.length) return '';
+  const day = zDay(Date.now()), acc = s => accounts.list.find(a => a.slug === s), nameOf = s => { const r = rows.find(p => p.slug === s), a = acc(s); return String((r && r.name) || (a && a.name) || s); };
+  let coins = 0; const out = [];
+  const c = gcGet();
+  if (c && gcOld(profile.created)) {
+    const paid = gcPaidToday(), fresh = others.filter(s => !(c.here || []).includes(s) && !paid.includes(s) && gcOld((acc(s) || {}).created)).slice(0, Math.max(0, GC_MAX - paid.length));
+    if (fresh.length) { profile.owned = profile.owned.filter(x => !x.startsWith('x_gc:')); profile.owned.push(`x_gc:${day}:${[...paid, ...fresh].join(',')}`); coins += fresh.length * GC_COINS;
+      out.push(`📣 Tvoj poziv je doveo: ${fresh.map(s => esc(nameOf(s))).join(', ')} · +${fresh.length * GC_COINS} zlatnika`); }
+  }
+  if (!gcCameToday() && gcOld(profile.created)) {
+    const caller = others.map(s => roomState.peers.find(p => p.presence && p.presence.sl === s)).find(p => { const zv = Number(p && p.presence.zv) || 0; return zv && Date.now() - zv < GC_MS && gcCameAt > zv; });
+    if (caller) { profile.owned = profile.owned.filter(x => !x.startsWith('x_ga:')); profile.owned.push('x_ga:' + day); coins += GC_CAME; out.push(`🙌 Nagrada za odaziv na poziv (${esc(String(caller.presence.nm || '').slice(0, 14))}): +${GC_CAME} zlatnika`); }
+  }
+  if (!coins) return '';
+  profile.coins += coins; saveProfile();
+  return out.map(l => `<p class="earn gcearn">${l}</p>`).join('');
+}
 
 // premium and luxury things work by themselves (no choosing): a profile lists them with what they do, so everything is visible
 function premiumListHtml(P) {
@@ -2277,7 +2407,7 @@ function skinPreview(cv, skinId, color) {
   const xe = w - 10;
   c.beginPath(); for (let x = 10; x <= xe; x += 4) { const y = h / 2 + Math.sin(x / 22) * 12; if (x === 10) c.moveTo(x, y); else c.lineTo(x, y); }
   c.stroke();
-  if (['sk_glowdash', 'sk_blink', 'sk_xmas', 'sk_fart', 'sk_centi', 'sk_gold', 'sk_barbie', 'sk_princess', 'sk_unicorn', 'sk_butterfly', 'sk_flower', 'sk_glitter', 'sk_santa', 'sk_rudolph', 'sk_snowman', 'sk_gifts', 'sk_licitar', 'sk_star', 'sz_snow'].includes(skinId)) { const pts = []; for (let x = 10; x <= xe; x += 4) pts.push(x, h / 2 + Math.sin(x / 22) * 12); skinAfter(c, skinId, pts, 3, { preview: true, color, decoAcc: 30 }); }
+  if (['sk_glowdash', 'sk_blink', 'sk_xmas', 'sk_fart', 'sk_centi', 'sk_gold', 'sk_barbie', 'sk_princess', 'sk_unicorn', 'sk_butterfly', 'sk_flower', 'sk_glitter', 'sk_santa', 'sk_rudolph', 'sk_snowman', 'sk_gifts', 'sk_licitar', 'sk_star', 'sk_bow', 'sz_snow'].includes(skinId)) { const pts = []; for (let x = 10; x <= xe; x += 4) pts.push(x, h / 2 + Math.sin(x / 22) * 12); skinAfter(c, skinId, pts, 3, { preview: true, color, decoAcc: 30 }); }
 }
 const BX_MAX = 4;
 // the icons someone wears, the main one first; `owned` (when known) drops anything no longer theirs
@@ -2364,6 +2494,7 @@ function applySkin0(c, skinId, color, r, gt) {
     case 'sk_gifts': c.strokeStyle = '#1f9d55'; break;
     case 'sk_licitar': c.strokeStyle = '#d0122f'; break;
     case 'sk_star': c.strokeStyle = '#ffd23f'; c.shadowBlur = 10; c.shadowColor = '#fff3b0'; break;
+    case 'sk_bow': c.strokeStyle = '#c8102e'; break; // the gold ribbon comes after
   }
 }
 function dayHash(salt) { const d = zDay(Date.now()) + salt; let h = 0; for (const c of d) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
@@ -2740,7 +2871,7 @@ function renderShopNow() {
       d.insertAdjacentHTML('beforeend', `<div><b>${esc(it.name)}${newTag(id)}</b><small>${esc(it.d)}</small></div>`);
       const act = document.createElement('div'); act.className = 'act';
       const price = document.createElement('span'); price.className = 'price'; const disc = dailyOffer() === id && !owned ? Math.round(it.price * 0.7) : 0; const cost = vipCost(disc || it.price);
-      price.innerHTML = it.price ? (cost !== it.price ? `<s style="opacity:.6">● ${fmtN(it.price)}</s> ● ${fmtN(cost)}` : `● ${fmtN(it.price)}`) : 'besplatno';
+      price.innerHTML = it.price ? (cost !== it.price ? `<s style="opacity:.6">● ${fmtN(it.price)}</s> ● ${fmtN(cost)}` : `● ${fmtN(it.price)}`) : it.gift ? '🎁 poklon' : 'besplatno';
       if (it.limit) d.insertAdjacentHTML('beforeend', `<span class="rare">${limitLeft(id) > 0 ? `još ${limitLeft(id)} od ${it.limit}` : 'rasprodano'}</span>`);
       const b = document.createElement('button'); b.type = 'button'; const lockLv = lockedFor(id);
       if (lockLv) { d.classList.add('locked'); d.insertAdjacentHTML('beforeend', `<span class="lvlock">${lockNote(lockLv)}</span>`); }
@@ -2756,7 +2887,7 @@ function renderShopNow() {
   make($('#shopFanSkins'), Object.entries(SKINS).filter(([, it]) => it.fan), 'skin');
   make($('#shopGirlSkins'), Object.entries(SKINS).filter(([, it]) => it.girl), 'skin');
   { const mine = (id) => !!(profile && profile.owned.includes(id)), on = xmasOn();
-    const XO = ['sk_santa', 'sk_rudolph', 'sk_snowman', 'sk_licitar', 'sk_star', 'sk_gifts', 'sk_candy', 'sk_xmas', 'sz_snow'], xo = (id) => { const i = XO.indexOf(id); return i < 0 ? 99 : i; };
+    const XO = ['sk_bow', 'sk_santa', 'sk_rudolph', 'sk_snowman', 'sk_licitar', 'sk_star', 'sk_gifts', 'sk_candy', 'sk_xmas', 'sz_snow'], xo = (id) => { const i = XO.indexOf(id); return i < 0 ? 99 : i; };
     make($('#shopXmasSkins'), Object.entries(SKINS).filter(([id, it]) => it.xmas && (on || mine(id))).sort((a, b) => xo(a[0]) - xo(b[0])), 'skin');
     make($('#shopXmasBadges'), Object.entries(BADGES).filter(([id, it]) => it.xmas && (on || mine(id))), 'badge');
     const xb = document.querySelector('#tab-shop .xmasbox'); if (xb) xb.hidden = !(on || $('#shopXmasSkins').children.length || $('#shopXmasBadges').children.length);
@@ -3805,7 +3936,7 @@ function bounds() { const i = G.inset; return { l: i, t: i, r: W - i, b: H - i }
 // ---------- grid ----------
 function cellIdx(x, y) { const gx = x / CELL | 0, gy = y / CELL | 0; if (gx < 0 || gy < 0 || gx >= GW || gy >= GH) return -1; return gy * GW + gx; }
 // the colour a player is shown with everywhere (HUD, labels, results): the trail colour when the skin recolours the trail
-const SKIN_COLOR = { sk_santa: '#e3262e', sk_rudolph: '#8b5a2b', sk_snowman: '#f4fbff', sk_candy: '#ef5b66', sk_gifts: '#1f9d55', sk_licitar: '#d0122f', sk_star: '#ffd23f', sk_barbie: '#ff2fa0', sk_princess: '#c58cff', sk_unicorn: '#f3a6ff', sk_butterfly: '#5fd6c8', sk_flower: '#ffb3d1', sk_glitter: '#e7a3a9', sk_xmas: '#1e9e4a', sk_fart: '#8f9e46', sk_centi: '#b5652b', sk_funcuti: '#ff7a1a', sk_hajduk: '#ffffff', sk_dinamo: '#2a6cf0', sk_gold: '#f2c200', sk_boat: '#4cc9f0', sk_dog: '#b07a4f', sk_dragon: '#1f8a4c', sk_galaxy: '#7a5cff', sk_bolt: '#e8fbff', sz_pumpkin: '#ff8c1a', sz_snow: '#e9f6ff', sz_love: '#ff5d9e', sz_sun: '#ffb020', sk_diamond: '#9fe9ff', sk_rainbow: null };
+const SKIN_COLOR = { sk_bow: '#c8102e', sk_santa: '#e3262e', sk_rudolph: '#8b5a2b', sk_snowman: '#f4fbff', sk_candy: '#ef5b66', sk_gifts: '#1f9d55', sk_licitar: '#d0122f', sk_star: '#ffd23f', sk_barbie: '#ff2fa0', sk_princess: '#c58cff', sk_unicorn: '#f3a6ff', sk_butterfly: '#5fd6c8', sk_flower: '#ffb3d1', sk_glitter: '#e7a3a9', sk_xmas: '#1e9e4a', sk_fart: '#8f9e46', sk_centi: '#b5652b', sk_funcuti: '#ff7a1a', sk_hajduk: '#ffffff', sk_dinamo: '#2a6cf0', sk_gold: '#f2c200', sk_boat: '#4cc9f0', sk_dog: '#b07a4f', sk_dragon: '#1f8a4c', sk_galaxy: '#7a5cff', sk_bolt: '#e8fbff', sz_pumpkin: '#ff8c1a', sz_snow: '#e9f6ff', sz_love: '#ff5d9e', sz_sun: '#ffb020', sk_diamond: '#9fe9ff', sk_rainbow: null };
 function dispColor(p) { if (!p) return '#fff'; { const m = mimicOf(p); if (m) p = m; } if (p.skin === 'sk_rainbow') return `hsl(${((G ? G.gt : 0) * 160) % 360} 90% 62%)`; return (!p.nc && SKIN_COLOR[p.skin]) || p.color; }
 // Two snakes that read as the same colour (a gold trail next to the yellow snake, the orange scarf next to the orange
 // snake…) are told apart before the match starts: the player with the lower level, then fewer matches, changes. A trail
@@ -3936,7 +4067,7 @@ function skinAfter(c, skin, pts, r, p) {
     c.strokeStyle = '#e3a466'; c.lineWidth = Math.max(1.1, r * 0.42); c.stroke(legs);
     c.strokeStyle = 'rgba(60,25,8,.55)'; c.lineWidth = Math.max(0.6, r * 0.25); c.stroke(rings); c.restore();
   }
-  const DECO = { sk_santa: 5, sk_rudolph: 16, sk_snowman: 15, sk_gifts: 44, sk_licitar: 7, sk_star: 6, sk_boat: 9, sk_dog: 26, sk_dragon: 7, sk_galaxy: 4, sk_bolt: 12, sz_snow: 30, sz_love: 42, sk_fart: 46, sk_barbie: 26, sk_princess: 11, sk_unicorn: 22, sk_butterfly: 58, sk_flower: 34, sk_glitter: 5 };
+  const DECO = { sk_bow: 9, sk_santa: 5, sk_rudolph: 16, sk_snowman: 15, sk_gifts: 44, sk_licitar: 7, sk_star: 6, sk_boat: 9, sk_dog: 26, sk_dragon: 7, sk_galaxy: 4, sk_bolt: 12, sz_snow: 30, sz_love: 42, sk_fart: 46, sk_barbie: 26, sk_princess: 11, sk_unicorn: 22, sk_butterfly: 58, sk_flower: 34, sk_glitter: 5 };
   if (DECO[skin] && p && pts.length >= 4) {
     // decorations are spaced by distance travelled (the trail comes in tiny pieces)
     c.save(); c.shadowBlur = 0; c.setLineDash([]);
@@ -3961,6 +4092,12 @@ function skinAfter(c, skin, pts, r, p) {
       else if (skin === 'sk_glitter') { const o = (Math.random() - .5) * r * 2.4; c.fillStyle = ['#fff6d6', '#ffd1dc', '#ffffff', '#ffc46b'][(Math.random() * 4) | 0]; c.fillRect(x1 + nx * o - 0.75, y1 + ny * o - 0.75, 1.5, 1.5); }
       else if (skin === 'sk_santa') { c.fillStyle = '#ffffff'; c.beginPath(); c.arc(x1 + nx * side * r * 0.95, y1 + ny * side * r * 0.95, Math.max(1, r * 0.55), 0, 6.283); c.fill(); } // the fur along the edge
       else if (skin === 'sk_rudolph') { c.fillStyle = p.decoN % 3 ? '#ffd76a' : '#fff2c2'; c.font = `${Math.round(r * 2.4)}px sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('✦', x1 + nx * side * r * 1.9, y1 + ny * side * r * 1.9); }
+      else if (skin === 'sk_bow') { // a gold ribbon wound round the trail: a slanted band a little behind the head (the next piece's round cap does not cover it), now and then a spark
+        const ux = (x1 - x0) / len, uy = (y1 - y0) / len, bx = x1 - ux * r * 1.6, by = y1 - uy * r * 1.6;
+        c.lineCap = 'butt'; c.lineWidth = Math.max(1.2, r * 0.62); c.strokeStyle = '#ffd23f';
+        c.beginPath(); c.moveTo(bx + nx * r * 0.98 - ux * r * 0.75, by + ny * r * 0.98 - uy * r * 0.75); c.lineTo(bx - nx * r * 0.98 + ux * r * 0.75, by - ny * r * 0.98 + uy * r * 0.75); c.stroke();
+        c.lineWidth = Math.max(0.6, r * 0.2); c.strokeStyle = '#fff3b0'; c.beginPath(); c.moveTo(bx + nx * r * 0.9 - ux * r * 0.55, by + ny * r * 0.9 - uy * r * 0.55); c.lineTo(bx - nx * r * 0.9 + ux * r * 0.95, by - ny * r * 0.9 + uy * r * 0.95); c.stroke();
+        if (p.decoN % 6 === 0) { c.fillStyle = '#ffe27a'; c.font = `${Math.round(r * 2.2)}px sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('✦', x1 + nx * side * r * 2.1, y1 + ny * side * r * 2.1); } }
       else if (skin === 'sk_snowman') { c.fillStyle = '#1b1f26'; c.beginPath(); c.arc(x1, y1, Math.max(0.9, r * 0.42), 0, 6.283); c.fill(); } // the coal buttons
       else if (skin === 'sk_gifts') { c.font = `${Math.round(r * 3.1)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('🎁', x1 + nx * side * r * 2.3, y1 + ny * side * r * 2.3); }
       else if (skin === 'sk_licitar') { if (p.decoN % 9 === 0) { c.font = `${Math.round(r * 2.8)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('❤️', x1 + nx * side * r * 2.2, y1 + ny * side * r * 2.2); } else { c.fillStyle = '#fff4f4'; c.beginPath(); c.arc(x1 + nx * side * r * 0.35, y1 + ny * side * r * 0.35, Math.max(0.7, r * 0.3), 0, 6.283); c.fill(); } } // the sugar icing
@@ -4902,7 +5039,7 @@ function render() {
     ctx.beginPath(); ctx.arc(p.x, p.y, hr, 0, 6.283); ctx.fillStyle = has(p, 'reverse') ? '#ffffff' : hc; ctx.fill();
     if (p.skin === 'sk_centi' && p.alive && !LITE) drawCentiHead(ctx, p.x, p.y, p.a, hr);
     if (p.skin === 'sk_barbie' && p.alive && !LITE) { ctx.save(); ctx.font = '17px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('👑', p.x, p.y - 1); ctx.restore(); } // the crown sits upright, whichever way she goes
-    if ((p.skin === 'sk_star' || p.skin === 'sk_licitar') && p.alive && !LITE) { ctx.save(); ctx.font = '18px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.skin === 'sk_star' ? '🌟' : '❤️', p.x, p.y - 1); ctx.restore(); } // upright, whichever way it goes
+    if ((p.skin === 'sk_star' || p.skin === 'sk_licitar' || p.skin === 'sk_bow') && p.alive && !LITE) { ctx.save(); ctx.font = '18px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.skin === 'sk_star' ? '🌟' : p.skin === 'sk_bow' ? '🎀' : '❤️', p.x, p.y - 1); ctx.restore(); } // upright, whichever way it goes
     if ((p.skin === 'sk_dragon' || p.skin === 'sk_boat' || p.skin === 'sk_dog' || p.skin === 'sk_xmas' || p.skin === 'sk_princess' || p.skin === 'sk_unicorn' || p.skin === 'sk_butterfly' || p.skin === 'sk_santa' || p.skin === 'sk_rudolph' || p.skin === 'sk_snowman' || p.skin === 'sk_gifts' || p.skin === 'sk_candy') && p.alive && !LITE) { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a + (Math.cos(p.a) < 0 ? Math.PI : 0)); if (Math.cos(p.a) < 0) ctx.scale(-1, 1); ctx.font = '22px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText({ sk_xmas: '🎅', sk_santa: '🎅', sk_rudolph: '🦌', sk_snowman: '⛄', sk_gifts: '🎁', sk_candy: '🍬', sk_dragon: '🐉', sk_boat: '⛵', sk_dog: '🐶', sk_princess: '👸', sk_unicorn: '🦄', sk_butterfly: '🦋' }[p.skin], 0, 0); ctx.restore(); }
     { const pm = p.alive && net && G.phase !== 'run' ? prankMarkOf(p) : null; if (pm) { const bob = Math.sin(performance.now() / 160) * 3; ctx.save(); ctx.font = '22px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(pm.e, p.x, p.y - hr - 30 + bob); ctx.restore(); } }
     // while the snakes move nothing rides above them (icons, tags, prank marks, chat): the arena stays clean
@@ -5150,6 +5287,7 @@ function achBtnHtml(P) { const got = achOf(P), last = got.slice(-6).map(a => a.e
 // newest one with the number not seen yet, the window lists them with a button straight to the thing, the shop marks the
 // new items, a returning player is told once, and the master can send one entry to every phone with notifications on.
 const NEWS = [
+  { id: 'poklon26', d: '2026-12-03', e: '🎁', t: 'Božićni poklon za sve: trag Božićna mašna 🎀', x: 'Svatko tko uđe u Vijugu do Sveta tri kralja (6. siječnja) dobiva na dar trag Božićna mašna 🎀: crveni trag omotan zlatnom vrpcom, s mašnom na čelu. Ne može se kupiti. Novo je i 📲 Pozovi ekipu: kad ideš igrati, pošalji poruku u WhatsApp grupu. Tko dođe u sljedećih sat vremena i zaigra s tobom online, tebi donosi 200 zlatnika (do 3 igrača dnevno), a njemu 100.', go: 'tab:online', items: ['sk_bow'], pt: '🎁 Čeka te božićni poklon u Vijugi!', pb: 'Uđi do Sveta tri kralja i pokupi trag Božićna mašna 🎀 koji se ne može kupiti. Sretan Božić! 🎄' },
   { id: 'bozic', d: '2026-12-01', e: '🎄', t: 'Božić u Vijugi: nova polica s Djedom Mrazom', x: 'Vijuga je u božićnom ruhu, a u trgovini je nova polica 🎄 Božić: tragovi Djed Mraz 🎅, Rudolf 🦌, Snjegović ⛄, Bombon 🍬, Darovi 🎁, Licitar ❤️ i Betlehemska zvijezda 🌟, uz njih Božićni i Snježni, te božićne ikone i natpis Sretan Božić. U trgovini su samo do Sveta tri kralja (6. siječnja), a kupljeno ostaje zauvijek. Pospremljena je i trgovina: natpisi pića koje nitko nije uzeo (Ožujsko, Guinness, Corona, Aperol, Jägermeister, Moët…) više se ne prodaju.', go: 'shop:g_xmas', b: 'Pogledaj Božić' },
   { id: 'zasve', d: '2026-11-15', e: '🌍', t: 'Zezalice za cijelu mapu, parfem koji te prati, novi Kameleon', x: 'Nove zezalice pogađaju SVE u meču osim tebe: 🌫️ Magla za sve, 🌑 Mrak za sve, 🌋 Potres za sve i 🪩 Disko za sve (Trgovina → Zezalice). 🌸 Parfem sad putuje s tvojom glavom i oblak je malo širi. 🧪 Kameleon: 15 s svaki protivnik te vidi u SVOJOJ boji i sa svojim tragom, pa ne zna gdje je on, a gdje ti.', go: 'shop:trolls', b: 'Pogledaj zezalice' },
   { id: 'princeze', d: '2026-11-15', e: '👑', t: 'Nova kolekcija tragova: Za princeze', x: 'Barbie 👑 (jarko roza, kruna na glavi i iskrice), Princeza 👸 (biseri), Jednorog 🦄 (pastelna duga i zvjezdice), Leptirić 🦋, Cvjetić 🌸 i Šljokice ✨. U Trgovini → Skinovi traga, na vlastitoj polici.', go: 'shop:skins', b: 'Pogledaj tragove' },
@@ -5209,7 +5347,7 @@ function showNews() {
   ov.querySelectorAll('[data-nbc]').forEach(b => b.onclick = async () => {
     const n = NEWS.find(x => x.id === b.dataset.nbc); if (!n || !profile) return;
     if (!confirm(`Poslati obavijest na mobitel svima koji su uključili obavijesti?\n\n🆕 ${n.t}`)) return;
-    try { const r = await fetch(PUSH_API + '/broadcast', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ slug: profile.slug, auth: profile.pinHash || '', id: n.id, title: '🆕 Novo u Vijugi: ' + n.t, body: n.x.slice(0, 160) }) }); const j = await r.json().catch(() => ({}));
+    try { const r = await fetch(PUSH_API + '/broadcast', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ slug: profile.slug, auth: profile.pinHash || '', id: n.id, title: n.pt || '🆕 Novo u Vijugi: ' + n.t, body: n.pb || n.x.slice(0, 160) }) }); const j = await r.json().catch(() => ({}));
       if (r.ok) toast(`📣 Poslano na ${j.sent || 0} ${j.sent === 1 ? 'uređaj' : 'uređaja'} (${j.players || 0} igrača).`); else toast(r.status === 429 ? 'Obavijest svima može ići najviše jednom u sat.' : r.status === 409 ? 'Ova novost je već poslana.' : 'Nije poslano (' + r.status + ').');
     } catch (e) { toast('Nema veze s poslužiteljem.'); } });
   document.body.appendChild(ov); newsMarkSeen(); renderOnbar();
@@ -5602,6 +5740,7 @@ function showResults() {
   const pmid = net && net.mid ? String(net.mid) : null, paidMids = profile ? (Array.isArray(profile.paidMids) ? profile.paidMids : (profile.paidMids = [])) : [];
   if (mine && profile && !G.awarded && pmid && paidMids.includes(pmid)) G.awarded = true; // this match was paid already (results reopened)
   if (mine && profile && !G.awarded) { G.awarded = true; if (pmid) { paidMids.push(pmid); paidMids.splice(0, Math.max(0, paidMids.length - 20)); } const place = rows.indexOf(mine); const n = awardCoins(place, mine.kills, place === 0); G.earnN = n; G.earnText = `<p class="earn">${place + 1}. mjesto · +${n} zlatnika · +${G.xpN || 0} XP</p>`; G.earnWhy = (G.xpPl || (G.xpMult || 1) > 1.001 || G.xpPot ? `<p class="hint xpwhy" style="margin:0">${G.xpPl ? `🏁 ${place + 1}. mjesto +${G.xpPl} XP` : ''}${G.xpPl && ((G.xpMult || 1) > 1.001 || G.xpPot) ? ' · ' : ''}${(G.xpMult || 1) > 1.001 ? `👥 ${G.players.length} zmija u meču: zlatnici i XP ×${String(Math.round(G.xpMult * 10) / 10).replace('.', ',')}` : ''}${(G.xpMult || 1) > 1.001 && G.xpPot ? ' · ' : ''}${G.xpPot ? `⚗️ dvostruki XP (još ${Number(profile.xpx) || 0} ${(Number(profile.xpx) || 0) === 1 ? 'meč' : 'mečeva'})` : ''}</p>` : ''); }
+  if (mine && profile && net && !G.gcDone) { G.gcDone = true; const gc = gcAfterMatch(rows); if (gc) G.earnText = (G.earnText || '') + gc; } // the WhatsApp call: whoever came and played
   // the results: the winner, the points and the button for the next game; everything else waits under "Više"
   earn = G.earnText || (!profile ? `<p class="hint">Prijavi se da skupljaš zlatnike za trgovinu.</p>` : '');
   let more = (G.earnWhy || '') + (profile ? `<p class="hint" style="margin:0">Ukupno ${fmtN(profile.coins)} zlatnika.</p>` : '');
@@ -5693,7 +5832,7 @@ function netPresence(patch) { Object.assign(myPres, patch); if (roomNs) roomNs.p
 // shape of the arena this screen would like (width / height), so the host can pick one that suits everybody
 function myArenaRatio() { const st = $('#stage'); const r = st && st.getBoundingClientRect(); if (r && r.width > 100 && r.height > 100) return +(Math.min(2.1, Math.max(0.55, (r.width - 16) / (r.height - 16)))).toFixed(2); const land = innerWidth > innerHeight && innerHeight < 560; return +(Math.min(2.1, Math.max(0.55, (innerWidth - (land ? 200 : 16)) / Math.max(100, innerHeight - (land ? 60 : 200))))).toFixed(2); }
 let netRatio = 0;
-function myLobbyPres() { if (!roomState.ready) roomState.rqAt = 0; else if (!roomState.rqAt) roomState.rqAt = Date.now(); return { rq: roomState.ready ? roomState.rqAt : null, sl: profile ? profile.slug : '', nm: profile ? profile.name : '', cl: profile ? profile.color : 0, bd: profile ? badgeIds(profile.eq, profile.owned)[0] || 'bd_none' : 'bd_none', bx: profile ? badgeIds(profile.eq, profile.owned).slice(1).join(',') : '', sk: profile ? profile.eq.skin : 'sk_none', pu: profile ? profile.eq.pu : '', rd: roomState.ready ? 1 : 0, ar: myArenaRatio(), bv: BUILD.charAt(0) === '_' ? undefined : BUILD }; }
+function myLobbyPres() { if (!roomState.ready) roomState.rqAt = 0; else if (!roomState.rqAt) roomState.rqAt = Date.now(); return { rq: roomState.ready ? roomState.rqAt : null, sl: profile ? profile.slug : '', nm: profile ? profile.name : '', cl: profile ? profile.color : 0, bd: profile ? badgeIds(profile.eq, profile.owned)[0] || 'bd_none' : 'bd_none', bx: profile ? badgeIds(profile.eq, profile.owned).slice(1).join(',') : '', sk: profile ? profile.eq.skin : 'sk_none', pu: profile ? profile.eq.pu : '', rd: roomState.ready ? 1 : 0, ar: myArenaRatio(), zv: (() => { const c = gcGet(); return c ? c.t : null; })(), bv: BUILD.charAt(0) === '_' ? undefined : BUILD }; }
 { let arT = 0; addEventListener('resize', () => { clearTimeout(arT); arT = setTimeout(() => { if (roomNs && $('#game').hidden) netPresence({ ar: myArenaRatio() }); }, 1500); }); }
 // ---------- who is online, pings between real players ----------
 const social = { seen: {}, lastNotice: {}, settled: false, pingN: 0, pingSent: {}, pingSeen: {}, pongSeen: {}, pendingFrom: null, autoStart: false, accepted: [], lastAnswer: 0 };
@@ -5811,7 +5950,7 @@ function showWaDigest() {
   $('#waCopy').onclick = async () => { const t = $('#waText'); try { await navigator.clipboard.writeText(t.value); toast('Kopirano: zalijepi u WhatsApp grupu ili kanal.'); } catch (e) { t.select(); toast('Označeno: kopiraj i zalijepi u WhatsApp.'); } };
   $('#waGo').onclick = () => waOpen($('#waText').value);
 }
-function comeBackLink(name) { return 'https://wa.me/?text=' + encodeURIComponent(`${name}, vrati se na Vijugu! 🐍 Online sam i čekam meč: ${GAME_URL}`); }
+function comeBackLink(name) { return 'https://wa.me/?text=' + encodeURIComponent(xmasOn() ? `${name}, čeka te božićni poklon u Vijugi 🎁 Uđi po njega, online sam i čekam meč 🐍: ${GAME_URL}` : `${name}, vrati se na Vijugu! 🐍 Online sam i čekam meč: ${GAME_URL}`); }
 function recentPlayers(onlineSlugs) {
   const me = profile ? profile.slug : '', week = Date.now() - 7 * 86400000;
   return accounts.list.filter(a => a.slug && a.slug !== me && !onlineSlugs.has(a.slug) && Number(a.updatedAt) > week).sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 6);
@@ -6107,7 +6246,7 @@ function renderOnbarNow() {
   const people = others.slice(0, 8).map(p => { const pr = p.presence; const wait = social.pingSent[p.peer] && performance.now() - social.pingSent[p.peer] < 15000;
     const act = canWatch(pr) ? `<button class="pingbtn watchbtn" type="button" data-watch="${esc(p.peer)}">👀 Gledaj</button>` : pr.rd || pr.st || pr.ig ? '' : `<button class="pingbtn" type="button" data-peer="${esc(p.peer)}" ${wait || !profile ? 'disabled' : ''}>${wait ? 'pozvan' : '👋 Pozovi'}</button>`;
     return `<div class="rrow" ${pr.sl ? `data-player="${esc(pr.sl)}"` : ''} title="${esc(peerStatus(pr))}"><span class="dot"></span><span class="nm">${esc(String(pr.nm).slice(0, 14))}</span><span class="bd">${badgesHtml(presBadges(pr))}</span><span class="st">${peerShort(pr)}</span><span class="act">${act}</span></div>`; }).join('') + (n > 8 ? `<div class="rmore">i još ${n - 8} online</div>` : '');
-  const sub = !n ? 'Nitko drugi trenutno nije ovdje. Pozovi prijatelje, a do tada igraj s botovima.'
+  const sub = !n ? (profile ? `Nitko drugi trenutno nije ovdje. Pošalji poruku u WhatsApp grupu, uvijek se netko javi: tko dođe u sat vremena i zaigra s tobom, donosi ti ${GC_COINS} zlatnika.` : 'Nitko drugi trenutno nije ovdje. Pozovi prijatelje, a do tada igraj s botovima.')
     : hostOther ? (hostDone ? `${esc(String(host.presence.nm || ''))} je na kraju meča. Priključi se, revanš kreće s tobom!` : `Meč je u tijeku (domaćin ${esc(String(host.presence.nm || ''))}). Priključi se!`)
     : !host && liveHosts().some(h => !hostOver(h)) ? 'Meč koji se igra je pun. Ne moraš čekati: kreni odmah, a ostali ti se pridruže.'
     : inLobby ? `${inLobby} ${inLobby >= 2 && inLobby <= 4 ? 'čekaju' : 'čeka'} u predvorju. Uđi i krenite!`
@@ -6117,7 +6256,7 @@ function renderOnbarNow() {
     : roomState.ready && !hostOther && inLobby ? (() => { const ls = lobbyState(), cd = lobbyLeft(); return `<button class="btn go-online join" type="button" id="startNowBtn">${myPres.ok ? (cd >= 0 ? '⏳ Spreman si · meč kreće za <span class="lobbycd">' + cd + '</span> s' : '⏳ Spreman si · čekamo ostale') : (cd >= 0 ? '✅ Spreman za meč · kreće za <span class="lobbycd">' + cd + '</span> s' : '✅ Spreman za meč')} (${ls.k}/${ls.n})</button>${ls.canGo ? `<button class="btn go-now" type="button" id="goNowBtn" title="Meč kreće odmah s onima koji su spremni; ostali ulaze od sljedeće runde">▶ Kreni odmah${ls.k < 2 ? ' s botovima' : ''}</button>` : ''}`; })()
     : roomState.ready && !hostOther ? `<button class="btn go-online join" type="button" id="goNowBtn">✅ Spreman · ▶ Kreni s botovima</button>`
     : `<button class="btn go-online ${hostOther ? 'join' : ''}" type="button" id="goOnlineBtn">${hostOther ? (hostDone ? '🌐 Priključi se za revanš' : '🌐 Priključi se meču') : '🌐 Igraj online'}</button>`;
-  const second = `<button class="btn go-bots" type="button" id="heroBots">🤖 S botovima</button>${!n ? '<button class="linkbtn" type="button" id="heroInvite">📲 Pozovi prijatelje</button>' : ''}`;
+  const second = `<button class="btn go-bots" type="button" id="heroBots">🤖 S botovima</button>${!n ? (profile ? '<button class="btn wa gcbtn" type="button" id="heroCall">📲 Pozovi ekipu iz grupe</button>' : '<button class="linkbtn" type="button" id="heroInvite">📲 Pozovi prijatelje</button>') : ''}`;
   const recent = recentPlayers(new Set(others.map(p => p.presence.sl).filter(Boolean)));
   // recently online: a plain list, one tidy row each (dot, name, icons cut to fit, when, Pozovi at the right edge)
   const recentHtml = recent.length ? `<div class="recent plist away"><span class="rl">⚪ Nedavno online <span class="n">${recent.length}</span></span><div class="rlist">${recent.map(a => `<div class="rrow" data-player="${esc(a.slug)}"><span class="dot"></span><span class="nm">${esc(String(a.name).slice(0, 14))}</span><span class="bd">${badgeOf(a)}</span><span class="st">${fmtAgo(a.updatedAt)}</span><span class="act"><a class="wa" href="${comeBackLink(a.name)}" target="_blank" rel="noopener" title="Pošalji mu poruku na WhatsApp da se vrati">📲 Pozovi</a></span></div>`).join('')}</div></div>` : '';
@@ -6125,7 +6264,7 @@ function renderOnbarNow() {
   const weekHtml = weekly && weekly.name ? `<div class="weekbar" data-player="${esc(weekly.slug || '')}">🏆 <b>Igrač tjedna:</b> ${esc(weekly.name)} <span class="ms">${weekly.firsts} pobjeda · ${weekly.matches} mečeva u 7 dana</span></div>` : '';
   const nw = NEWS[0], unseen = newsUnseen().length;
   const newsHtml = nw ? `<div class="meetbar newsbar"><span class="mt">🆕 <b>Što je novo</b> <span class="ms">${esc(nw.t)}${NEWS.length > 1 ? ' i još ' + (NEWS.length - 1) : ''}</span></span><button type="button" class="btn sm" id="newsBtn">Pogledaj${unseen ? ` <i class="nbadge">${unseen}</i>` : ''}</button></div>` : '';
-  bar.innerHTML = `<div class="row1"><div class="count"><span class="dotlive"></span><b>${n}</b><span>${label}<small>${sub}</small></span></div>${mainBtn}${second}</div>${roomState.ready ? hotBarHtml() : ''}${tourHtml}${weekHtml}${newsHtml}${n ? `<div class="plist live people"><span class="rl">🟢 Online sada <span class="n">${n}</span></span><div class="rlist">${people}</div></div>` : ''}${recentHtml}`;
+  bar.innerHTML = `<div class="row1"><div class="count"><span class="dotlive"></span><b>${n}</b><span>${label}<small>${sub}</small></span></div>${mainBtn}${second}</div>${gcBarHtml()}${roomState.ready ? hotBarHtml() : ''}${tourHtml}${weekHtml}${newsHtml}${n ? `<div class="plist live people"><span class="rl">🟢 Online sada <span class="n">${n}</span></span><div class="rlist">${people}</div></div>` : ''}${recentHtml}`;
   if ($('#newsBtn')) $('#newsBtn').onclick = () => showNews();
   bar.querySelectorAll('[data-hotpick]').forEach(b => b.onclick = () => showHotPicker());
   fitRecent(bar);
@@ -6140,6 +6279,7 @@ function renderOnbarNow() {
     const h = joinableHost(); if (h && !(h.isMe && h.sameTab) && !net && !iAmKicked()) { if (!myPres.ok) netPresence({ ok: 1 }); joinHost(h); toast(Number(h.presence.ho) > 0 ? 'Ulaziš k njima: igraš od revanša.' : 'Ulaziš u meč čim se oslobodi mjesto (umjesto bota ili od sljedeće runde).'); }
   };
   if ($('#heroInvite')) $('#heroInvite').onclick = () => shareInvite();
+  if ($('#heroCall')) $('#heroCall').onclick = () => groupCall('play');
   if ($('#heroBots')) $('#heroBots').onclick = () => quickBots();
   renderBotNote(n);
 }
@@ -8379,6 +8519,6 @@ $('#soundBtn').style.opacity = soundOn ? 1 : .4;
 
 renderMe(); renderPlayers(); renderSettings(); renderLegend(); renderShop(); showTab(curTab); pvStart();
 initCapabilities();
-window.__vijuga = { RETIRED_PU, refundRetired, voiceCodec: { adpcmEncode, adpcmDecode, voicePrep, wavBlob, sendVoiceClip, voiceFetch }, get mic() { return mic; }, micClose, micPreroll, setSteer, get steerScreen() { return steerScreen; }, facts: { FACTS, WORDS, FACT_TOPICS, nextFact, markFact, factSeen, factReward, wordOfDay, setOn: setFactsOn }, renderOnbar, showLeaveAsk, togglePause, showIgMsg, get igLog() { return igLog.slice(); }, showHotPicker, hotKey, hotChoices, toast, maybePushPop, showPushPop, pushState, renderCallAll, callAll, goShopItem, openShopCat, applyShopFilter, renderShopSug, dailyOffer, checkVersion, offerUpdate, get newBuild() { return newBuild; }, claimStreak, get voiceState() { return { unlocked: voiceUnlocked, now: !!voiceNow, queue: voiceQ.length, later: !!voiceLater, pill: !!voicePill.shown }; }, playVoice, unlockVoice, sendVoiceUrl: (url) => { chatN++; netPresence({ msg: ['🎤 glasovna poruka', chatN, Date.now(), url] }); collectChat(); }, voiceWav, lockZoom, waDigestText, showWaDigest, matchShareText, collectGifts, showGift, srvOp, srvChanged, get G() { return G; }, get owner() { return owner; }, get GW() { return GW; }, get net() { return net; }, get profile() { return profile; }, get roomState() { return roomState; }, get setup() { return setup; }, get myPres() { return myPres; }, get queue() { return queueList(); }, BUILD, checkVersion, killMany, victoryFx, deathFx, get vsShow() { return vsShow; }, get tparts() { return tparts; }, showAchievements, ACH, achOf, sendTroll, prankMarkOf, payTour, loadTours, get tours() { return tours; }, showTrollPreview, paintTroll, receiveTroll, prankMarks, lvReq, lockedFor, BOX_LV, levelOf, findHost, liveHost, liveHosts, hostRoom, hostConflict, startNow, lobbyState, hostStale, drawAnim, navGo, openChat, sendChat, chatUnseen, get chatLog() { return chatLog; }, cryptoTick, cryptoText, cryptoPx, openBox, rollBox, checkReferrals, get accounts() { return accounts; }, claimStreak, streakState, dailyGreeting, BOXES, startGame, hostStart, hostSend, showResults, receiveTroll, luxStart, setFacts: (f) => { funFacts = f; }, humanIn: (p) => humanIn(p), get roomNs() { return roomNs; }, get trollFx() { return trollFx; }, saveProfile, stamp, bounds, get W() { return W; }, get H() { return H; }, fixColorClashes, sameColor, badgeIds, setBadges, wearBadge, get trailLights() { return trailLights; }, chatCC, pushChat, renderChat, weatherText, wxNow, wxFetch, renderTickers, SKIN_COLOR, COLORS, pokePlayer, showPlayer, showProfile, renderPushNag, dispColor, liveFetch, fanBonus, showClubTable, get liveNow() { return liveNow; }, isNight, get luxFx() { return luxFx; }, luxGate, showLuxPreview, showNews, PREMIUM, drawLux, entranceOf, BADGES, SKINS, EFFECTS, TROLLS, POWERUPS, STARTER_PU, itemPrice, SHIELD_PRICE, POTIONS, XP_BOXES, openXpBox, buyPotion, useCham, drinkCham, xpOf, levelOf, startSpectate, showWatchers, spectators, applyPu, spawnPrivate, srvUpdating, showDigestShare, digestText, digestImage, PREM_PU, liveText, teleport, useWeapon, tryJump, localJump, sprayPerfume, usePerfume, setLite, get LITE() { return LITE; }, speedOf, fixColorClashes, lookColor, colorNote, WEAPONS };
+window.__vijuga = { RETIRED_PU, refundRetired, voiceCodec: { adpcmEncode, adpcmDecode, voicePrep, wavBlob, sendVoiceClip, voiceFetch }, get mic() { return mic; }, micClose, micPreroll, setSteer, get steerScreen() { return steerScreen; }, facts: { FACTS, WORDS, FACT_TOPICS, nextFact, markFact, factSeen, factReward, wordOfDay, setOn: setFactsOn }, renderOnbar, showLeaveAsk, togglePause, showIgMsg, get igLog() { return igLog.slice(); }, showHotPicker, hotKey, hotChoices, toast, maybePushPop, showPushPop, pushState, renderCallAll, callAll, goShopItem, openShopCat, applyShopFilter, renderShopSug, showXmasGift, groupCall, gcAfterMatch, gcGet, gcText, gcCallers, giftAll, xmasGiftDue, dailyGreeting, renderOnbar, renderCallAll, get gcCameAt() { return gcCameAt; }, set gcCameAt(v) { gcCameAt = v; }, dailyOffer, checkVersion, offerUpdate, get newBuild() { return newBuild; }, claimStreak, get voiceState() { return { unlocked: voiceUnlocked, now: !!voiceNow, queue: voiceQ.length, later: !!voiceLater, pill: !!voicePill.shown }; }, playVoice, unlockVoice, sendVoiceUrl: (url) => { chatN++; netPresence({ msg: ['🎤 glasovna poruka', chatN, Date.now(), url] }); collectChat(); }, voiceWav, lockZoom, waDigestText, showWaDigest, matchShareText, collectGifts, showGift, srvOp, srvChanged, get G() { return G; }, get owner() { return owner; }, get GW() { return GW; }, get net() { return net; }, get profile() { return profile; }, get roomState() { return roomState; }, get setup() { return setup; }, get myPres() { return myPres; }, get queue() { return queueList(); }, BUILD, checkVersion, killMany, victoryFx, deathFx, get vsShow() { return vsShow; }, get tparts() { return tparts; }, showAchievements, ACH, achOf, sendTroll, prankMarkOf, payTour, loadTours, get tours() { return tours; }, showTrollPreview, paintTroll, receiveTroll, prankMarks, lvReq, lockedFor, BOX_LV, levelOf, findHost, liveHost, liveHosts, hostRoom, hostConflict, startNow, lobbyState, hostStale, drawAnim, navGo, openChat, sendChat, chatUnseen, get chatLog() { return chatLog; }, cryptoTick, cryptoText, cryptoPx, openBox, rollBox, checkReferrals, get accounts() { return accounts; }, claimStreak, streakState, dailyGreeting, BOXES, startGame, hostStart, hostSend, showResults, receiveTroll, luxStart, setFacts: (f) => { funFacts = f; }, humanIn: (p) => humanIn(p), get roomNs() { return roomNs; }, get trollFx() { return trollFx; }, saveProfile, stamp, bounds, get W() { return W; }, get H() { return H; }, fixColorClashes, sameColor, badgeIds, setBadges, wearBadge, get trailLights() { return trailLights; }, chatCC, pushChat, renderChat, weatherText, wxNow, wxFetch, renderTickers, SKIN_COLOR, COLORS, pokePlayer, showPlayer, showProfile, renderPushNag, dispColor, liveFetch, fanBonus, showClubTable, get liveNow() { return liveNow; }, isNight, get luxFx() { return luxFx; }, luxGate, showLuxPreview, showNews, PREMIUM, drawLux, entranceOf, BADGES, SKINS, EFFECTS, TROLLS, POWERUPS, STARTER_PU, itemPrice, SHIELD_PRICE, POTIONS, XP_BOXES, openXpBox, buyPotion, useCham, drinkCham, xpOf, levelOf, startSpectate, showWatchers, spectators, applyPu, spawnPrivate, srvUpdating, showDigestShare, digestText, digestImage, PREM_PU, liveText, teleport, useWeapon, tryJump, localJump, sprayPerfume, usePerfume, setLite, get LITE() { return LITE; }, speedOf, fixColorClashes, lookColor, colorNote, WEAPONS };
 })();
 </script>
