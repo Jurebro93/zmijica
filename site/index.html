@@ -106,16 +106,66 @@ button:disabled { cursor: default; opacity: .5; }
 #fabPlay { position: fixed; right: 22px; bottom: 22px; z-index: 20; border: 0; border-radius: 999px; padding: 14px 22px; font-weight: 800; font-size: 17px; background: var(--good); color: #062b14; box-shadow: 0 6px 18px rgba(0,0,0,.45); cursor: pointer; }
 #coinFloat { position: fixed; top: max(8px, env(safe-area-inset-top, 0px)); right: 12px; z-index: 21; background: var(--ink); background: color-mix(in srgb, var(--ink) 94%, transparent); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 14px; box-shadow: 0 3px 10px rgba(0,0,0,.4); }
 #coinFloat span { color: var(--amber); font-weight: 800; margin-left: 4px; }
-.shopfind { display: grid; gap: 8px; margin-bottom: 12px; position: sticky; top: 0; z-index: 4; background: var(--ink); padding: 6px 0; }
-.scatbox { margin-bottom: 12px; } .scatbox .label { display: block; margin-bottom: 6px; }
-.scats { display: grid; gap: 8px; } .sgroups, .ssubs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; -webkit-overflow-scrolling: touch; } .sgroups::-webkit-scrollbar, .ssubs::-webkit-scrollbar { display: none; } .sgroups > button { flex: none; min-width: 84px; }
-@media (max-width: 560px) { .sgroups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; } .sgroups > button { min-width: 0; min-height: 58px; } } /* a phone: the six groups in two rows, nothing to scroll */
-.ssubs { flex-wrap: wrap; } .ssubs[hidden] { display: none; } .scats .ssubs button { min-height: 0; min-width: 0; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; font-size: 14px; } .scats .ssubs button span { font-size: 17px; } .scats .ssubs button[hidden] { display: none; } .scats .ssubs button.sall { font-weight: 800; }
-.scats button { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 68px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 12px; padding: 8px 4px; font-weight: 700; font-size: 13px; line-height: 1.15; text-align: center; }
-.scats button span { font-size: 24px; line-height: 1; }
-.scats button.on { border-color: var(--good); box-shadow: 0 0 0 2px var(--good) inset; background: var(--good); background: color-mix(in srgb, var(--good) 18%, var(--panel)); }
-.shopfind input { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; color: var(--fg); font-size: 16px; }
-.sfilt { display: flex; gap: 6px; flex-wrap: wrap; } .sfilt button { border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 999px; padding: 6px 14px; font-weight: 700; } .sfilt button.on { border-color: var(--amber); color: var(--amber); }
+.shopfind { display: grid; gap: 8px; margin-bottom: 12px; position: sticky; top: 0; z-index: 6; background: var(--ink); padding: 6px 0; box-shadow: 0 -24px 0 var(--ink), 0 8px 12px -10px rgba(0,0,0,.6); } /* the shadow up covers the menu's top padding, where shelves would peek over the bar */
+.sqwrap { position: relative; } .shopfind input { width: 100%; box-sizing: border-box; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; color: var(--fg); font-size: 16px; }
+.shopfind input:focus { outline: none; border-color: var(--amber); box-shadow: 0 0 0 3px rgba(255,190,60,.18); }
+/* the six places in one row, the shelves of the open one under it (one line, slides sideways), Sve/Imam/Nemam at its end */
+.scats { display: grid; gap: 8px; }
+.sgroups { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+.scats .sgroups > button { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 52px; min-width: 0; border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 12px; padding: 6px 2px; font-weight: 700; font-size: 12px; line-height: 1.1; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scats .sgroups > button span { font-size: 21px; line-height: 1; }
+.scats .sgroups > button[hidden] { display: none; }
+@media (max-width: 380px) { .sgroups { gap: 4px; } .scats .sgroups > button { font-size: 10px; letter-spacing: -.02em; padding-inline: 0; border-radius: 10px; } .scats .sgroups > button span { font-size: 19px; } .scoin { padding: 8px 9px; font-size: 14px; } }
+.scats .sgroups > button.on { border-color: var(--good); box-shadow: 0 0 0 2px var(--good) inset; background: var(--good); background: color-mix(in srgb, var(--good) 18%, var(--panel)); }
+.sqrow { display: flex; gap: 8px; align-items: center; } .sqrow .sqwrap { flex: 1; min-width: 0; }
+.scoin { flex: none; color: var(--amber); font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 9px 12px; } .scoin[hidden] { display: none; }
+.srow { display: flex; min-width: 0; } .srow:has(> .ssubs[hidden]) { display: none; }
+.sfiltrow { display: flex; gap: 8px; align-items: center; margin: -16px 0 0; color: var(--muted); font-size: 13px; } .sfiltrow[hidden] { display: none; }
+.ssubs { display: flex; gap: 6px; flex: 1; min-width: 0; padding-right: 16px; mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent); -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; } .ssubs::-webkit-scrollbar { display: none; } .ssubs[hidden] { display: none; }
+.scats .ssubs button { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px; font-size: 13px; font-weight: 700; border: 1px solid var(--line); background: var(--panel); color: var(--fg); white-space: nowrap; } .scats .ssubs button[hidden] { display: none; }
+.scats .ssubs button.on { border-color: var(--good); color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--panel)); }
+.sfilt { display: flex; flex: none; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.sfilt button { border: 0; background: var(--panel); color: var(--muted); padding: 6px 10px; font-weight: 700; font-size: 13px; } .sfilt button + button { border-left: 1px solid var(--line); } .sfilt button.on { color: var(--ink); background: var(--amber); }
+/* search suggestions */
+.ssug { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 30; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.5); max-height: min(62vh, 460px); overflow-y: auto; padding: 8px; display: grid; gap: 4px; overscroll-behavior: contain; }
+.ssug[hidden] { display: none; }
+.ssug .sgh { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 6px 4px 2px; }
+.ssug .sgchips { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 4px; }
+.ssug .sgq, .ssug .sgc { border: 1px solid var(--line); background: var(--ink); color: var(--fg); border-radius: 999px; padding: 6px 11px; font-size: 13px; font-weight: 600; }
+.ssug .sgc { color: var(--good); border-color: color-mix(in srgb, var(--good) 45%, var(--line)); }
+.ssug .sgcv { width: 46px; height: 20px; border-radius: 4px; display: block; }
+.ssug .sgi { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 10px; align-items: center; text-align: left; border: 0; background: transparent; color: var(--fg); padding: 7px 6px; border-radius: 10px; }
+.ssug .sgi:hover, .ssug .sgi:focus-visible { background: var(--ink); }
+.ssug .sgic { font-size: 22px; line-height: 1; text-align: center; overflow: hidden; max-height: 30px; } .ssug .sgic .wbd, .ssug .sgic .cbd { font-size: 12px; }
+.ssug .sgn { min-width: 0; } .ssug .sgn b { display: block; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ssug .sgn small { color: var(--muted); font-size: 12px; }
+.ssug .sgp { color: var(--amber); font-weight: 800; font-size: 13px; white-space: nowrap; }
+.ssug .sgall { border: 0; background: transparent; color: var(--good); font-weight: 800; padding: 8px; text-align: center; }
+.ssug .sgnone { color: var(--muted); padding: 10px 6px; font-size: 14px; }
+/* the overview (Početna) */
+.shome { display: grid; gap: 16px; margin-bottom: 14px; }
+.htiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 10px; }
+.htile { position: relative; display: grid; gap: 3px; justify-items: start; text-align: left; border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 14px; padding: 12px; min-height: 96px; }
+.htile > span { font-size: 28px; line-height: 1; } .htile b { font-size: 17px; } .htile small { color: var(--muted); font-size: 12px; line-height: 1.3; }
+.htile i { position: absolute; top: 10px; right: 10px; font-style: normal; font-size: 12px; font-weight: 800; color: var(--muted); background: var(--ink); border-radius: 999px; padding: 2px 8px; }
+.htile.xmascat { grid-column: 1 / -1; min-height: 0; border-color: #e3262e; background: linear-gradient(160deg, rgba(227,38,46,.38), rgba(31,157,85,.24)); }
+.hrow { display: grid; gap: 8px; min-width: 0; } .hhead { display: flex; justify-content: space-between; align-items: baseline; } .hhead b { font-size: 17px; }
+.hmore { border: 0; background: transparent; color: var(--good); font-weight: 800; font-size: 14px; padding: 4px; }
+.mscroll { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; scroll-snap-type: x proximity; } .mscroll::-webkit-scrollbar { display: none; }
+.mcard { flex: none; width: 132px; scroll-snap-align: start; display: grid; gap: 4px; text-align: left; border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 12px; padding: 8px; }
+.mcard canvas.mprev { width: 100%; height: 34px; border-radius: 6px; display: block; } .mcard .mic { height: 34px; display: grid; place-items: center; font-size: 26px; background: var(--slate); border-radius: 6px; overflow: hidden; } .mcard .mic .wbd, .mcard .mic .cbd { font-size: 13px; }
+.mcard b { font-size: 13px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .mcard small { color: var(--amber); font-weight: 800; font-size: 12px; }
+.hbox { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; text-align: left; border: 1px solid var(--amber); background: linear-gradient(135deg, rgba(255,190,60,.16), rgba(255,190,60,.04)); color: var(--fg); border-radius: 14px; padding: 12px 14px; }
+.hbox > span { grid-row: span 2; font-size: 34px; } .hbox b { font-size: 17px; } .hbox small { color: var(--muted); font-size: 13px; }
+/* shop cards: two to a row on a phone, the description cut to two lines (a tap opens it) */
+#tab-shop .shop { grid-template-columns: repeat(auto-fill, minmax(min(100%, 136px), 1fr)); gap: 8px; } @media (min-width: 700px) { #tab-shop .shop { grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 10px; } }
+#tab-shop .shop .item { padding: 10px; gap: 6px; }
+#tab-shop .shop .item b { font-size: 15px; line-height: 1.2; }
+#tab-shop .shop .item small { font-size: 12px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+#tab-shop .shop .item.open small { -webkit-line-clamp: unset; display: block; }
+#tab-shop .shop .item .act { flex-wrap: wrap; gap: 4px; } #tab-shop .shop .item .act button { padding: 5px 10px; font-size: 13px; }
+#tab-shop .smore { display: block; width: 100%; margin-top: 8px; border: 1px dashed var(--line); background: transparent; color: var(--good); font-weight: 800; font-size: 14px; border-radius: 10px; padding: 9px; }
+#tab-shop h3 { font-size: 14px; font-weight: 800; color: var(--muted); margin: 14px 0 8px; letter-spacing: .02em; } #tab-shop h3 small { font-weight: 600; }
+#tab-shop [data-cat] > h2:first-child { margin-top: 4px; }
 #menu { height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; box-sizing: border-box; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 80px; }
 .wrap { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
 .wrap > *, .tab > * { min-width: 0; }
@@ -897,7 +947,7 @@ body.lite:not(.lhome) #onbar { display: none !important; }
 body.lite #onbar .newsbar, body.lite #onbar .weekbar, body.lite #onbar .recent { display: none !important; }
 body.lite #onbar .btn { min-height: 56px; font-size: 20px; }
 body.lite #tab-online .chat, body.lite #callAll .callrow .hint, body.lite #tab-online > .net .hint { display: none !important; }
-body.lite .sfilt, body.lite .scatbox > .label, body.lite .coinnote, body.lite #shopDaily, body.lite #tab-shop .item small, body.lite #tab-shop h2 small { display: none !important; }
+body.lite .sfiltrow, body.lite .scatbox > .label, body.lite .coinnote, body.lite #shopDaily, body.lite #tab-shop .item small, body.lite #tab-shop h2 small { display: none !important; }
 body.lite .refbox > span, body.lite .refbox .reflist, body.lite .pmore { display: none !important; }
 .garder > summary { list-style: none; cursor: pointer; } .garder > summary::-webkit-details-marker { display: none; } .garder > summary h4 { display: inline; }
 body.lite .garder:not([open]) > summary { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; } body.lite .garder:not([open]) > summary small { display: none; } body.lite .garder:not([open]) > summary::after { content: ' ›'; float: right; color: var(--muted); }
@@ -994,29 +1044,28 @@ body:has(#game:not([hidden])) #xsnow, body.lite #xsnow { display: none; }
       </div>
 
       <div class="tab" id="tab-shop" hidden>
-        <div class="shopfind"><input type="search" id="shopQ" placeholder="🔎 Traži u trgovini…" aria-label="Traži u trgovini"><div class="sfilt"><button type="button" data-f="all" class="on">Sve stvari</button><button type="button" data-f="have">Imam</button><button type="button" data-f="not">Nemam</button><button type="button" data-f="premium">💎 Premium</button></div></div>
-        <div class="scatbox"><span class="label">Kategorije</span><div class="scats" id="shopCats" role="tablist" aria-label="Kategorije trgovine"><div class="sgroups"><button type="button" data-c="all" class="on"><span>🛒</span>Sve</button><button type="button" data-c="g_xmas" class="xmascat" hidden><span>🎄</span>Božić</button><button type="button" data-c="g_box"><span>🎁</span>Kutije</button><button type="button" data-c="g_snake"><span>🐍</span>Zmija</button><button type="button" data-c="g_icons"><span>⭐</span>Ikone</button><button type="button" data-c="g_fun"><span>😈</span>Zabava</button><button type="button" data-c="g_prem"><span>💎</span>Premium</button></div><div class="ssubs" hidden><button type="button" data-c="g_box" data-g="g_box" class="sall" hidden>Sve: Kutije</button><button type="button" data-c="boxes" data-g="g_box" hidden><span>🎁</span>Kutije</button><button type="button" data-c="g_snake" data-g="g_snake" class="sall" hidden>Sve: Zmija</button><button type="button" data-c="skins" data-g="g_snake" hidden><span>〰️</span>Tragovi</button><button type="button" data-c="fx" data-g="g_snake" hidden><span>✨</span>Efekti</button><button type="button" data-c="pu" data-g="g_snake" hidden><span>⚡</span>Power-upovi</button><button type="button" data-c="bgs" data-g="g_snake" hidden><span>🖼️</span>Pozadine</button><button type="button" data-c="g_icons" data-g="g_icons" class="sall" hidden>Sve: Ikone</button><button type="button" data-c="badges" data-g="g_icons" hidden><span>⭐</span>Ikone</button><button type="button" data-c="brands" data-g="g_icons" hidden><span>🍻</span>Pića</button><button type="button" data-c="x_local" data-g="g_icons" hidden><span>⚓</span>Lokalno</button><button type="button" data-c="x_live" data-g="g_icons" hidden><span>🌍</span>Uživo</button><button type="button" data-c="local" data-g="g_icons" class="alias" hidden></button><button type="button" data-c="tags" data-g="g_icons" class="alias" hidden></button><button type="button" data-c="live" data-g="g_icons" class="alias" hidden></button><button type="button" data-c="weather" data-g="g_icons" class="alias" hidden></button><button type="button" data-c="crypto" data-g="g_icons" class="alias" hidden></button><button type="button" data-c="g_fun" data-g="g_fun" class="sall" hidden>Sve: Zabava</button><button type="button" data-c="trolls" data-g="g_fun" hidden><span>😈</span>Zezalice</button><button type="button" data-c="potions" data-g="g_fun" hidden><span>🧪</span>Napitci</button><button type="button" data-c="chatc" data-g="g_fun" hidden><span>🎨</span>Boje chata</button><button type="button" data-c="g_prem" data-g="g_prem" class="sall" hidden>Sve: Premium</button><button type="button" data-c="premium" data-g="g_prem" hidden><span>💎</span>Premium</button><button type="button" data-c="lux" data-g="g_prem" hidden><span>🛥️</span>Luksuz</button><button type="button" data-c="unique" data-g="g_prem" hidden><span>🗳️</span>Unikati</button></div></div></div>
+        <div id="shopTop"></div><div class="shopfind" id="shopNav"><div class="sqrow"><div class="sqwrap"><input type="search" id="shopQ" placeholder="🔎 Traži: trag, pivo, Djed Mraz…" autocomplete="off" enterkeyhint="search" aria-label="Traži u trgovini" aria-controls="shopSug" aria-autocomplete="list"><div class="ssug" id="shopSug" hidden role="listbox" aria-label="Prijedlozi"></div></div><span class="scoin" id="shopCoins" hidden title="Tvoji zlatnici"></span></div><div class="scats" id="shopCats" role="tablist" aria-label="Kategorije trgovine"><div class="sgroups"><button type="button" data-c="home" class="on"><span>🏠</span>Početna</button><button type="button" data-c="g_xmas" class="xmascat" hidden><span>🎄</span>Božić</button><button type="button" data-c="g_snake"><span>🐍</span>Zmija</button><button type="button" data-c="g_icons"><span>⭐</span>Ikone</button><button type="button" data-c="g_fun"><span>😈</span>Zabava</button><button type="button" data-c="g_prem"><span>💎</span>Premium</button></div><div class="srow"><div class="ssubs" hidden><button type="button" data-c="g_snake" data-g="g_snake" hidden>Sve</button><button type="button" data-c="skins" data-g="g_snake" hidden>〰️ Tragovi</button><button type="button" data-c="fx" data-g="g_snake" hidden>✨ Efekti</button><button type="button" data-c="bgs" data-g="g_snake" hidden>🖼️ Pozadine</button><button type="button" data-c="pu" data-g="g_snake" hidden>⚡ Power-upovi</button><button type="button" data-c="g_icons" data-g="g_icons" hidden>Sve</button><button type="button" data-c="badges" data-g="g_icons" hidden>⭐ Ikone</button><button type="button" data-c="tags" data-g="g_icons" hidden>🏷️ Natpisi</button><button type="button" data-c="brands" data-g="g_icons" hidden>🍻 Pića</button><button type="button" data-c="live" data-g="g_icons" hidden>🌍 Uživo</button><button type="button" data-c="local" data-g="g_icons" hidden>⚓ Šibenik</button><button type="button" data-c="g_fun" data-g="g_fun" hidden>Sve</button><button type="button" data-c="trolls" data-g="g_fun" hidden>😈 Zezalice</button><button type="button" data-c="potions" data-g="g_fun" hidden>🧪 Napitci</button><button type="button" data-c="chatc" data-g="g_fun" hidden>🎨 Boje chata</button><button type="button" data-c="g_prem" data-g="g_prem" hidden>Sve</button><button type="button" data-c="boxes" data-g="g_prem" hidden>🎁 Kutije</button><button type="button" data-c="premium" data-g="g_prem" hidden>💎 Premium</button><button type="button" data-c="lux" data-g="g_prem" hidden>🛥️ Luksuz</button><button type="button" data-c="unique" data-g="g_prem" hidden>🗳️ Unikati</button></div></div></div></div>
+        <div class="sfiltrow" hidden><span>Prikaži:</span><div class="sfilt" role="group" aria-label="Prikaži"><button type="button" data-f="all" class="on">Sve</button><button type="button" data-f="have">Imam</button><button type="button" data-f="not">Nemam</button></div></div>
+        <div class="shome" data-cat="home" id="shopHome"></div>
         <div class="coinnote"><span>Svaki igrač počinje s <b>500</b> zlatnika. Po plasmanu: <b>1. mjesto 100</b> · <b>2. 60</b> · <b>3. 40</b> · dalje <b>25–10</b> · svako rušenje <b>+3</b> · više igrača = više zlatnika i XP-a</span><button type="button" class="infob" data-info="coins" aria-label="Kako se zarađuju zlatnici">ℹ️ Kako zaraditi više</button></div>
         <div class="dailyrow" id="shopDaily"></div>
         <div class="xmasbox" data-cat="xmas" hidden><h2>🎄 Božić <small>Djed Mraz, Rudolf, Snjegović, Licitar, Betlehemska zvijezda… u trgovini samo do Sveta tri kralja (6. siječnja), a kupljeno ostaje zauvijek</small></h2><div class="shop" id="shopXmasSkins"></div><h2 style="margin-top:14px">🎅 Božićne ikone</h2><div class="shop" id="shopXmasBadges"></div></div>
-        <div class="boxbox" data-cat="boxes"><h2>🎁 Kutije iznenađenja <small>skuplja kutija = više zlatnika i veća šansa za rijetku animiranu ikonu</small></h2><div class="boxrow" id="shopBoxes"></div><h2 style="margin-top:16px">⭐ XP kutije <small>skupo, ali odmah si bliže novom nivou (i stvarima koje se na njemu otključavaju)</small></h2><div class="boxrow" id="shopXp"></div></div>
-        <div class="premiumbox luxbox" data-cat="lux"><h2>🛥️ Luksuz <small>tvoj dolazak u igru: igra stane, svi gledaju tvoju animaciju, pa piše da si ušao u igru. Za svaku trebaju nivo i posebna postignuća. Na kartici se animacija vrti sama, ℹ️ je pokaže u velikom. Ako imaš više, vrti se najskuplja</small></h2><div class="shop" id="shopLux"></div></div>
-        <div class="premiumbox" data-cat="premium"><h2>💎 Premium <small>skupe stvari koje svi primijete</small></h2><div class="shop" id="shopPremiumSkins"></div><div class="shop" id="shopPremiumBadges" style="margin-top:10px"></div><div class="shop" id="shopPremium" style="margin-top:10px"></div></div>
-        <div class="uniquebox" data-cat="unique"><h2>🗳️ Unikati <small>stranke i zastave: od svake postoji samo 1 primjerak</small></h2><p class="hint" style="margin:0 0 8px">Tko prvi kupi, jedini ga ima. Ostali ga mogu dobiti samo ako ga vlasnik proda na <b>Aukciji 🔨</b>. Ikone su pojednostavljene, ne službeni logotipi.</p><div class="shop" id="shopUnique"></div></div>
-        <div class="localbox" data-cat="local"><h2>⚓ Šibenik i navijači <small>lokalne i navijačke ikone (nošnja, kapa, sv. Mihovil, katedrala…), svake samo 2 komada</small></h2><div class="shop" id="shopLocal"></div><h2 style="margin-top:14px">〰️ Navijački tragovi <small>Funcuti, Hajduk, Dinamo</small></h2><div class="shop" id="shopFanSkins"></div></div>
-        <div class="localbox" data-cat="tags"><h2>🏷️ Tagovi mjesta <small>natpis tvog mjesta uz ime (Grebaštica, Bilice, Žaborić, Brodarica, Šibenik), svaki samo 2 komada</small></h2><div class="shop" id="shopTags"></div></div>
-        <div class="premiumbox" data-cat="crypto"><h2>₿ Kripto ikone <small>ograničeno: od svake samo 5 komada. Živa cijena (USD) stoji uz tvoje ime u predvorju, na ploči i iznad zmije dok igraš</small></h2><div class="shop" id="shopCrypto"></div></div>
-        <div class="premiumbox" data-cat="live"><h2>🌍 Uživo <small>pravi podaci svaki dan: klubovi (sljedeća utakmica, rezultat uživo, tablica), more, bura, zrak, tečaj, zlato, potresi, svemirska postaja, Formula 1</small></h2><div class="shop" id="shopLive"></div></div>
-        <div class="premiumbox" data-cat="weather"><h2>🌦️ Vremenske ikone <small>pravo vrijeme uživo: temperatura, kiša i bura u tvom gradu, uz ime i iznad zmije. Od svakog grada samo 3 komada; rasprodano možeš zatražiti na Aukciji 🔨</small></h2><div class="shop" id="shopWeather"></div></div>
-        <div class="premiumbox" data-cat="bgs"><h2>🖼️ Pozadine arene <small>boje, prozirni uzorci i slike: vrijede kad si domaćin ili igraš s botovima, vide ih svi u meču</small></h2><div class="shop" id="shopBgs"></div></div>
-        <div data-cat="skins"><h2>👑 Za princeze <small>Barbie, Princeza, Jednorog, Leptirić, Cvjetić i Šljokice</small></h2><div class="shop" id="shopGirlSkins"></div><h2 style="margin-top:16px">Skinovi traga</h2><div class="shop" id="shopSkins"></div></div>
-        <div data-cat="badges"><h2>Ikone uz ime</h2><div class="shop" id="shopBadges"></div><h2 style="margin-top:16px">😜 Šaljive ikone <small>za smijeh u predvorju i u meču</small></h2><div class="shop" id="shopFun"></div><h2 style="margin-top:16px">🌊 Dalmatinski natpisi <small>uzrečice i dalmatinska kuhinja: natpis uz ime i iznad zmije</small></h2><div class="shop" id="shopDalm"></div></div>
-        <div data-cat="pu"><h2>Početni power-upovi <small>djeluju na početku svake runde, jedan aktivan</small></h2><div class="shop" id="shopPu"></div><h2 style="margin-top:16px">💎 Premium power-upovi <small>samo tvoji: jednom po rundi jedan od njih padne samo tebi, samo ga ti vidiš i samo ga ti pokupiš</small></h2><div class="shop" id="shopPremPu"></div></div>
+        <div data-cat="skins"><h2>〰️ Tragovi <small>boja i ukrasi traga koji tvoja zmija ostavlja</small></h2><h3>👑 Za princeze</h3><div class="shop" id="shopGirlSkins"></div><h3>🐍 Tragovi</h3><div class="shop" id="shopSkins"></div><h3>⚽ Navijački</h3><div class="shop" id="shopFanSkins"></div><h3>💎 Premium tragovi</h3><div class="shop" id="shopPremiumSkins"></div></div>
         <div data-cat="fx"><h2>Efekti ✨ <small>trag, animacija kad ispadneš i zvuk kad pobijediš rundu</small></h2><div class="shop" id="shopFx"></div></div>
-        <div data-cat="chatc"><h2>🎨 Boje slova u chatu <small>kričavo roza, neon, duga, disko: tvoje poruke svi vide u toj boji</small></h2><div class="shop" id="shopChat"></div></div>
-        <div data-cat="brands"><h2>🛍️ Brendovi <small>natpis brenda uz tvoje ime: sportski i luksuzni (samo ime, ne službeni logo)</small></h2><div class="shop" id="shopBrands"></div><h2 style="margin-top:16px">🍻 Pića <small>pivo, rakija, koktel, šampanjac… kao ikona uz ime, i natpisi marki (samo ime, ne službeni logo)</small></h2><div class="shop" id="shopDrinks"></div></div>
-        <div data-cat="potions"><h2>🧪 Napitci <small>Kameleon: u meču izgledaš kao drugi igrač · Parfem: tko uđe u oblak, uspori · dvostruki XP za sljedećih 5 mečeva</small></h2><div class="shop" id="shopPotions"></div></div>
+        <div class="premiumbox" data-cat="bgs"><h2>🖼️ Pozadine arene <small>vrijede kad si domaćin ili igraš s botovima; vide ih svi u meču</small></h2><div class="shop" id="shopBgs"></div></div>
+        <div data-cat="pu"><h2>Početni power-upovi <small>djeluju na početku svake runde, jedan aktivan</small></h2><div class="shop" id="shopPu"></div><h2 style="margin-top:16px">💎 Premium power-upovi <small>samo tvoji: jednom po rundi jedan od njih padne samo tebi, samo ga ti vidiš i samo ga ti pokupiš</small></h2><div class="shop" id="shopPremPu"></div></div>
+        <div data-cat="badges"><h2>⭐ Ikone uz ime <small>do 4 odjednom, uz ime i iznad zmije</small></h2><h3>⭐ Klasične</h3><div class="shop" id="shopBadges"></div><h3>😜 Šaljive</h3><div class="shop" id="shopFun"></div><h3>✨ Animirane</h3><div class="shop" id="shopPremiumBadges"></div></div>
+        <div data-cat="tags"><h2>🏷️ Natpisi uz ime <small>riječ ili mjesto u boji, uz ime i iznad zmije</small></h2><h3>🌊 Dalmatinski</h3><div class="shop" id="shopDalm"></div><h3>📍 Tvoje mjesto <small>svaki samo 2 komada</small></h3><div class="shop" id="shopTags"></div><h3>🛍️ Brendovi</h3><div class="shop" id="shopBrands"></div></div>
+        <div data-cat="brands"><h2>🍻 Pića <small>pivo, rakija, koktel… kao ikona ili natpis uz ime (samo ime, ne službeni logo)</small></h2><div class="shop" id="shopDrinks"></div></div>
+        <div class="premiumbox" data-cat="live"><h2>🌍 Uživo <small>pravi podaci uz tvoje ime: klubovi, tečaj, vrijeme, kripto…</small></h2><h3>⚽ Klubovi, more, tečaj i ostalo</h3><div class="shop" id="shopLive"></div><h3>🌦️ Vrijeme u gradu <small>3 komada po gradu</small></h3><div class="shop" id="shopWeather"></div><h3>₿ Kripto <small>5 komada svake</small></h3><div class="shop" id="shopCrypto"></div></div>
+        <div class="localbox" data-cat="local"><h2>⚓ Šibenik i navijači <small>nošnja, kapa, sv. Mihovil, katedrala, zastave… svake samo 2 komada</small></h2><div class="shop" id="shopLocal"></div></div>
         <div data-cat="trolls"><h2>Zezalice 😈 <small>kupi unaprijed, pa ih u online meču gumbom 😈 baci na protivnika (ili dok gledaš tuđu igru)</small></h2><p class="hint trollhelp">Zezalica je mala šala koju u online meču pošalješ drugom igraču: njemu se nakratko nešto dogodi na ekranu (trese se, zamrači, okrene, padaju kakice…). Ti i ostali iznad njegove zmije vidite znak zezalice dok traje. Stisni <b>ℹ️ Kako izgleda</b> na svakoj da vidiš što točno dobije. 🛡️ Štit odbija jednu zezanciju.</p><div class="shop" id="shopTrolls"></div></div>
+        <div data-cat="potions"><h2>🧪 Napitci <small>Kameleon: u meču izgledaš kao drugi igrač · Parfem: tko uđe u oblak, uspori · dvostruki XP za sljedećih 5 mečeva</small></h2><div class="shop" id="shopPotions"></div></div>
+        <div data-cat="chatc"><h2>🎨 Boje slova u chatu <small>kričavo roza, neon, duga, disko: tvoje poruke svi vide u toj boji</small></h2><div class="shop" id="shopChat"></div></div>
+        <div class="boxbox" data-cat="boxes"><h2>🎁 Kutije iznenađenja <small>skuplja kutija = više zlatnika i veća šansa za rijetku animiranu ikonu</small></h2><div class="boxrow" id="shopBoxes"></div><h2 style="margin-top:16px">⭐ XP kutije <small>skupo, ali odmah si bliže novom nivou (i stvarima koje se na njemu otključavaju)</small></h2><div class="boxrow" id="shopXp"></div></div>
+        <div class="premiumbox" data-cat="premium"><h2>💎 Premium <small>titula, VIP, privatna soba, zlatno ime…</small></h2><div class="shop" id="shopPremium"></div></div>
+        <div class="premiumbox luxbox" data-cat="lux"><h2>🛥️ Luksuz <small>tvoj dolazak u igru: igra stane, svi gledaju tvoju animaciju, pa piše da si ušao u igru. Za svaku trebaju nivo i posebna postignuća. Na kartici se animacija vrti sama, ℹ️ je pokaže u velikom. Ako imaš više, vrti se najskuplja</small></h2><div class="shop" id="shopLux"></div></div>
+        <div class="uniquebox" data-cat="unique"><h2>🗳️ Unikati <small>stranke i zastave: od svake postoji samo 1 primjerak</small></h2><p class="hint" style="margin:0 0 8px">Tko prvi kupi, jedini ga ima. Ostali ga mogu dobiti samo ako ga vlasnik proda na <b>Aukciji 🔨</b>. Ikone su pojednostavljene, ne službeni logotipi.</p><div class="shop" id="shopUnique"></div></div>
         <div class="notice" id="shopEmpty" hidden>Ovdje nema ničega za odabrani filtar ili pretragu. <button type="button" class="btn sm" id="shopEmptyAll" style="margin-left:8px">Prikaži sve</button></div>
       </div>
 
@@ -2009,18 +2058,26 @@ setTimeout(() => {
   $('#chatTeaser').addEventListener('click', () => navGo('chat'));
   const fab = $('#fabPlay'); if (fab) fab.onclick = showPlayChooser;
   const menu = $('#menu'), cf = $('#coinFloat');
-  const onScroll = () => { const y = menu.scrollTop; if (cf) { cf.hidden = !profile || y < 160; if (!cf.hidden) cf.innerHTML = `<b>${esc(profile.name)}</b> <span>● ${profile.coins}</span>`; } if (fab) fab.hidden = innerWidth < 760 || y < 420; };
+  const onScroll = () => { const y = menu.scrollTop; { const sc = $('#shopCoins'); if (sc) { sc.hidden = !profile; if (profile) sc.textContent = '● ' + fmtN(profile.coins); } } if (cf) { cf.hidden = !profile || y < 160 || curTab === 'shop'; if (!cf.hidden) cf.innerHTML = `<b>${esc(profile.name)}</b> <span>● ${profile.coins}</span>`; } if (fab) fab.hidden = innerWidth < 760 || y < 420; };
   menu.addEventListener('scroll', onScroll, { passive: true }); setInterval(onScroll, 2000);
 }, 600);
 setTimeout(() => {
-  const q = $('#shopQ'); if (q) q.oninput = applyShopFilter;
-  document.querySelectorAll('.sfilt button').forEach(b => b.onclick = () => { shopFilter = b.dataset.f; document.querySelectorAll('.sfilt button').forEach(x => x.classList.toggle('on', x === b)); if (shopFilter === 'premium') { shopCat = 'all'; document.querySelectorAll('#shopCats button').forEach(x => x.classList.toggle('on', x.dataset.c === 'all')); } applyShopFilter(); });
-  { const e = $('#shopEmptyAll'); if (e) e.onclick = () => { shopFilter = 'all'; shopCat = 'all'; const q = $('#shopQ'); if (q) q.value = ''; document.querySelectorAll('.sfilt button').forEach(x => x.classList.toggle('on', x.dataset.f === 'all')); document.querySelectorAll('#shopCats button').forEach(x => x.classList.toggle('on', x.dataset.c === 'all')); applyShopFilter(); }; }
-  const setShopFilter = (f) => { shopFilter = f; document.querySelectorAll('.sfilt button').forEach(x => x.classList.toggle('on', x.dataset.f === f)); };
-  const setShopCat = (c) => { shopCat = c; const g = c === 'all' || SHOP_GROUPS[c] ? c : CAT_GROUP[c] || 'all';
-    document.querySelectorAll('#shopCats .sgroups button').forEach(x => x.classList.toggle('on', x.dataset.c === g));
-    const subs = $('#shopCats .ssubs'); if (subs) { subs.hidden = g === 'all' || (SHOP_GROUPS[g] || []).length < 2; subs.querySelectorAll('button').forEach(x => { x.hidden = x.dataset.g !== g || x.classList.contains('alias'); x.classList.toggle('on', !x.classList.contains('alias') && (x.dataset.c === c || (SHOP_SUBS[x.dataset.c] || []).includes(c))); }); } };
-  document.querySelectorAll('#shopCats button').forEach(b => b.onclick = () => { setShopCat(b.dataset.c); setShopFilter('all'); const q = $('#shopQ'); if (q) q.value = ''; applyShopFilter(); const f = document.querySelector('#tab-shop .shopfind'); if (f && shopCat !== 'all') f.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  const q = $('#shopQ'), sug = $('#shopSug');
+  if (q) {
+    q.oninput = () => { applyShopFilter(); clearTimeout(shopSugT); shopSugT = setTimeout(renderShopSug, 90); };
+    q.onfocus = () => renderShopSug();
+    q.onblur = () => setTimeout(() => { if (sug) sug.hidden = true; }, 150);
+    q.onkeydown = (e) => {
+      if (e.key === 'Escape') { if (sug) sug.hidden = true; q.blur(); }
+      else if (e.key === 'Enter') { e.preventDefault(); if (q.value.trim()) shopRecent(q.value.trim()); if (sug) sug.hidden = true; q.blur(); shopToTop(); }
+    };
+  }
+  document.querySelectorAll('.sfilt button').forEach(b => b.onclick = () => { shopFilter = b.dataset.f; document.querySelectorAll('.sfilt button').forEach(x => x.classList.toggle('on', x === b)); if (shopCat === 'home' && shopFilter !== 'all' && !(q && q.value.trim())) openShopCat('g_snake'); else applyShopFilter(); });
+  { const e = $('#shopEmptyAll'); if (e) e.onclick = () => { shopFilter = 'all'; document.querySelectorAll('.sfilt button').forEach(x => x.classList.toggle('on', x.dataset.f === 'all')); openShopCat('home'); }; }
+  // a new place from the top row starts with every thing shown (Sve); a shelf chip keeps the Imam/Nemam choice
+  document.querySelectorAll('#shopCats button[data-c]').forEach(b => b.onclick = () => { if (b.closest('.sgroups') && shopFilter !== 'all') { shopFilter = 'all'; document.querySelectorAll('.sfilt button').forEach(x => x.classList.toggle('on', x.dataset.f === 'all')); } openShopCat(b.dataset.c); shopToTop(); });
+  // a card's description is two lines; a tap on the card (not on its buttons) shows all of it
+  { const t = $('#tab-shop'); if (t) t.addEventListener('click', (e) => { const it = e.target.closest('.shop .item'); if (!it || e.target.closest('button, a, input, select, canvas.luxdemo')) return; const sm = it.querySelector('small'); if (sm && (it.classList.contains('open') || sm.scrollHeight > sm.clientHeight + 2)) it.classList.toggle('open'); }); }
 }, 500);
 // deep links: ?tab=trgovina or #trgovina (also aukcija, turnir, ljestvica, pomoc, online, botovi)
 // two rooms: Soba 1 (the usual lobby) and Soba 2 (?soba=2): their own lobby, matches, rules and chat
@@ -2435,7 +2492,7 @@ function openBox(kind, free) {
   const m = $('#regModal'); m.hidden = false;
   m.innerHTML = `<form class="profile" novalidate onsubmit="return false" style="text-align:center"><div style="font-size:64px" class="boxpop">${B.e}</div><h3>${free ? 'Dobrodošlica: besplatna kutija iznenađenja!' : esc(B.name) + ': dobio si'}</h3><p style="font-size:20px;margin:0" id="boxMsg">${res.msg}</p>${free ? '<p class="hint" style="margin:0">U trgovini (kartica <b>🎁 Kutije</b>) možeš kupiti još kutija – običnu, srebrnu, zlatnu i dijamantnu – i otkriti svašta zanimljivo: skinove, ikone, zlatnike, zezalice, a uz malo sreće i rijetku animiranu ikonu.</p>' : ''}<div class="go" style="justify-content:center"><button class="btn" type="button" id="boxOk">Super!</button>${free ? '<button class="btn ghost" type="button" id="boxShop">🎁 Pogledaj kutije</button>' : profile.coins >= B.price && boxLeftToday() > 0 ? '<button class="btn ghost" type="button" id="boxAgain">Otvori još jednu (● ' + B.price + ')</button>' : ''}</div></form>`;
   $('#boxOk').onclick = () => { m.hidden = true; }; if ($('#boxAgain')) $('#boxAgain').onclick = () => openBox(kind);
-  if ($('#boxShop')) $('#boxShop').onclick = () => { m.hidden = true; showTab('shop'); const b = document.querySelector('#shopCats [data-c=boxes]'); if (b) b.click(); };
+  if ($('#boxShop')) $('#boxShop').onclick = () => { m.hidden = true; showTab('shop'); openShopCat('boxes'); };
   return res;
 }
 // what a box really gives: the rare draw comes first, then one of item / coins / pranks (so the four add up to 100 %)
@@ -2494,14 +2551,16 @@ function renderBoxes() {
 }
 function itemName(k) { return (PREMIUM[k] && PREMIUM[k].e + ' ' + PREMIUM[k].name) || (EFFECTS[k] && EFFECTS[k].e + ' ' + EFFECTS[k].name) || (SKINS[k] && SKINS[k].name) || (BADGES[k] && BADGES[k].name) || (POWERUPS[k] && 'Start: ' + POWERUPS[k].name) || (TROLLS[k] && TROLLS[k].name) || k; }
 // the shop opened on one thing: every category shown (no search, no "Imam/Nemam" filter), the card scrolled to and lit up
+let shopFlash = null; // the card just lit up: it stays lit if the shop is drawn again meanwhile (a gift, a save)
 function goShopItem(id) {
   if (curTab !== 'shop') showTab('shop');
-  const q = $('#shopQ'), all = document.querySelector('#shopCats [data-c="all"]');
-  if (shopCat !== 'all' || shopFilter !== 'all' || (q && q.value)) { if (q) q.value = ''; if (all) all.click(); }
   if (shopDirty) renderShopNow();
+  // open the shelf the thing is on (a Christmas thing on the Christmas shelf first), with no search and no filter
+  const card = () => [...document.querySelectorAll(`#tab-shop .item[data-id="${CSS.escape(id)}"]`)].filter(x => !x.closest('#shopHome'));
+  { const cs = card(), c0 = cs.find(x => shopCatOf(x) === 'xmas') || cs[0]; shopFilter = 'all'; document.querySelectorAll('.sfilt button').forEach(x => x.classList.toggle('on', x.dataset.f === 'all')); openShopCat(c0 ? shopCatOf(c0) : 'home'); }
   let tries = 0; const find = () => {
-    const el = document.querySelector(`#tab-shop .item[data-id="${CSS.escape(id)}"]`);
-    if (el && el.offsetParent !== null) { const d = el.closest('details'); if (d) d.open = true; showCard(el); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2400); return; }
+    const el = card().find(x => x.offsetParent !== null);
+    if (el) { const d = el.closest('details'); if (d) d.open = true; showCard(el); el.classList.add('flash'); shopFlash = { id, until: Date.now() + 2400 }; setTimeout(() => el.classList.remove('flash'), 2400); return; }
     if (++tries < 10) setTimeout(find, 80); else toast(itemName(id) + ': nije pronađeno u trgovini.');
   };
   setTimeout(find, 60);
@@ -2562,29 +2621,132 @@ function armTap(b, cost) {
   const was = b.textContent; b._armed = performance.now(); b.textContent = `Potvrdi ● ${fmtN(cost)}`; b.classList.add('arm');
   setTimeout(() => { if (b._armed) { b._armed = 0; b.textContent = was; b.classList.remove('arm'); } }, 3500); return false;
 }
-let shopFilter = 'all', shopCat = 'all';
-// the shop's categories in a few groups (the top row); a group shows all its categories, a chip under it one of them
-const SHOP_GROUPS = { g_xmas: ['xmas'], g_box: ['boxes'], g_snake: ['skins', 'fx', 'pu', 'bgs'], g_icons: ['badges', 'brands', 'local', 'tags', 'live', 'weather', 'crypto'], g_fun: ['trolls', 'potions', 'chatc'], g_prem: ['premium', 'lux', 'unique'] };
-const SHOP_SUBS = { x_local: ['local', 'tags'], x_live: ['live', 'weather', 'crypto'] }; // one chip for several shelves
-const CAT_GROUP = Object.fromEntries(Object.entries(SHOP_GROUPS).flatMap(([g, cs]) => cs.map(c => [c, g])).concat([['x_local', 'g_icons'], ['x_live', 'g_icons']]));
-const shopCatShows = (cat) => shopCat === 'all' || cat === shopCat || (SHOP_GROUPS[shopCat] || []).includes(cat) || (SHOP_SUBS[shopCat] || []).includes(cat);
+let shopFilter = 'all', shopCat = 'home';
+// The shop in six places: Početna (an overview), Božić (in season), Zmija, Ikone, Zabava, Premium. A group shows its shelves,
+// a chip under it one shelf. Old names (links in the news, buttons elsewhere) still lead to the right shelf.
+const SHOP_GROUPS = { g_xmas: ['xmas'], g_snake: ['skins', 'fx', 'bgs', 'pu'], g_icons: ['badges', 'tags', 'brands', 'live', 'local'], g_fun: ['trolls', 'potions', 'chatc'], g_prem: ['boxes', 'premium', 'lux', 'unique'] };
+const SHOP_ALIAS = { all: 'home', weather: 'live', crypto: 'live', x_local: 'local', x_live: 'live', g_box: 'boxes', xmas: 'g_xmas' };
+const CAT_GROUP = Object.fromEntries(Object.entries(SHOP_GROUPS).flatMap(([g, cs]) => cs.map(c => [c, g])));
+const SHOP_GSUB = { g_xmas: 'Djed Mraz, Rudolf, Snjegović, Licitar… samo do 6. siječnja' };
+const SHOP_GNAME = { g_xmas: ['🎄', 'Božić'], g_snake: ['🐍', 'Zmija'], g_icons: ['⭐', 'Ikone'], g_fun: ['😈', 'Zabava'], g_prem: ['💎', 'Premium'] };
+const SHOP_CNAME = { xmas: '🎄 Božić', skins: '〰️ Tragovi', fx: '✨ Efekti', bgs: '🖼️ Pozadine', pu: '⚡ Power-upovi', badges: '⭐ Ikone', tags: '🏷️ Natpisi', brands: '🍻 Pića', live: '🌍 Uživo', local: '⚓ Šibenik', trolls: '😈 Zezalice', potions: '🧪 Napitci', chatc: '🎨 Boje chata', boxes: '🎁 Kutije', premium: '💎 Premium', lux: '🛥️ Luksuz', unique: '🗳️ Unikati' };
+// what people type for each shelf (the search finds a shelf's things by these words too)
+const SHOP_WORDS = { xmas: 'bozic bozicni djed mraz santa snijeg snjegovic bor poklon dar licitar zvijezda rudolf sob', skins: 'trag tragovi skin skinovi zmija boja princeza barbie navijac', fx: 'efekt efekti animacija zvuk pobjeda konfeti', bgs: 'pozadina pozadine arena slika', pu: 'power-up powerup pojacanje start pocetak', badges: 'ikona ikone znak emoji smijesno', tags: 'natpis natpisi tag dalmatinski mjesto grad uzrecica brend', brands: 'pice pica pivo alkohol rakija vino sampanjac koktel cuga', live: 'uzivo vrijeme prognoza kisa bura more tecaj kripto bitcoin klub utakmica', local: 'sibenik zastava navijac lokalno nosnja kapa katedrala', trolls: 'zezalica zezalice zezancija prank stit', potions: 'napitak napitci kameleon parfem xp', chatc: 'chat boja slova poruka', boxes: 'kutija kutije box iznenadenje xp', premium: 'premium vip titula soba zlatno ime', lux: 'luksuz ulaz jahta helikopter ferrari avion', unique: 'unikat stranka zastava' };
+const shopNorm = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+const shopCatOf = (el) => { const s = el && el.closest('[data-cat]'); return s ? s.dataset.cat : ''; };
+const shopHay = (it) => it._hay || (it._hay = shopNorm([...it.querySelectorAll('b, small, .ic, .rare')].map(x => x.textContent).join(' ') + ' ' + (SHOP_WORDS[shopCatOf(it)] || '')));
+const shopQuery = () => shopNorm((($('#shopQ') || {}).value || '').trim());
+const shopMatch = (hay, q) => q.split(/\s+/).filter(Boolean).every(w => hay.includes(w));
+const shopToTop = () => { const t = $('#shopTop'); if (t && t.offsetParent !== null) t.scrollIntoView({ block: 'start' }); };
+const shopKind = (id) => SKINS[id] ? 'Trag' : BADGES[id] ? (BADGES[id].tag ? 'Natpis' : BADGES[id].live || BADGES[id].wx || BADGES[id].crypto ? 'Uživo' : 'Ikona') : PREMIUM[id] ? (PREMIUM[id].bg ? 'Pozadina' : PREMIUM[id].lux ? 'Luksuz' : 'Premium') : EFFECTS[id] ? (EFFECTS[id].kind === 'cc' ? 'Boja chata' : 'Efekt') : TROLLS[id] || id === 'shield' ? 'Zezalica' : POTIONS[id] ? 'Napitak' : POWERUPS[id] ? 'Power-up' : '';
+const shopBuyable = (id) => { const it = SKINS[id] || BADGES[id] || PREMIUM[id] || EFFECTS[id]; if (!it || !(it.price > 0)) return false; const mine = !!(profile && profile.owned.includes(id)); return mine || (!it.offSale && !(it.limit && limitLeft(id) <= 0)); };
+const shopCatShows = (cat) => cat === shopCat || (SHOP_GROUPS[shopCat] || []).includes(cat);
 function applyShopFilter() {
-  const q = (($('#shopQ') || {}).value || '').trim().toLowerCase();
-  document.querySelectorAll('#tab-shop .item').forEach(it => { const t = it.textContent.toLowerCase(); const okQ = !q || t.includes(q); const okF = shopFilter === 'all' || (shopFilter === 'have' && it.dataset.owned === '1') || (shopFilter === 'not' && it.dataset.owned !== '1') || (shopFilter === 'premium' && it.dataset.premium === '1'); it.style.display = okQ && okF ? '' : 'none'; });
-  document.querySelectorAll('#tab-shop .shop').forEach(sh => { const any = [...sh.children].some(c => c.style.display !== 'none'); const sec = sh.closest('div:not(.shop)'); if (sec && sec !== sh) sec.style.display = any || !sh.children.length ? '' : 'none'; });
-  // a section with two grids (Premium) stays when either has something to show
-  document.querySelectorAll('#tab-shop [data-cat]').forEach(sec => { const grids = [...sec.querySelectorAll('.shop')]; if (grids.length > 1) sec.style.display = grids.some(g => [...g.children].some(c => c.style.display !== 'none')) ? '' : 'none'; });
-  // category cards: one category at a time; a search looks through all of them
-  if (shopCat !== 'all' && !q) document.querySelectorAll('#tab-shop [data-cat]').forEach(sec => { if (!shopCatShows(sec.dataset.cat)) sec.style.display = 'none'; });
-  { const bx = document.querySelector('#tab-shop [data-cat=boxes]'); if (bx) bx.style.display = q ? 'none' : (shopCatShows('boxes') ? '' : 'none'); }
-  { const any = [...document.querySelectorAll('#tab-shop [data-cat]')].some(sec => sec.style.display !== 'none' && (sec.dataset.cat === 'boxes' || [...sec.querySelectorAll('.item')].some(it => it.style.display !== 'none'))); const em = $('#shopEmpty'); if (em) em.hidden = any; }
-  const extra = shopCat === 'all' || !!q; for (const sel of ['#tab-shop .coinnote', '#shopDaily']) { const el = document.querySelector(sel); if (el) el.style.display = extra ? '' : 'none'; }
+  const q = shopQuery();
+  document.querySelectorAll('#tab-shop .item').forEach(it => { if (it.closest('#shopHome')) return; const okQ = !q || shopMatch(shopHay(it), q); const okF = shopFilter === 'all' || (shopFilter === 'have' && it.dataset.owned === '1') || (shopFilter === 'not' && it.dataset.owned !== '1'); it.style.display = okQ && okF ? '' : 'none'; });
+  // a whole place open (not one shelf, no search, no filter): each shelf shows its first two rows and „Prikaži sve (N) →”
+  document.querySelectorAll('#tab-shop .smore').forEach(x => x.remove());
+  if (!q && shopFilter === 'all' && SHOP_GROUPS[shopCat] && shopCat !== 'g_xmas') {
+    const w = ($('#tab-shop') || {}).clientWidth || innerWidth, cols = innerWidth >= 700 ? Math.max(1, Math.floor((w + 10) / 186)) : Math.max(1, Math.floor((w + 8) / 144)), n = cols * 2;
+    document.querySelectorAll('#tab-shop > [data-cat] .shop').forEach(g => {
+      const cat = shopCatOf(g); if (!shopCatShows(cat)) return;
+      const vis = [...g.children].filter(c => c.style.display !== 'none'); if (vis.length <= n + 1) return;
+      vis.slice(n).forEach(c => { c.style.display = 'none'; });
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'smore'; b.textContent = `Prikaži sve (${vis.length}) →`;
+      b.onclick = () => { openShopCat(cat); const m = $('#menu'), nav = $('#shopNav'), h = g.previousElementSibling && /^H[23]$/.test(g.previousElementSibling.tagName) ? g.previousElementSibling : g; if (m && nav) m.scrollTop += h.getBoundingClientRect().top - m.getBoundingClientRect().top - nav.offsetHeight - 10; };
+      g.after(b);
+    });
+  }
+  // a shelf with nothing to show goes, with its little heading
+  document.querySelectorAll('#tab-shop .shop').forEach(g => { if (g.closest('#shopHome')) return; const any = [...g.children].some(c => c.style.display !== 'none'); g.style.display = any ? '' : 'none'; const h = g.previousElementSibling; if (h && h.tagName === 'H3') h.style.display = any ? '' : 'none'; });
+  const home = !q && shopCat === 'home';
+  document.querySelectorAll('#tab-shop > [data-cat]').forEach(sec => {
+    const cat = sec.dataset.cat, items = () => [...sec.querySelectorAll('.item')].some(i => i.style.display !== 'none');
+    const show = cat === 'home' ? home : q ? cat !== 'boxes' && items() : !home && shopCatShows(cat) && (cat === 'boxes' ? shopFilter === 'all' : items());
+    sec.style.display = show ? '' : 'none';
+  });
+  { const any = home || [...document.querySelectorAll('#tab-shop > [data-cat]')].some(sec => sec.style.display !== 'none'); const em = $('#shopEmpty'); if (em) em.hidden = any; }
+  for (const sel of ['#tab-shop .coinnote', '#shopDaily']) { const el = document.querySelector(sel); if (el) el.style.display = home ? '' : 'none'; }
+  { const f = document.querySelector('#tab-shop .sfiltrow'); if (f) f.hidden = home && shopFilter === 'all'; }
+  { const sc = $('#shopCoins'); if (sc) { sc.hidden = !profile; if (profile) sc.textContent = '● ' + fmtN(profile.coins); } }
+}
+// open a group or a shelf (also from the news, the boxes window, the Christmas greeting)
+function openShopCat(c, keepQuery) {
+  c = SHOP_ALIAS[c] || c || 'home'; if (c !== 'home' && !SHOP_GROUPS[c] && !CAT_GROUP[c]) c = 'home';
+  { const gb = document.querySelector(`#shopCats .sgroups [data-c="${SHOP_GROUPS[c] ? c : CAT_GROUP[c]}"]`), sec = document.querySelector(`#tab-shop > [data-cat="${c}"]`); if (gb && gb.hidden) c = 'home'; else if (sec && sec.hidden) c = CAT_GROUP[c] || 'home'; }
+  shopCat = c; const g = c === 'home' || SHOP_GROUPS[c] ? c : CAT_GROUP[c];
+  document.querySelectorAll('#shopCats .sgroups button').forEach(x => x.classList.toggle('on', x.dataset.c === g));
+  const subs = $('#shopCats .ssubs'); if (subs) { subs.hidden = g === 'home' || (SHOP_GROUPS[g] || []).length < 2; subs.querySelectorAll('button').forEach(x => { x.hidden = x.dataset.g !== g || x.classList.contains('alias'); x.classList.toggle('on', x.dataset.c === c); }); }
+  if (!keepQuery) { const q = $('#shopQ'); if (q) q.value = ''; }
+  applyShopFilter();
+}
+// the overview: what is popular, what is new, Christmas, and a tile for each place
+function shopMiniCard(id) {
+  const it = SKINS[id] || BADGES[id] || PREMIUM[id] || EFFECTS[id]; if (!it) return '';
+  const owned = profile && profile.owned.includes(id);
+  const pv = SKINS[id] ? `<canvas class="mprev" data-skin="${id}" width="200" height="44"></canvas>` : `<span class="mic">${BADGES[id] ? badgeGlyph(id) || '—' : (it.e || '✨')}</span>`;
+  return `<button type="button" class="mcard" data-go="${id}">${pv}<b>${esc(it.name)}</b><small>${owned ? '✓ imaš' : it.price ? '● ' + fmtN(vipCost(it.price)) : 'besplatno'}</small></button>`;
+}
+function renderShopHome() {
+  const box = $('#shopHome'); if (!box) return;
+  const sold = [...document.querySelectorAll('#tab-shop .item[data-id]')].filter(i => !i.closest('#shopHome') && shopCatOf(i) !== 'unique').map(i => i.dataset.id);
+  const uniq = [...new Set(sold)];
+  const owners = {}; for (const a of accounts.list || []) for (const id of a.owned || []) owners[id] = (owners[id] || 0) + 1;
+  const priced = uniq.filter(shopBuyable);
+  const popular = priced.filter(id => owners[id]).sort((a, b) => owners[b] - owners[a]).slice(0, 10);
+  const fresh = priced.filter(id => newTag(id)).slice(0, 10);
+  const xmas = xmasOn() ? priced.filter(id => (SKINS[id] || BADGES[id] || {}).xmas) : [];
+  const row = (t, ids, go) => ids.length ? `<div class="hrow"><div class="hhead"><b>${t}</b>${go ? `<button type="button" class="hmore" data-open="${go}">Sve →</button>` : ''}</div><div class="mscroll">${ids.map(shopMiniCard).join('')}</div></div>` : '';
+  const count = (g) => { const cats = SHOP_GROUPS[g] || []; return [...document.querySelectorAll('#tab-shop [data-cat] .item')].filter(i => cats.includes(shopCatOf(i))).length + (cats.includes('boxes') ? Object.keys(BOXES).length + Object.keys(XP_BOXES).length : 0); };
+  const tiles = Object.keys(SHOP_GROUPS).filter(g => g !== 'g_xmas' || xmasOn()).map(g => `<button type="button" class="htile ${g === 'g_xmas' ? 'xmascat' : ''}" data-open="${g}"><span>${SHOP_GNAME[g][0]}</span><b>${SHOP_GNAME[g][1]}</b><small>${SHOP_GSUB[g] || SHOP_GROUPS[g].map(c => SHOP_CNAME[c].replace(/^\S+\s/, '')).join(' · ')}</small><i>${count(g)}</i></button>`).join('');
+  box.innerHTML = `<div class="htiles">${tiles}</div>` + row('🎄 Božić', xmas, 'g_xmas') + row('🔥 Najpopularnije', popular) + row('🆕 Novo', fresh) +
+    `<button type="button" class="hbox" data-open="boxes"><span>🎁</span><b>Kutije iznenađenja</b><small>od ● ${fmtN(Math.min(...Object.values(BOXES).map(b => b.price)))} · zlatnici, stvari i rijetke animirane ikone</small></button>`;
+  box.querySelectorAll('canvas.mprev').forEach(cv => skinPreview(cv, cv.dataset.skin, COLORS[profile ? profile.color : 0]));
+  box.querySelectorAll('[data-go]').forEach(b => b.onclick = () => goShopItem(b.dataset.go));
+  box.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { openShopCat(b.dataset.open); shopToTop(); });
+}
+// search: suggestions while typing (things, shelves), and when the box is empty: popular, recent searches and the places
+let shopSugT = 0;
+function shopRecent(add) { let r = []; try { r = JSON.parse(localStorage.getItem('vijuga-shopq') || '[]'); } catch (e) {} if (!Array.isArray(r)) r = []; if (add) { r = [add, ...r.filter(x => x !== add)].slice(0, 5); try { localStorage.setItem('vijuga-shopq', JSON.stringify(r)); } catch (e) {} } return r; }
+function renderShopSug() {
+  const sug = $('#shopSug'), inp = $('#shopQ'); if (!sug || !inp) return;
+  const raw = inp.value.trim(), q = shopNorm(raw);
+  let h = '';
+  if (!q) {
+    const owners = {}; for (const a of accounts.list || []) for (const id of a.owned || []) owners[id] = (owners[id] || 0) + 1;
+    const pop = [...new Set([...document.querySelectorAll('#tab-shop [data-cat] .item[data-id]')].map(i => i.dataset.id))].filter(id => owners[id] && shopBuyable(id)).sort((a, b) => owners[b] - owners[a]).slice(0, 6);
+    const rec = shopRecent();
+    h = (rec.length ? `<div class="sgh">🕘 Nedavno</div><div class="sgchips">${rec.map(r => `<button type="button" class="sgq" data-q="${esc(r)}">${esc(r)}</button>`).join('')}</div>` : '')
+      + (pop.length ? `<div class="sgh">🔥 Popularno</div><div class="sgchips">${pop.map(id => `<button type="button" class="sgq" data-q="${esc(itemName(id).replace(/[^\p{L}\p{N} ]/gu, '').trim())}">${esc(itemName(id))}</button>`).join('')}</div>` : '')
+      + `<div class="sgh">Kategorije</div><div class="sgchips">${Object.keys(SHOP_CNAME).filter(c => c !== 'unique' && (c !== 'xmas' || xmasOn())).map(c => `<button type="button" class="sgc" data-open="${c}">${SHOP_CNAME[c]}</button>`).join('')}</div>`;
+  } else {
+    const cats = Object.keys(SHOP_CNAME).filter(c => (c !== 'xmas' || xmasOn()) && document.querySelector(`#tab-shop [data-cat="${c}"] .item, #tab-shop [data-cat="${c}"] .boxcard`) && shopMatch(shopNorm(SHOP_CNAME[c] + ' ' + SHOP_WORDS[c]), q)).slice(0, 3);
+    const seen = new Set(), hits = [];
+    for (const it of document.querySelectorAll('#tab-shop [data-cat] .item')) {
+      if (it.closest('#shopHome')) continue; const id = it.dataset.id || ''; const name = (it.querySelector('b') || it).textContent.trim(); const key = id || name; if (seen.has(key)) continue;
+      const nm = shopNorm(name), hay = shopHay(it); if (!shopMatch(hay, q)) continue; seen.add(key);
+      hits.push({ id, name, cat: shopCatOf(it), score: nm.startsWith(q) ? 0 : nm.includes(q) ? 1 : 2, owned: it.dataset.owned === '1', price: ((it.querySelector('.price') || {}).textContent || '').trim(), ic: SKINS[id] ? `<canvas class="sgcv" data-skin="${id}" width="200" height="44"></canvas>` : (it.querySelector('.prev .ic') || {}).innerHTML || '•' });
+    }
+    hits.sort((a, b) => a.score - b.score || a.name.localeCompare(b.name, 'hr'));
+    h = (cats.length ? `<div class="sgchips">${cats.map(c => `<button type="button" class="sgc" data-open="${c}">→ ${SHOP_CNAME[c]}</button>`).join('')}</div>` : '')
+      + (hits.length ? hits.slice(0, 8).map(x => `<button type="button" class="sgi" data-go="${esc(x.id)}" data-name="${esc(x.name)}"><span class="sgic">${x.ic}</span><span class="sgn"><b>${esc(x.name)}</b><small>${[shopKind(x.id), SHOP_CNAME[x.cat]].filter(Boolean).map(esc).join(' · ')}</small></span><span class="sgp">${x.owned ? '✓' : esc(x.price)}</span></button>`).join('') + (hits.length > 8 ? `<button type="button" class="sgall">Prikaži svih ${hits.length} →</button>` : '')
+        : `<div class="sgnone">Ništa za „${esc(raw)}”. Probaj: trag, ikona, pivo, kutija, Djed Mraz…</div>`);
+  }
+  sug.innerHTML = h; sug.hidden = false;
+  sug.onmousedown = (e) => e.preventDefault();
+  sug.querySelectorAll('canvas.sgcv').forEach(cv => skinPreview(cv, cv.dataset.skin, COLORS[profile ? profile.color : 0]));
+  const done = () => { sug.hidden = true; };
+  sug.querySelectorAll('.sgq').forEach(b => b.onclick = (e) => { e.preventDefault(); inp.value = b.dataset.q; inp.focus(); applyShopFilter(); renderShopSug(); });
+  sug.querySelectorAll('.sgc').forEach(b => b.onclick = (e) => { e.preventDefault(); done(); inp.blur(); openShopCat(b.dataset.open); shopToTop(); });
+  sug.querySelectorAll('.sgi').forEach(b => b.onclick = (e) => { e.preventDefault(); done(); if (raw) shopRecent(raw); inp.blur(); if (b.dataset.go) goShopItem(b.dataset.go); else { inp.value = b.dataset.name; applyShopFilter(); } });
+  sug.querySelectorAll('.sgall').forEach(b => b.onclick = (e) => { e.preventDefault(); done(); if (raw) shopRecent(raw); inp.blur(); });
 }
 let shopDirty = false, boardDirty = false;
 const tabShown = (t) => curTab === t && !$('#menu').hidden;
 function renderShop() { if (!tabShown('shop')) { shopDirty = true; return; } shopDirty = false; renderShopNow(); }
 function renderShopNow() {
-  renderDailyShop(); setTimeout(applyShopFilter, 0);
+  renderDailyShop(); setTimeout(() => { renderShopHome(); applyShopFilter();
+    if (shopFlash && Date.now() < shopFlash.until) { const el = [...document.querySelectorAll(`#tab-shop .item[data-id="${CSS.escape(shopFlash.id)}"]`)].find(x => x.offsetParent !== null && !x.closest('#shopHome')); if (el) { el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), Math.max(0, shopFlash.until - Date.now())); } } }, 0);
   const make = (box, items, kind) => {
     box.innerHTML = '';
     items.forEach(([id, it]) => {
@@ -2621,7 +2783,7 @@ function renderShopNow() {
     make($('#shopXmasSkins'), Object.entries(SKINS).filter(([id, it]) => it.xmas && (on || mine(id))).sort((a, b) => xo(a[0]) - xo(b[0])), 'skin');
     make($('#shopXmasBadges'), Object.entries(BADGES).filter(([id, it]) => it.xmas && (on || mine(id))), 'badge');
     const xb = document.querySelector('#tab-shop .xmasbox'); if (xb) xb.hidden = !(on || $('#shopXmasSkins').children.length || $('#shopXmasBadges').children.length);
-    const xc = document.querySelector('#shopCats [data-c="g_xmas"]'); if (xc) xc.hidden = !!(xb && xb.hidden); }
+    const xc = document.querySelector('#shopCats [data-c="g_xmas"]'); if (xc) xc.hidden = !!(xb && xb.hidden); if (xb && xb.hidden && shopCat === 'g_xmas') shopCat = 'home'; }
   make($('#shopSkins'), Object.entries(SKINS).filter(([id, it]) => !it.premium && !it.girl && !it.xmas && !it.fan && (it.season == null || it.season === seasonNow() || (profile && profile.owned.includes(id)))), 'skin');
   make($('#shopPremiumSkins'), Object.entries(SKINS).filter(([, it]) => it.premium), 'skin');
   make($('#shopBadges'), Object.entries(BADGES).filter(([, it]) => !it.local && !it.unique && !it.premium && !it.crypto && !it.wx && !it.live && !it.fun && !it.brand && !it.drink && !it.earn && !it.xmas), 'badge');
@@ -2638,9 +2800,10 @@ function renderShopNow() {
   make($('#shopLive'), Object.entries(BADGES).filter(([, it]) => it.live || it.gold), 'badge');
   for (const [gid, chip] of [['#shopBrands', null], ['#shopUnique', 'unique']]) {
     const g = $(gid); if (!g) continue; const empty = !g.children.length; g.hidden = empty;
-    const h = g.previousElementSibling; if (h && h.tagName === 'H2') h.hidden = empty;
+    const h = g.previousElementSibling; if (h && /^H[23]$/.test(h.tagName)) h.hidden = empty;
     const sec = g.closest('[data-cat]'); if (sec) { const all = [...sec.querySelectorAll('.shop')].every(x => !x.children.length); sec.hidden = all; }
     if (chip) { const c = document.querySelector(`#shopCats [data-c="${chip}"]`); if (c) c.classList.toggle('alias', !!(sec && sec.hidden)); }
+    if (sec && sec.hidden && shopCat === sec.dataset.cat) shopCat = CAT_GROUP[shopCat] || 'home';
   }
   const prb = $('#shopPremium'), bgb = $('#shopBgs');
   if (prb) {
@@ -2688,7 +2851,7 @@ function renderShopNow() {
   const tb = $('#shopTrolls');
   if (tb) {
     tb.innerHTML = '';
-    { const have = profile ? (profile.inv.shield || 0) : 0; const d = document.createElement('div'); d.className = 'item' + (have ? ' eq' : '');
+    { const have = profile ? (profile.inv.shield || 0) : 0; const d = document.createElement('div'); d.className = 'item' + (have ? ' eq' : ''); d.dataset.id = 'shield';
       d.innerHTML = `<div class="prev"><span class="ic" style="font-size:30px">🛡️</span></div><div><b>Štit</b><small>Automatski odbije sljedeću zezanciju koju ti netko pošalje, a njemu piše ODBIJENO!${have ? ` · <b style="color:var(--amber)">imaš ${have}</b>` : ''}</small></div>`;
       const act = document.createElement('div'); act.className = 'act'; const pr = document.createElement('span'); pr.className = 'price'; pr.textContent = `● ${SHIELD_PRICE}`;
       const b = document.createElement('button'); b.type = 'button';
@@ -2696,7 +2859,7 @@ function renderShopNow() {
       act.append(pr, b); d.appendChild(act); tb.appendChild(d); }
     Object.entries(TROLLS).forEach(([id, t]) => {
       const have = profile ? (profile.inv[id] || 0) : 0;
-      const d = document.createElement('div'); d.className = 'item' + (have ? ' eq' : '');
+      const d = document.createElement('div'); d.className = 'item' + (have ? ' eq' : ''); d.dataset.id = id; d.dataset.owned = have ? '1' : '0';
       d.innerHTML = `<div class="prev"><span class="ic" style="font-size:30px">${t.e}</span><button type="button" class="tinfo-btn" data-tinfo="${id}" aria-label="Kako izgleda ${esc(t.name)}">ℹ️ Kako izgleda</button></div><div><b>${esc(t.name)}</b><small>${esc(t.d)}${have ? ` · <b style="color:var(--amber)">imaš ${have}</b>` : ''}</small></div>`;
       d.querySelector('[data-tinfo]').onclick = (e) => { e.preventDefault(); e.stopPropagation(); showTrollPreview(id); };
       const act = document.createElement('div'); act.className = 'act';
@@ -3159,7 +3322,7 @@ function xmasLook() {
   if (hd && !document.getElementById('xhello')) {
     const g = document.createElement('div'); g.id = 'xhello'; g.className = 'xhello';
     g.innerHTML = `<span class="xs" aria-hidden="true">🎅</span><p><b>Sretan Božić!</b> U trgovini je stigla polica <b>🎄 Božić</b>: Djed Mraz, Rudolf, Snjegović, Licitar, Betlehemska zvijezda… samo do Sveta tri kralja.</p><button type="button">🎄 Pogledaj</button>`;
-    g.querySelector('button').onclick = () => { navGo('shop'); setTimeout(() => { const b = document.querySelector('#shopCats [data-c="g_xmas"]'); if (b && !b.hidden) b.click(); }, 60); };
+    g.querySelector('button').onclick = () => { navGo('shop'); setTimeout(() => openShopCat(xmasOn() ? 'g_xmas' : 'home'), 60); };
     (document.getElementById('xlights') || hd).after(g);
   }
 }
@@ -3171,7 +3334,7 @@ xmasLook();
 // notice (the lobby: back in it, ready). A message being typed or a voice message being recorded is finished first.
 // version.txt is looked at 8 s after the start, then every minute, when the game comes back on the screen, and at once
 // when somebody in the room runs another build (bv in the presence).
-const BUILD = '0c012c15ad9b';
+const BUILD = 'c2db85ba8adb';
 let verAt = 0;
 async function checkVersion() {
   if (BUILD.charAt(0) === '_') return; // the bare source, not a build
@@ -5054,7 +5217,7 @@ function newsGo(go) {
   if (go === 'me') { navGo('me'); return; }
   if (go === 'chat') { navGo('chat'); return; }
   if (go.startsWith('tab:')) { closeModal(); showTab(go.slice(4)); const t = $('#tabs'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-  if (go.startsWith('shop:')) { closeModal(); showTab('shop'); const b = document.querySelector(`#shopCats [data-c="${go.slice(5)}"]`); if (b) b.click(); }
+  if (go.startsWith('shop:')) { closeModal(); showTab('shop'); openShopCat(go.slice(5)); shopToTop(); }
 }
 function showNews() {
   document.querySelectorAll('.newsov').forEach(x => x.remove());
@@ -8239,7 +8402,7 @@ $('#soundBtn').style.opacity = soundOn ? 1 : .4;
 
 renderMe(); renderPlayers(); renderSettings(); renderLegend(); renderShop(); showTab(curTab); pvStart();
 initCapabilities();
-window.__vijuga = { RETIRED_PU, refundRetired, voiceCodec: { adpcmEncode, adpcmDecode, voicePrep, wavBlob, sendVoiceClip, voiceFetch }, get mic() { return mic; }, micClose, micPreroll, setSteer, get steerScreen() { return steerScreen; }, facts: { FACTS, WORDS, FACT_TOPICS, nextFact, markFact, factSeen, factReward, wordOfDay, setOn: setFactsOn }, renderOnbar, showLeaveAsk, togglePause, showIgMsg, get igLog() { return igLog.slice(); }, showHotPicker, hotKey, hotChoices, toast, maybePushPop, showPushPop, pushState, renderCallAll, callAll, goShopItem, dailyOffer, checkVersion, offerUpdate, get newBuild() { return newBuild; }, claimStreak, get voiceState() { return { unlocked: voiceUnlocked, now: !!voiceNow, queue: voiceQ.length, later: !!voiceLater, pill: !!voicePill.shown }; }, playVoice, unlockVoice, sendVoiceUrl: (url) => { chatN++; netPresence({ msg: ['🎤 glasovna poruka', chatN, Date.now(), url] }); collectChat(); }, voiceWav, lockZoom, waDigestText, showWaDigest, matchShareText, collectGifts, showGift, srvOp, srvChanged, get G() { return G; }, get owner() { return owner; }, get GW() { return GW; }, get net() { return net; }, get profile() { return profile; }, get roomState() { return roomState; }, get setup() { return setup; }, get myPres() { return myPres; }, get queue() { return queueList(); }, BUILD, checkVersion, killMany, victoryFx, deathFx, get vsShow() { return vsShow; }, get tparts() { return tparts; }, showAchievements, ACH, achOf, sendTroll, prankMarkOf, payTour, loadTours, get tours() { return tours; }, showTrollPreview, paintTroll, receiveTroll, prankMarks, lvReq, lockedFor, BOX_LV, levelOf, findHost, liveHost, liveHosts, hostRoom, hostConflict, startNow, lobbyState, hostStale, drawAnim, navGo, openChat, sendChat, chatUnseen, get chatLog() { return chatLog; }, cryptoTick, cryptoText, cryptoPx, openBox, rollBox, checkReferrals, get accounts() { return accounts; }, claimStreak, streakState, dailyGreeting, BOXES, startGame, hostStart, hostSend, showResults, receiveTroll, luxStart, setFacts: (f) => { funFacts = f; }, humanIn: (p) => humanIn(p), get roomNs() { return roomNs; }, get trollFx() { return trollFx; }, saveProfile, stamp, bounds, get W() { return W; }, get H() { return H; }, fixColorClashes, sameColor, badgeIds, setBadges, wearBadge, get trailLights() { return trailLights; }, chatCC, pushChat, renderChat, weatherText, wxNow, wxFetch, renderTickers, SKIN_COLOR, COLORS, pokePlayer, showPlayer, showProfile, renderPushNag, dispColor, liveFetch, fanBonus, showClubTable, get liveNow() { return liveNow; }, isNight, get luxFx() { return luxFx; }, luxGate, showLuxPreview, showNews, PREMIUM, drawLux, entranceOf, BADGES, SKINS, EFFECTS, TROLLS, POWERUPS, STARTER_PU, itemPrice, SHIELD_PRICE, POTIONS, XP_BOXES, openXpBox, buyPotion, useCham, drinkCham, xpOf, levelOf, startSpectate, showWatchers, spectators, applyPu, spawnPrivate, srvUpdating, showDigestShare, digestText, digestImage, PREM_PU, liveText, teleport, useWeapon, tryJump, localJump, sprayPerfume, usePerfume, setLite, get LITE() { return LITE; }, speedOf, fixColorClashes, lookColor, colorNote, WEAPONS };
+window.__vijuga = { RETIRED_PU, refundRetired, voiceCodec: { adpcmEncode, adpcmDecode, voicePrep, wavBlob, sendVoiceClip, voiceFetch }, get mic() { return mic; }, micClose, micPreroll, setSteer, get steerScreen() { return steerScreen; }, facts: { FACTS, WORDS, FACT_TOPICS, nextFact, markFact, factSeen, factReward, wordOfDay, setOn: setFactsOn }, renderOnbar, showLeaveAsk, togglePause, showIgMsg, get igLog() { return igLog.slice(); }, showHotPicker, hotKey, hotChoices, toast, maybePushPop, showPushPop, pushState, renderCallAll, callAll, goShopItem, openShopCat, applyShopFilter, renderShopSug, dailyOffer, checkVersion, offerUpdate, get newBuild() { return newBuild; }, claimStreak, get voiceState() { return { unlocked: voiceUnlocked, now: !!voiceNow, queue: voiceQ.length, later: !!voiceLater, pill: !!voicePill.shown }; }, playVoice, unlockVoice, sendVoiceUrl: (url) => { chatN++; netPresence({ msg: ['🎤 glasovna poruka', chatN, Date.now(), url] }); collectChat(); }, voiceWav, lockZoom, waDigestText, showWaDigest, matchShareText, collectGifts, showGift, srvOp, srvChanged, get G() { return G; }, get owner() { return owner; }, get GW() { return GW; }, get net() { return net; }, get profile() { return profile; }, get roomState() { return roomState; }, get setup() { return setup; }, get myPres() { return myPres; }, get queue() { return queueList(); }, BUILD, checkVersion, killMany, victoryFx, deathFx, get vsShow() { return vsShow; }, get tparts() { return tparts; }, showAchievements, ACH, achOf, sendTroll, prankMarkOf, payTour, loadTours, get tours() { return tours; }, showTrollPreview, paintTroll, receiveTroll, prankMarks, lvReq, lockedFor, BOX_LV, levelOf, findHost, liveHost, liveHosts, hostRoom, hostConflict, startNow, lobbyState, hostStale, drawAnim, navGo, openChat, sendChat, chatUnseen, get chatLog() { return chatLog; }, cryptoTick, cryptoText, cryptoPx, openBox, rollBox, checkReferrals, get accounts() { return accounts; }, claimStreak, streakState, dailyGreeting, BOXES, startGame, hostStart, hostSend, showResults, receiveTroll, luxStart, setFacts: (f) => { funFacts = f; }, humanIn: (p) => humanIn(p), get roomNs() { return roomNs; }, get trollFx() { return trollFx; }, saveProfile, stamp, bounds, get W() { return W; }, get H() { return H; }, fixColorClashes, sameColor, badgeIds, setBadges, wearBadge, get trailLights() { return trailLights; }, chatCC, pushChat, renderChat, weatherText, wxNow, wxFetch, renderTickers, SKIN_COLOR, COLORS, pokePlayer, showPlayer, showProfile, renderPushNag, dispColor, liveFetch, fanBonus, showClubTable, get liveNow() { return liveNow; }, isNight, get luxFx() { return luxFx; }, luxGate, showLuxPreview, showNews, PREMIUM, drawLux, entranceOf, BADGES, SKINS, EFFECTS, TROLLS, POWERUPS, STARTER_PU, itemPrice, SHIELD_PRICE, POTIONS, XP_BOXES, openXpBox, buyPotion, useCham, drinkCham, xpOf, levelOf, startSpectate, showWatchers, spectators, applyPu, spawnPrivate, srvUpdating, showDigestShare, digestText, digestImage, PREM_PU, liveText, teleport, useWeapon, tryJump, localJump, sprayPerfume, usePerfume, setLite, get LITE() { return LITE; }, speedOf, fixColorClashes, lookColor, colorNote, WEAPONS };
 })();
 </script>
 
